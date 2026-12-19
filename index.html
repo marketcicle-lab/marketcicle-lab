@@ -354,6 +354,21 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 .official-table th.num,.official-table td.num{text-align:right;font-variant-numeric:tabular-nums}
 .official-table .official-total td{border-top:1px solid #456581;border-bottom:0;font-weight:850;color:#f5f9ff;background:rgba(42,110,151,.10)}
 .official-table .annual-asset-heading td{padding:11px 8px 7px;color:#63d4ff;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#0c2942;border-top:2px solid #315574;border-bottom:1px solid #315574}
+.official-table .annual-asset-heading td{padding:0;background:#0c2942}
+.annual-asset-block{display:grid;gap:8px;padding:11px 12px 10px}
+.annual-asset-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.annual-asset-title strong{font-size:11px;font-weight:900;letter-spacing:.08em;color:#63d4ff}
+.annual-asset-title span{font-size:7px;font-weight:900;letter-spacing:.06em;color:#082b25;background:#66e0b4;padding:4px 6px;border-radius:5px}
+.annual-asset-best{display:grid;grid-template-columns:minmax(150px,1.4fr) repeat(3,minmax(95px,.8fr));gap:7px;align-items:stretch}
+.annual-asset-best-test,.annual-asset-best-metric{min-width:0;padding:8px 9px;border:1px solid rgba(67,116,139,.48);border-radius:7px;background:rgba(4,18,31,.55)}
+.annual-asset-best-test small,.annual-asset-best-metric small{display:block;color:#86a4bd;font-size:7px;text-transform:uppercase;letter-spacing:.04em}
+.annual-asset-best-test b{display:block;margin-top:4px;font-size:9px;color:#f0f8ff;line-height:1.35}
+.annual-asset-best-test em{display:block;margin-top:3px;font-size:7px;color:#a7c0d5;font-style:normal}
+.annual-asset-best-metric strong{display:block;margin-top:5px;color:#eef7ff;font-size:10px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.annual-asset-best-metric strong.positive{color:#45dfa1}.annual-asset-best-metric strong.negative{color:#ff7c88}
+.annual-asset-alternates{display:flex;gap:7px 18px;flex-wrap:wrap;padding-top:1px;color:#9db5c9;font-size:7px;line-height:1.4}
+.annual-asset-alternates b{color:#d9e9f5}
+
 .official-table .annual-test-heading td{padding:8px;color:#e6f2fc;font-size:9px;font-weight:800;background:#10243a;border-bottom:1px solid #294661}
 .official-table .annual-status-heading td{padding:6px 8px;color:#8fa9c1;font-size:8px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(8,25,42,.85)}
 .official-table .annual-year-row td:first-child{padding-left:18px}
@@ -463,8 +478,7 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
   </section>
   <section class="official-panel official-annual-panel">
    <div class="official-panel-head"><div><b>Resultado anual por ativo e perfil</b><small>Matriz anual por teste: cada ano em sua própria coluna; positivos em verde e negativos em vermelho</small></div></div>
-   <div id="annualBestByAsset" class="annual-best-grid"><div class="annual-best-loading">Calculando o melhor equilíbrio por ativo…</div></div>
-   <div class="official-source-note annual-ranking-note">Critério do destaque: ranking com pesos iguais para maior lucro líquido, menor drawdown e maior Profit Factor. Em caso de empate na pontuação, prevalece o menor drawdown.</div>
+   <div class="official-source-note annual-ranking-note">O destaque de cada ativo considera, com pesos iguais, lucro líquido, drawdown e Profit Factor. Em caso de empate na pontuação, prevalece o menor drawdown.</div>
    <div class="official-table-wrap"><table class="official-table annual-matrix-table">
     <thead><tr><th>Teste</th><th>Risco</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th><th class="num">Resultado total</th><th class="num">DD global</th><th class="num">PF</th></tr></thead>
     <tbody id="annualProfileRows"><tr><td colspan="10">Carregando resultados por ativo e perfil…</td></tr></tbody>
@@ -790,18 +804,13 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
       sorted.forEach((p,i)=>{const value=Number(p[key]);if(i===0||value!==lastValue)lastRank=i+1;ranks.set(p.id,lastRank);lastValue=value;});
       return ranks;
      };
-     const bestCards=assetOrder.map(asset=>{
+     assetOrder.forEach(asset=>{
       const items=profiles.filter(p=>p.asset===asset);
       const rp=rankFor(items,'totalNum',true),rd=rankFor(items,'ddNum',false),rf=rankFor(items,'pfNum',true);
       const scored=items.map(p=>({...p,_score:rp.get(p.id)+rd.get(p.id)+rf.get(p.id)}));
       scored.sort((a,b)=>a._score-b._score||Number(a.ddNum)-Number(b.ddNum)||Number(b.pfNum)-Number(a.pfNum)||Number(b.totalNum)-Number(a.totalNum));
-      const best=scored[0],maxProfit=[...items].sort((a,b)=>Number(b.totalNum)-Number(a.totalNum))[0],minDD=[...items].sort((a,b)=>Number(a.ddNum)-Number(b.ddNum))[0];
-      bestByAsset.set(asset,best);
-      const testLabel=p=>(p.name||'Teste')+' · risco '+(p.risk||'Não informado');
-      return '<article class="annual-best-card"><div class="annual-best-card-head"><b>'+escapeHtml(asset)+'</b><span class="annual-best-pill">MELHOR EQUILÍBRIO</span></div><div class="annual-best-test">'+escapeHtml(testLabel(best))+'</div><div class="annual-best-risk">Pontuação de ranking: '+best._score+' (menor é melhor)</div><div class="annual-best-metrics"><div class="annual-best-metric"><span>Lucro líquido</span><strong class="'+(Number(best.totalNum)>=0?'positive':'negative')+'">'+fmt(Number(best.totalNum))+'</strong></div><div class="annual-best-metric"><span>DD global</span><strong>'+fmtPct(best.ddNum)+'</strong></div><div class="annual-best-metric"><span>Profit Factor</span><strong>'+escapeHtml(best.pf)+'</strong></div></div><div class="annual-best-alternates"><div><b>Maior lucro:</b> '+escapeHtml(testLabel(maxProfit))+' · '+fmt(Number(maxProfit.totalNum))+'</div><div><b>Menor DD:</b> '+escapeHtml(testLabel(minDD))+' · '+fmtPct(minDD.ddNum)+'</div></div></article>';
+      bestByAsset.set(asset,scored[0]);
      });
-     const bestContainer=document.getElementById('annualBestByAsset');
-     if(bestContainer)bestContainer.innerHTML=bestCards.join('');
      let html='';
      assetOrder.forEach(asset=>{
       const best=bestByAsset.get(asset);
@@ -816,7 +825,13 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
        if(Number.isFinite(ra)!==Number.isFinite(rb))return Number.isFinite(ra)?-1:1;
        return Number.isFinite(ra)&&Number.isFinite(rb)?ra-rb:0;
       });
-      html+='<tr class="annual-asset-heading"><td colspan="10">'+escapeHtml(asset)+'</td></tr>';
+      const bestItems=profiles.filter(p=>p.asset===asset);
+      const best=bestByAsset.get(asset);
+      const maxProfit=[...bestItems].sort((a,b)=>Number(b.totalNum)-Number(a.totalNum))[0];
+      const minDD=[...bestItems].sort((a,b)=>Number(a.ddNum)-Number(b.ddNum))[0];
+      const testLabel=p=>(p.name||'Teste')+' · risco '+(p.risk||'Não informado');
+      const bestTotal=Number(best.totalNum);
+      html+='<tr class="annual-asset-heading"><td colspan="10"><div class="annual-asset-block"><div class="annual-asset-title"><strong>'+escapeHtml(asset)+'</strong><span>MELHOR EQUILÍBRIO</span></div><div class="annual-asset-best"><div class="annual-asset-best-test"><small>Teste em destaque</small><b>'+escapeHtml(testLabel(best))+'</b><em>Pontuação combinada '+best._score+' · menor é melhor</em></div><div class="annual-asset-best-metric"><small>Lucro líquido</small><strong class="'+(bestTotal>=0?'positive':'negative')+'">'+fmt(bestTotal)+'</strong></div><div class="annual-asset-best-metric"><small>DD global</small><strong>'+fmtPct(best.ddNum)+'</strong></div><div class="annual-asset-best-metric"><small>Profit Factor</small><strong>'+escapeHtml(best.pf)+'</strong></div></div><div class="annual-asset-alternates"><div><b>Maior lucro:</b> '+escapeHtml(testLabel(maxProfit))+' · '+fmt(Number(maxProfit.totalNum))+'</div><div><b>Menor DD:</b> '+escapeHtml(testLabel(minDD))+' · '+fmtPct(minDD.ddNum)+'</div></div></div></td></tr>';
       tests.forEach(p=>{
        const isBest=best&&p.id===best.id;
        const risk=p.risk||'Não informado';
