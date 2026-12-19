@@ -361,6 +361,24 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 .official-table .annual-year-row.negative-row td{background:rgba(240,83,99,.025)}
 .official-table .annual-year-row.positive-row td:first-child{border-left:2px solid #29c985}
 .official-table .annual-year-row.negative-row td:first-child{border-left:2px solid #ec6573}
+.official-table.annual-matrix-table{min-width:1040px;font-size:9px}
+.official-table.annual-matrix-table th{padding:9px 7px}
+.official-table.annual-matrix-table td{padding:9px 7px;vertical-align:middle}
+.official-table.annual-matrix-table th:nth-child(n+3),.official-table.annual-matrix-table td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.official-table.annual-matrix-table td:first-child{font-weight:800;color:#e7f2fc}
+.official-table.annual-matrix-table .annual-asset-heading td{font-size:10px}
+.official-table.annual-matrix-table .annual-profile-row.best-profile-row td{background:rgba(26,119,91,.12)}
+.official-table.annual-matrix-table .annual-profile-row.best-profile-row td:first-child{border-left:2px solid #49d9a2}
+.official-table.annual-matrix-table .year-positive{color:#42dfa0!important;background:rgba(32,185,119,.055)}
+.official-table.annual-matrix-table .year-negative{color:#ff7a88!important;background:rgba(240,83,99,.055)}
+.official-table.annual-matrix-table .year-neutral{color:#aabed0!important}
+.official-table.annual-matrix-table .year-missing{color:#607991!important}
+.official-table.annual-matrix-table .profile-total-positive{color:#42dfa0!important;font-weight:850}
+.official-table.annual-matrix-table .profile-total-negative{color:#ff7a88!important;font-weight:850}
+.official-table.annual-matrix-table .annual-risk-cell{color:#9fb8ce}
+.official-table.annual-matrix-table .annual-global-dd{color:#e3c27b}
+.official-table.annual-matrix-table .annual-global-pf{color:#b6d5f2;font-weight:800}
+
 .annual-best-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
 .annual-best-loading{grid-column:1/-1;padding:13px;border:1px dashed #31516e;border-radius:9px;color:#91a9c1;font-size:9px}
 .annual-best-card{min-width:0;padding:11px;border:1px solid #2b6b65;border-radius:10px;background:linear-gradient(145deg,rgba(15,55,62,.75),rgba(8,27,43,.96));box-shadow:inset 0 1px 0 rgba(99,230,190,.08)}
@@ -444,11 +462,11 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
    <div class="official-chart-wrap"><svg id="officialBalanceChart" viewBox="0 0 700 260" role="img" aria-label="Evolução anual do saldo da conta"></svg></div>
   </section>
   <section class="official-panel official-annual-panel">
-   <div class="official-panel-head"><div><b>Resultado anual por ativo e perfil</b><small>Agrupado por ativo e teste; anos positivos primeiro, sem somar estratégias</small></div></div>
+   <div class="official-panel-head"><div><b>Resultado anual por ativo e perfil</b><small>Matriz anual por teste: cada ano em sua própria coluna; positivos em verde e negativos em vermelho</small></div></div>
    <div id="annualBestByAsset" class="annual-best-grid"><div class="annual-best-loading">Calculando o melhor equilíbrio por ativo…</div></div>
    <div class="official-source-note annual-ranking-note">Critério do destaque: ranking com pesos iguais para maior lucro líquido, menor drawdown e maior Profit Factor. Em caso de empate na pontuação, prevalece o menor drawdown.</div>
-   <div class="official-table-wrap"><table class="official-table">
-    <thead><tr><th>Ano</th><th class="num">Líquido anual</th><th class="num">DD global do perfil</th><th class="num">PF global do perfil</th></tr></thead>
+   <div class="official-table-wrap"><table class="official-table annual-matrix-table">
+    <thead><tr><th>Teste</th><th>Risco</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th><th class="num">Resultado total</th><th class="num">DD global</th><th class="num">PF</th></tr></thead>
     <tbody id="annualProfileRows"><tr><td colspan="4">Carregando resultados por ativo e perfil…</td></tr></tbody>
    </table></div>
    <div class="official-source-note">DD e PF são métricas globais do perfil no período completo, não métricas anuais. Cada linha mostra somente o resultado líquido daquele ano. Perfis diferentes nunca são somados.</div>
@@ -788,6 +806,8 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
      assetOrder.forEach(asset=>{
       const best=bestByAsset.get(asset);
       const tests=profiles.filter(p=>p.asset===asset).sort((a,b)=>{
+       const bestDiff=(a.id===best?.id?0:1)-(b.id===best?.id?0:1);
+       if(bestDiff)return bestDiff;
        const pa=Number((String(a.name||'').match(/\d+/)||[999])[0]);
        const pb=Number((String(b.name||'').match(/\d+/)||[999])[0]);
        if(pa!==pb)return pa-pb;
@@ -796,33 +816,24 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
        if(Number.isFinite(ra)!==Number.isFinite(rb))return Number.isFinite(ra)?-1:1;
        return Number.isFinite(ra)&&Number.isFinite(rb)?ra-rb:0;
       });
-      html+='<tr class="annual-asset-heading"><td colspan="4">'+escapeHtml(asset)+'</td></tr>';
+      html+='<tr class="annual-asset-heading"><td colspan="10">'+escapeHtml(asset)+'</td></tr>';
       tests.forEach(p=>{
-       const risk=p.risk||'Não informado';
        const isBest=best&&p.id===best.id;
-       html+='<tr class="annual-test-heading'+(isBest?' best-test-row':'')+'"><td colspan="4">'+escapeHtml(p.name||'Teste')+' · Risco '+escapeHtml(risk)+(isBest?'<span class="best-test-badge">MELHOR EQUILÍBRIO</span>':'')+'</td></tr>';
-       const annual=(p.annualNum||[]).map((net,i)=>({year:years[i],net})).filter(r=>Number.isFinite(r.net));
-       const positives=annual.filter(r=>r.net>0).sort((a,b)=>a.year-b.year);
-       const neutral=annual.filter(r=>r.net===0).sort((a,b)=>a.year-b.year);
-       const negatives=annual.filter(r=>r.net<0).sort((a,b)=>a.year-b.year);
-       if(positives.length){
-        html+='<tr class="annual-status-heading"><td colspan="4">Resultados positivos</td></tr>';
-        html+=positives.map(r=>'<tr class="annual-year-row positive-row"><td>'+escapeHtml(r.year)+'</td><td class="num positive">'+fmt(r.net)+'</td><td class="num">'+escapeHtml(p.dd||'—')+'</td><td class="num">'+escapeHtml(p.pf||'—')+'</td></tr>').join('');
-       }
-       if(neutral.length){
-        html+='<tr class="annual-status-heading"><td colspan="4">Resultados neutros</td></tr>';
-        html+=neutral.map(r=>'<tr class="annual-year-row"><td>'+escapeHtml(r.year)+'</td><td class="num">US$ 0,00</td><td class="num">'+escapeHtml(p.dd||'—')+'</td><td class="num">'+escapeHtml(p.pf||'—')+'</td></tr>').join('');
-       }
-       if(negatives.length){
-        html+='<tr class="annual-status-heading"><td colspan="4">Resultados negativos</td></tr>';
-        html+=negatives.map(r=>'<tr class="annual-year-row negative-row"><td>'+escapeHtml(r.year)+'</td><td class="num negative">'+fmt(r.net)+'</td><td class="num">'+escapeHtml(p.dd||'—')+'</td><td class="num">'+escapeHtml(p.pf||'—')+'</td></tr>').join('');
-       }
-       if(!annual.length)html+='<tr><td colspan="4">Sem resultados anuais numéricos para este teste.</td></tr>';
+       const risk=p.risk||'Não informado';
+       const annualCells=years.map((year,i)=>{
+        const net=(p.annualNum||[])[i];
+        if(!Number.isFinite(net))return '<td class="year-missing">—</td>';
+        const cls=net>0?'year-positive':net<0?'year-negative':'year-neutral';
+        return '<td class="'+cls+'">'+fmt(net)+'</td>';
+       }).join('');
+       const total=Number(p.totalNum);
+       const totalClass=total>0?'profile-total-positive':total<0?'profile-total-negative':'year-neutral';
+       html+='<tr class="annual-profile-row'+(isBest?' best-profile-row':'')+'"><td>'+escapeHtml(p.name||'Teste')+(isBest?'<span class="best-test-badge">MELHOR</span>':'')+'</td><td class="annual-risk-cell">'+escapeHtml(risk)+'</td>'+annualCells+'<td class="'+totalClass+'">'+(Number.isFinite(total)?fmt(total):'—')+'</td><td class="annual-global-dd">'+escapeHtml(p.dd||'—')+'</td><td class="annual-global-pf">'+escapeHtml(p.pf||'—')+'</td></tr>';
       });
      });
-     profileBody.innerHTML=html||'<tr><td colspan="4">Nenhum perfil anual publicado.</td></tr>';
+     profileBody.innerHTML=html||'<tr><td colspan="10">Nenhum perfil anual publicado.</td></tr>';
     })
-    .catch(err=>{const msg=String(err&&err.message||err).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));profileBody.innerHTML='<tr><td colspan="4">Não foi possível carregar os resultados por ativo e perfil: '+msg+'</td></tr>';});
+    .catch(err=>{const msg=String(err&&err.message||err).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));profileBody.innerHTML='<tr><td colspan="10">Não foi possível carregar os resultados por ativo e perfil: '+msg+'</td></tr>';});
   }
   const source=document.getElementById('officialSourceNote');
   if(source){
