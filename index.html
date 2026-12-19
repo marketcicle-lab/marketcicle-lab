@@ -288,7 +288,7 @@ function renderRisk(list){
  if(!list.length){root.innerHTML='';return;}
  const sorted=[...list].sort((a,b)=>a.ddNum-b.ddNum),max=Math.max(10,...sorted.map(p=>p.ddNum));
  root.innerHTML=sorted.map(p=>{const cls=p.ddNum>20?'high':p.ddNum>12?'warn':'';return `<div class="risk-row"><div class="risk-name" title="${profileCaption(p)}">${profileCaption(p)}</div><div class="risk-track"><div class="risk-fill ${cls}" style="width:${Math.max(2,p.ddNum/max*100)}%"></div></div><div class="risk-val">${p.dd.replace('.',',')}</div></div>`;}).join('');
- const low=sorted[0];document.getElementById('riskConclusion').innerHTML=`<b>Menor risco no filtro:</b> ${low.asset} — ${low.name} com drawdown máximo de <b>${low.dd.replace('.',',')}</b>. Compare o risco com o lucro líquido antes de escolher um perfil.`;
+ const low=sorted[0];document.getElementById('riskConclusion').innerHTML=`<b>Menor drawdown no filtro:</b> ${profileCaption(low)} com drawdown máximo de <b>${low.dd.replace('.',',')}</b>. Compare o risco com o lucro líquido antes de escolher um perfil.`;
 }
 function renderTable(list){
  const rows=document.getElementById('summaryRows');document.getElementById('profileCount').textContent=list.length+' perfis';
