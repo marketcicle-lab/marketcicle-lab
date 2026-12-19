@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marketcicle Adaptive — Terminal Analítico de Backtests</title>
+<title>Marketcicle — Terminal Analítico de Backtests</title>
 <style>
 :root{--bg:#06111f;--bg2:#08182a;--panel:#0b1c30;--panel2:#0e2239;--line:#1d3a59;--line2:#294a6d;--txt:#edf5ff;--muted:#8fa8c3;--cyan:#28c9f5;--blue:#168bff;--green:#26d17c;--red:#ff5b68;--amber:#ffc857;--purple:#a78bfa;--shadow:0 12px 34px rgba(0,0,0,.24)}
 *{box-sizing:border-box}
@@ -179,14 +179,14 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
   <nav class="nav" aria-label="Navegação principal">
    <a href="#overview" class="active" data-nav><span class="ico">⌂</span>Painel Executivo</a>
    <a href="#comparison-table" data-nav><span class="ico">▥</span>Resultados de Backtest</a>
-   <a href="#asset-details" data-nav><span class="ico">◫</span>Análise por Ativo</a>
+   <a href="#comparison-table" data-nav><span class="ico">◫</span>Perfis por Ativo</a>
    <a href="#monthly-section" data-nav><span class="ico">▦</span>Análise Mensal</a>
    <a href="#risk-section" data-nav><span class="ico">⬡</span>Gestão de Risco</a>
    <a href="#comparison-table" data-nav><span class="ico">⇄</span>Comparativos</a>
    <a href="#report-notes" data-nav><span class="ico">▤</span>Relatórios</a>
-   <a href="#methodology" data-nav><span class="ico">⚙</span>Configurações</a>
+   <a href="#methodology" data-nav><span class="ico">⚙</span>Privacidade operacional</a>
   </nav>
-  <div class="side-foot"><div class="side-status"><i class="dot"></i>Dados carregados</div>R0138 • 19/12/2026<br>Modo de visualização: relatório local<br>Sem conexão com execução de ordens<div id="dataStamp" style="font-size:10px;color:#7892ad;padding:5px 8px">Carregando dados…</div></div>
+  <div class="side-foot"><div class="side-status"><i class="dot"></i>Dados carregados</div>Relatório público • 19/12/2026<br>Modo de visualização: relatório local<br>Sem conexão com execução de ordens<div id="dataStamp" style="font-size:10px;color:#7892ad;padding:5px 8px">Carregando dados…</div></div>
  </aside>
  <main class="workspace" id="overview">
   <div class="topbar">
@@ -195,8 +195,7 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
     <div class="filter"><label for="assetFilter">Ativo</label><select id="assetFilter"><option value="all">Todos</option><option value="XAUUSD">XAUUSD</option><option value="US30">US30</option><option value="US100">US100</option></select></div>
     <div class="filter"><label for="profileFilter">Perfil</label><select id="profileFilter"><option value="all">Todos</option></select></div>
     <div class="filter"><label for="periodFilter">Período</label><select id="periodFilter"><option value="2022">2022–2026</option><option value="2023">2023–2026</option><option value="2024">2024–2026</option><option value="2025">2025–2026</option></select></div>
-    <div class="filter"><label for="modelFilter">Modelo de execução</label><select id="modelFilter"><option value="all">Todos</option><option value="ticks">Ticks reais — XAUUSD</option><option value="m1">M1 OHLC — US30</option><option value="mixed">Misto — US100</option></select></div>
-    <button class="action secondary" id="resetBtn" type="button">Limpar filtros</button><button class="action" id="printBtn" type="button">Exportar relatório</button>
+        <button class="action secondary" id="resetBtn" type="button">Limpar filtros</button><button class="action" id="printBtn" type="button">Exportar relatório</button>
    </div>
   </div>
   <div class="content-label"><span>Visão de performance</span><div class="status-pills"><span>2026 parcial até 16/12</span><span>Backtests históricos</span><span>Sem ordens reais</span></div></div>
@@ -229,866 +228,28 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
    </section>
   </div>
   <div class="bottom-grid">
-   <section class="card info-card" id="report-notes"><h3>Leitura dos resultados</h3><p><b class="pos">Maior retorno:</b> XAUUSD 2% (+US$ 35.596,77), com drawdown de 32,31%.</p><p><b class="cyan">Menor drawdown:</b> US100 all-4 1% (8,41%), com resultado de +US$ 4.959,07 e PF 1,48.</p><p><b class="amber">Maior Profit Factor:</b> US100 all-4 (1% e 2%), ambos com PF 1,48. O perfil de menor drawdown é o recomendado para uma leitura mais conservadora, não necessariamente o de maior lucro.</p></section>
-   <section class="card info-card" id="methodology"><h3>Metodologia e comparabilidade</h3><div class="method-list"><div class="method-item"><b>XAUUSD</b>Ticks reais em 2022–2026. Perfis 2% e Hybrid.</div><div class="method-item"><b>US30</b>M1 OHLC em 2022–2026. C2000 e híbrido.</div><div class="method-item"><b>US100</b>M1 OHLC em 2022–2024; ticks reais em 2025–2026.</div></div><div class="data-warning">Os modelos de execução não são idênticos entre os ativos. Evite comparar os resultados como se todos tivessem a mesma qualidade de dados. 2026 é parcial até 16/12; backtests não garantem resultados futuros.</div></section>
+   <section class="card info-card" id="report-notes"><h3>Leitura dos resultados</h3><p>O painel apresenta os ativos, os números dos perfis e os percentuais de risco identificados em cada teste, além das métricas de desempenho.</p><p>Os perfis representam configurações alternativas e seus resultados não devem ser somados.</p></section>
+   <section class="card info-card" id="methodology"><h3>Privacidade operacional</h3><p>Estratégias, parâmetros, filtros, regras de entrada e saída, indicadores internos e detalhes de execução não são divulgados nesta página.</p><div class="data-warning">Backtests históricos não garantem resultados futuros. O período mais recente pode ser parcial.</div></section>
   </div>
-  <section class="asset-details" id="asset-details">
-   <h2>Análise detalhada por ativo</h2><p>Os relatórios mensais e as tabelas originais foram preservados. Selecione um ativo para consultar os anos e perfis em detalhe.</p>
-   <div class="legacy"><div class="tabs">
-<button class="tab active" data-asset="xau">XAUUSD</button>
-<button class="tab" data-asset="us30">US30</button>
-<button class="tab" data-asset="us100">US100</button>
-</div><section class="panel active" id="panel-xau">
-<div class="panel-head"><div><h2>XAUUSD</h2><p>Ouro • ticks reais • EA principal</p></div></div>
-<div class="table-title">Resultado anual (líquido USD)</div>
-<table><thead><tr><th>Perfil</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026*</th><th class="num">Total</th><th class="num">DD</th><th class="num">PF</th><th class="num">Acerto</th><th class="num">Trades</th></tr></thead><tbody>
-<tr class="best"><td><b>XAUUSD 2% — maior líquido</b></td><td class="num pos">+245,57</td><td class="num pos">+556,35</td><td class="num neg">-1.787,55</td><td class="num pos">+5.599,50</td><td class="num pos">+30.982,90</td><td class="num pos"><b>+35.596,77</b></td><td class="num">32,31%</td><td class="num">1,31</td><td class="num">69,32%</td><td class="num">1.271</td></tr>
-<tr><td><b>XAUUSD Hybrid — final</b></td><td class="num neg">-289,42</td><td class="num pos">+379,91</td><td class="num neg">-639,57</td><td class="num pos">+1.454,91</td><td class="num pos">+9.343,14</td><td class="num pos"><b>+10.248,97</b></td><td class="num">12,22%</td><td class="num">1,30</td><td class="num">69,32%</td><td class="num">1.271</td></tr>
-</tbody></table>
-<div class="month-head"><h3>Resultado mensal e acerto</h3><div class="years">
-<button class="yearbtn" data-year="2022">2022</button>
-<button class="yearbtn" data-year="2023">2023</button>
-<button class="yearbtn" data-year="2024">2024</button>
-<button class="yearbtn" data-year="2025">2025</button>
-<button class="yearbtn active" data-year="2026">2026</button>
-</div></div>
-<div class="monthly" data-year="2022">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2022</h3><div class="pname">XAUUSD 2% — maior líquido</div><div class="chart-sub">Total 2022: <b class="pos">+245,57</b> • Acerto 65,0% • 39W/21L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="80.7" y2="80.7"></line><rect fill="#facc15" height="1.5" opacity="0.88" rx="3" width="22" x="48.7" y="79.2"><title>Jan: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="74.2">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#ef4444" height="10.5" opacity="0.88" rx="3" width="22" x="88" y="80.7"><title>Fev: -113,01 • 70,0% (7W/3L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#ef4444" height="8.4" opacity="0.88" rx="3" width="22" x="127.3" y="80.7"><title>Mar: -90,38 • 62,5% (10W/6L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#facc15" height="28.6" opacity="0.88" rx="3" width="22" x="166.7" y="52.1"><title>Abr: +307,79 • 100,0% (2W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="177.7" y="47.1">308</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#ef4444" height="23" opacity="0.88" rx="3" width="22" x="206" y="80.7"><title>Mai: -246,67 • 33,3% (1W/2L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="217" y="97.7">-247</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#facc15" height="12.4" opacity="0.88" rx="3" width="22" x="245.3" y="68.4"><title>Jun: +132,85 • 66,7% (2W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="256.3" y="63.4">133</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#facc15" height="35.5" opacity="0.88" rx="3" width="22" x="284.7" y="45.2"><title>Jul: +381,90 • 71,4% (5W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="40.2">382</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#ef4444" height="23.8" opacity="0.88" rx="3" width="22" x="324" y="80.7"><title>Ago: -255,30 • 33,3% (1W/2L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="335" y="98.5">-255</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#facc15" height="7.8" opacity="0.88" rx="3" width="22" x="363.3" y="72.9"><title>Set: +83,45 • 66,7% (2W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="67.9">83</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#facc15" height="60.7" opacity="0.88" rx="3" width="22" x="402.7" y="20"><title>Out: +652,40 • 100,0% (6W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="413.7" y="15">652</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#facc15" height="6.8" opacity="0.88" rx="3" width="22" x="442" y="74"><title>Nov: +72,57 • 75,0% (3W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="453" y="69">73</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#ef4444" height="63.3" opacity="0.88" rx="3" width="22" x="481.3" y="80.7"><title>Dez: -680,03 • 0,0% (0W/3L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="492.3" y="138">-680</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">2% (melhor)</th><th class="num">Hybrid (final)</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="neg">-113,01</span><span class="wr">70,0%</span></td>
-<td class="mcell"><span class="neg">-95,46</span><span class="wr">70,0%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="neg">-90,38</span><span class="wr">62,5%</span></td>
-<td class="mcell"><span class="pos">+18,43</span><span class="wr">62,5%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="pos">+307,79</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+41,03</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="neg">-246,67</span><span class="wr">33,3%</span></td>
-<td class="mcell"><span class="neg">-19,99</span><span class="wr">33,3%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="pos">+132,85</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="neg">-64,88</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="pos">+381,90</span><span class="wr">71,4%</span></td>
-<td class="mcell"><span class="neg">-16,27</span><span class="wr">71,4%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="neg">-255,30</span><span class="wr">33,3%</span></td>
-<td class="mcell"><span class="neg">-134,60</span><span class="wr">33,3%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="pos">+83,45</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="pos">+46,23</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="pos">+652,40</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+225,09</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="pos">+72,57</span><span class="wr">75,0%</span></td>
-<td class="mcell"><span class="pos">+38,52</span><span class="wr">75,0%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="neg">-680,03</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-327,52</span><span class="wr">0,0%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly" data-year="2023">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2023</h3><div class="pname">XAUUSD 2% — maior líquido</div><div class="chart-sub">Total 2023: <b class="pos">+556,35</b> • Acerto 61,5% • 24W/15L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="98" y2="98"></line><rect fill="#ef4444" height="19.4" opacity="0.88" rx="3" width="22" x="48.7" y="98"><title>Jan: -173,48 • 40,0% (2W/3L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="59.7" y="111.4">-173</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#ef4444" height="8.8" opacity="0.88" rx="3" width="22" x="88" y="98"><title>Fev: -78,25 • 57,1% (4W/3L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#facc15" height="41.8" opacity="0.88" rx="3" width="22" x="127.3" y="56.2"><title>Mar: +373,98 • 75,0% (6W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="138.3" y="51.2">374</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#ef4444" height="46" opacity="0.88" rx="3" width="22" x="166.7" y="98"><title>Abr: -410,86 • 25,0% (1W/3L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="177.7" y="138">-411</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#facc15" height="44.7" opacity="0.88" rx="3" width="22" x="206" y="53.3"><title>Mai: +399,94 • 80,0% (4W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="217" y="48.3">400</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#facc15" height="40.6" opacity="0.88" rx="3" width="22" x="245.3" y="57.4"><title>Jun: +363,15 • 100,0% (2W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="256.3" y="52.4">363</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#facc15" height="1.5" opacity="0.88" rx="3" width="22" x="284.7" y="96.5"><title>Jul: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="91.5">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#facc15" height="1.5" opacity="0.88" rx="3" width="22" x="324" y="96.5"><title>Ago: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="91.5">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#facc15" height="1.5" opacity="0.88" rx="3" width="22" x="363.3" y="96.5"><title>Set: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="91.5">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#ef4444" height="45.9" opacity="0.88" rx="3" width="22" x="402.7" y="98"><title>Out: -410,07 • 0,0% (0W/2L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="413.7" y="137.9">-410</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#ef4444" height="23" opacity="0.88" rx="3" width="22" x="442" y="98"><title>Nov: -205,52 • 0,0% (0W/1L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="453" y="115">-206</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#facc15" height="78" opacity="0.88" rx="3" width="22" x="481.3" y="20"><title>Dez: +697,46 • 100,0% (5W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="15">697</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">2% (melhor)</th><th class="num">Hybrid (final)</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="neg">-173,48</span><span class="wr">40,0%</span></td>
-<td class="mcell"><span class="neg">-121,70</span><span class="wr">40,0%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="neg">-78,25</span><span class="wr">57,1%</span></td>
-<td class="mcell"><span class="pos">+54,18</span><span class="wr">57,1%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="pos">+373,98</span><span class="wr">75,0%</span></td>
-<td class="mcell"><span class="pos">+129,94</span><span class="wr">75,0%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="neg">-410,86</span><span class="wr">25,0%</span></td>
-<td class="mcell"><span class="neg">-214,45</span><span class="wr">25,0%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="pos">+399,94</span><span class="wr">80,0%</span></td>
-<td class="mcell"><span class="pos">+128,64</span><span class="wr">80,0%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="pos">+363,15</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+177,92</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="neg">-410,07</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-51,26</span><span class="wr">0,0%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="neg">-205,52</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-29,36</span><span class="wr">0,0%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="pos">+697,46</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+306,00</span><span class="wr">100,0%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly" data-year="2024">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2024</h3><div class="pname">XAUUSD 2% — maior líquido</div><div class="chart-sub">Total 2024: <b class="neg">-1.787,55</b> • Acerto 56,9% • 58W/44L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="58.7" y2="58.7"></line><rect fill="#ef4444" height="8.1" opacity="0.88" rx="3" width="22" x="48.7" y="58.7"><title>Jan: -106,56 • 50,0% (2W/2L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#ef4444" height="1.5" opacity="0.88" rx="3" width="22" x="88" y="58.7"><title>Fev: -19,49 • 50,0% (1W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#facc15" height="31.1" opacity="0.88" rx="3" width="22" x="127.3" y="27.6"><title>Mar: +408,24 • 70,0% (7W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="138.3" y="22.6">408</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#ef4444" height="85.3" opacity="0.88" rx="3" width="22" x="166.7" y="58.7"><title>Abr: -1.121,19 • 45,0% (9W/11L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="177.7" y="138">-1,12k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#ef4444" height="75.5" opacity="0.88" rx="3" width="22" x="206" y="58.7"><title>Mai: -992,28 • 14,3% (1W/6L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="217" y="128.2">-992</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#facc15" height="38.7" opacity="0.88" rx="3" width="22" x="245.3" y="20"><title>Jun: +508,00 • 85,7% (6W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="256.3" y="15">508</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#facc15" height="37.7" opacity="0.88" rx="3" width="22" x="284.7" y="21"><title>Jul: +495,50 • 77,8% (7W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="16">496</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#ef4444" height="59.5" opacity="0.88" rx="3" width="22" x="324" y="58.7"><title>Ago: -781,49 • 41,7% (5W/7L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="335" y="112.1">-781</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#ef4444" height="56.6" opacity="0.88" rx="3" width="22" x="363.3" y="58.7"><title>Set: -743,45 • 28,6% (2W/5L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="374.3" y="109.2">-743</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#facc15" height="1.5" opacity="0.88" rx="3" width="22" x="402.7" y="57.2"><title>Out: +18,32 • 60,0% (3W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="413.7" y="52.2">18</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#facc15" height="26.3" opacity="0.88" rx="3" width="22" x="442" y="32.4"><title>Nov: +345,33 • 78,6% (11W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="453" y="27.4">345</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#facc15" height="15.3" opacity="0.88" rx="3" width="22" x="481.3" y="43.3"><title>Dez: +201,52 • 80,0% (4W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="38.3">202</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">2% (melhor)</th><th class="num">Hybrid (final)</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="neg">-106,56</span><span class="wr">50,0%</span></td>
-<td class="mcell"><span class="pos">+29,77</span><span class="wr">50,0%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="neg">-19,49</span><span class="wr">50,0%</span></td>
-<td class="mcell"><span class="pos">+45,62</span><span class="wr">50,0%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="pos">+408,24</span><span class="wr">70,0%</span></td>
-<td class="mcell"><span class="neg">-14,32</span><span class="wr">70,0%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="neg">-1.121,19</span><span class="wr">45,0%</span></td>
-<td class="mcell"><span class="neg">-466,93</span><span class="wr">45,0%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="neg">-992,28</span><span class="wr">14,3%</span></td>
-<td class="mcell"><span class="neg">-398,14</span><span class="wr">14,3%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="pos">+508,00</span><span class="wr">85,7%</span></td>
-<td class="mcell"><span class="pos">+250,46</span><span class="wr">85,7%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="pos">+495,50</span><span class="wr">77,8%</span></td>
-<td class="mcell"><span class="pos">+290,00</span><span class="wr">77,8%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="neg">-781,49</span><span class="wr">41,7%</span></td>
-<td class="mcell"><span class="neg">-283,00</span><span class="wr">41,7%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="neg">-743,45</span><span class="wr">28,6%</span></td>
-<td class="mcell"><span class="neg">-329,65</span><span class="wr">28,6%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="pos">+18,32</span><span class="wr">60,0%</span></td>
-<td class="mcell"><span class="pos">+83,36</span><span class="wr">60,0%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="pos">+345,33</span><span class="wr">78,6%</span></td>
-<td class="mcell"><span class="pos">+112,13</span><span class="wr">78,6%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="pos">+201,52</span><span class="wr">80,0%</span></td>
-<td class="mcell"><span class="pos">+41,13</span><span class="wr">80,0%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly" data-year="2025">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2025</h3><div class="pname">XAUUSD 2% — maior líquido</div><div class="chart-sub">Total 2025: <b class="pos">+5.599,50</b> • Acerto 69,2% • 249W/111L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="97.9" y2="97.9"></line><rect fill="#facc15" height="7.3" opacity="0.88" rx="3" width="22" x="48.7" y="90.7"><title>Jan: +269,70 • 75,0% (3W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="85.7">270</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#facc15" height="15.1" opacity="0.88" rx="3" width="22" x="88" y="82.9"><title>Fev: +559,72 • 78,6% (11W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="99" y="77.9">560</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#ef4444" height="4.8" opacity="0.88" rx="3" width="22" x="127.3" y="97.9"><title>Mar: -176,59 • 62,5% (5W/3L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#facc15" height="48.6" opacity="0.88" rx="3" width="22" x="166.7" y="49.4"><title>Abr: +1.805,53 • 76,5% (39W/12L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="177.7" y="44.4">1,81k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#facc15" height="31.8" opacity="0.88" rx="3" width="22" x="206" y="66.2"><title>Mai: +1.181,08 • 76,5% (26W/8L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="217" y="61.2">1,18k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#ef4444" height="46.1" opacity="0.88" rx="3" width="22" x="245.3" y="97.9"><title>Jun: -1.712,03 • 47,8% (11W/12L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="256.3" y="138">-1,71k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#facc15" height="4.7" opacity="0.88" rx="3" width="22" x="284.7" y="93.2"><title>Jul: +176,10 • 62,5% (10W/6L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="88.2">176</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#facc15" height="3.3" opacity="0.88" rx="3" width="22" x="324" y="94.6"><title>Ago: +124,39 • 63,6% (7W/4L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="89.6">124</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#facc15" height="48.1" opacity="0.88" rx="3" width="22" x="363.3" y="49.8"><title>Set: +1.789,20 • 79,3% (23W/6L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="44.8">1,79k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#facc15" height="77.9" opacity="0.88" rx="3" width="22" x="402.7" y="20"><title>Out: +2.896,92 • 74,7% (59W/20L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="413.7" y="15">2,90k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#ef4444" height="7.4" opacity="0.88" rx="3" width="22" x="442" y="97.9"><title>Nov: -275,08 • 61,7% (29W/18L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#ef4444" height="28" opacity="0.88" rx="3" width="22" x="481.3" y="97.9"><title>Dez: -1.039,44 • 59,1% (26W/18L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="492.3" y="119.9">-1,04k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">2% (melhor)</th><th class="num">Hybrid (final)</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="pos">+269,70</span><span class="wr">75,0%</span></td>
-<td class="mcell"><span class="pos">+48,08</span><span class="wr">75,0%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="pos">+559,72</span><span class="wr">78,6%</span></td>
-<td class="mcell"><span class="pos">+59,94</span><span class="wr">78,6%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="neg">-176,59</span><span class="wr">62,5%</span></td>
-<td class="mcell"><span class="pos">+55,18</span><span class="wr">62,5%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="pos">+1.805,53</span><span class="wr">76,5%</span></td>
-<td class="mcell"><span class="pos">+514,83</span><span class="wr">76,5%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="pos">+1.181,08</span><span class="wr">76,5%</span></td>
-<td class="mcell"><span class="pos">+314,56</span><span class="wr">76,5%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="neg">-1.712,03</span><span class="wr">47,8%</span></td>
-<td class="mcell"><span class="neg">-218,34</span><span class="wr">47,8%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="pos">+176,10</span><span class="wr">62,5%</span></td>
-<td class="mcell"><span class="pos">+46,00</span><span class="wr">62,5%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="pos">+124,39</span><span class="wr">63,6%</span></td>
-<td class="mcell"><span class="pos">+55,17</span><span class="wr">63,6%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="pos">+1.789,20</span><span class="wr">79,3%</span></td>
-<td class="mcell"><span class="pos">+317,86</span><span class="wr">79,3%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="pos">+2.896,92</span><span class="wr">74,7%</span></td>
-<td class="mcell"><span class="pos">+667,68</span><span class="wr">74,7%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="neg">-275,08</span><span class="wr">61,7%</span></td>
-<td class="mcell"><span class="neg">-259,79</span><span class="wr">61,7%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="neg">-1.039,44</span><span class="wr">59,1%</span></td>
-<td class="mcell"><span class="neg">-146,26</span><span class="wr">59,1%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly active" data-year="2026">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2026</h3><div class="pname">XAUUSD 2% — maior líquido</div><div class="chart-sub">Total 2026: <b class="pos">+30.982,90</b> • Acerto 72,0% • 511W/199L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="135.9" y2="135.9"></line><rect fill="#facc15" height="11.9" opacity="0.88" rx="3" width="22" x="48.7" y="124"><title>Jan: +749,94 • 68,2% (45W/21L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="119">750</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#facc15" height="36.2" opacity="0.88" rx="3" width="22" x="88" y="99.7"><title>Fev: +2.290,51 • 78,9% (71W/19L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="99" y="94.7">2,29k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#facc15" height="40.8" opacity="0.88" rx="3" width="22" x="127.3" y="95.1"><title>Mar: +2.582,28 • 72,8% (67W/25L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="138.3" y="90.1">2,58k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#ef4444" height="8.1" opacity="0.88" rx="3" width="22" x="166.7" y="135.9"><title>Abr: -513,37 • 64,8% (46W/25L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#ef4444" height="6.5" opacity="0.88" rx="3" width="22" x="206" y="135.9"><title>Mai: -412,41 • 60,5% (46W/30L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#facc15" height="50.9" opacity="0.88" rx="3" width="22" x="245.3" y="85"><title>Jun: +3.217,58 • 73,9% (51W/18L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="256.3" y="80">3,22k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#ef4444" height="7.1" opacity="0.88" rx="3" width="22" x="284.7" y="135.9"><title>Jul: -448,82 • 59,5% (25W/17L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#facc15" height="44.2" opacity="0.88" rx="3" width="22" x="324" y="91.7"><title>Ago: +2.793,84 • 75,5% (40W/13L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="86.7">2,79k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#facc15" height="102.4" opacity="0.88" rx="3" width="22" x="363.3" y="33.4"><title>Set: +6.479,20 • 82,4% (42W/9L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="28.4">6,48k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#facc15" height="9.2" opacity="0.88" rx="3" width="22" x="402.7" y="126.6"><title>Out: +583,97 • 67,7% (21W/10L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="413.7" y="121.6">584</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#facc15" height="115.9" opacity="0.88" rx="3" width="22" x="442" y="20"><title>Nov: +7.328,71 • 80,9% (38W/9L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="453" y="15">7,33k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#facc15" height="100.1" opacity="0.88" rx="3" width="22" x="481.3" y="35.8"><title>Dez: +6.331,47 • 86,4% (19W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="30.8">6,33k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">2% (melhor)</th><th class="num">Hybrid (final)</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="pos">+749,94</span><span class="wr">68,2%</span></td>
-<td class="mcell"><span class="pos">+77,16</span><span class="wr">68,2%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="pos">+2.290,51</span><span class="wr">78,9%</span></td>
-<td class="mcell"><span class="pos">+934,07</span><span class="wr">78,9%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="pos">+2.582,28</span><span class="wr">72,8%</span></td>
-<td class="mcell"><span class="pos">+1.494,37</span><span class="wr">72,8%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="neg">-513,37</span><span class="wr">64,8%</span></td>
-<td class="mcell"><span class="neg">-217,16</span><span class="wr">64,8%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="neg">-412,41</span><span class="wr">60,5%</span></td>
-<td class="mcell"><span class="pos">+499,55</span><span class="wr">60,5%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="pos">+3.217,58</span><span class="wr">73,9%</span></td>
-<td class="mcell"><span class="pos">+1.066,74</span><span class="wr">73,9%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="neg">-448,82</span><span class="wr">59,5%</span></td>
-<td class="mcell"><span class="pos">+31,35</span><span class="wr">59,5%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="pos">+2.793,84</span><span class="wr">75,5%</span></td>
-<td class="mcell"><span class="pos">+650,39</span><span class="wr">75,5%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="pos">+6.479,20</span><span class="wr">82,4%</span></td>
-<td class="mcell"><span class="pos">+1.642,28</span><span class="wr">82,4%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="pos">+583,97</span><span class="wr">67,7%</span></td>
-<td class="mcell"><span class="pos">+218,00</span><span class="wr">67,7%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="pos">+7.328,71</span><span class="wr">80,9%</span></td>
-<td class="mcell"><span class="pos">+1.776,59</span><span class="wr">80,9%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="pos">+6.331,47</span><span class="wr">86,4%</span></td>
-<td class="mcell"><span class="pos">+1.169,80</span><span class="wr">86,4%</span></td>
-</tr>
-</tbody></table></div>
-<div class="asset-note"><b>XAUUSD:</b> 2% é o maior líquido; o Hybrid é o EA final instalado. O 1% all-4 fez +13.048,25 (DD 17,36%). Ticks reais em 2022–2026. O 2022 começa em fevereiro.</div>
-</section><section class="panel" id="panel-us30">
-<div class="panel-head"><div><h2>US30</h2><p>Dow • M1 OHLC • pesquisa</p></div></div>
-<div class="table-title">Resultado anual (líquido USD)</div>
-<table><thead><tr><th>Perfil</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026*</th><th class="num">Total</th><th class="num">DD</th><th class="num">PF</th><th class="num">Acerto</th><th class="num">Trades</th></tr></thead><tbody>
-<tr class="best"><td><b>US30 C2000 isolado 0,38 — melhor</b></td><td class="num neg">-214,39</td><td class="num neg">-286,25</td><td class="num pos">+523,18</td><td class="num neg">-93,21</td><td class="num pos">+1.148,01</td><td class="num pos"><b>+1.077,34</b></td><td class="num">10,84%</td><td class="num">1,09</td><td class="num">63,94%</td><td class="num">452</td></tr>
-<tr class="bad"><td><b>US30 Híbrido C2000+A 1% — testado</b></td><td class="num neg">-1.271,12</td><td class="num neg">-947,58</td><td class="num neg">-349,36</td><td class="num neg">-1.021,68</td><td class="num pos">+213,81</td><td class="num neg"><b>-3.375,93</b></td><td class="num">30,89%</td><td class="num">0,92</td><td class="num">62,02%</td><td class="num">1.198</td></tr>
-</tbody></table>
-<div class="month-head"><h3>Resultado mensal e acerto</h3><div class="years">
-<button class="yearbtn" data-year="2022">2022</button>
-<button class="yearbtn" data-year="2023">2023</button>
-<button class="yearbtn" data-year="2024">2024</button>
-<button class="yearbtn" data-year="2025">2025</button>
-<button class="yearbtn active" data-year="2026">2026</button>
-</div></div>
-<div class="monthly" data-year="2022">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2022</h3><div class="pname">US30 C2000 0,38 — melhor</div><div class="chart-sub">Total 2022: <b class="neg">-214,39</b> • Acerto 63,5% • 73W/42L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="73.6" y2="73.6"></line><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="48.7" y="72.1"><title>Jan: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="67.1">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#ef4444" height="38.6" opacity="0.88" rx="3" width="22" x="88" y="73.6"><title>Fev: -281,84 • 45,5% (5W/6L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="99" y="106.2">-282</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#ef4444" height="8.1" opacity="0.88" rx="3" width="22" x="127.3" y="73.6"><title>Mar: -59,08 • 50,0% (6W/6L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#ef4444" height="1.5" opacity="0.88" rx="3" width="22" x="166.7" y="73.6"><title>Abr: -6,13 • 57,1% (4W/3L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#ef4444" height="70.4" opacity="0.88" rx="3" width="22" x="206" y="73.6"><title>Mai: -513,67 • 59,1% (13W/9L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="217" y="138">-514</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#ef4444" height="1.5" opacity="0.88" rx="3" width="22" x="245.3" y="73.6"><title>Jun: -0,04 • 88,9% (8W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#fb923c" height="23.7" opacity="0.88" rx="3" width="22" x="284.7" y="49.9"><title>Jul: +172,67 • 83,3% (5W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="44.9">173</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#fb923c" height="32.4" opacity="0.88" rx="3" width="22" x="324" y="41.2"><title>Ago: +236,60 • 100,0% (4W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="36.2">237</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#fb923c" height="29.8" opacity="0.88" rx="3" width="22" x="363.3" y="43.8"><title>Set: +217,26 • 60,0% (6W/4L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="38.8">217</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#ef4444" height="5.1" opacity="0.88" rx="3" width="22" x="402.7" y="73.6"><title>Out: -36,91 • 66,7% (10W/5L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#fb923c" height="53.6" opacity="0.88" rx="3" width="22" x="442" y="20"><title>Nov: +390,89 • 80,0% (8W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="453" y="15">391</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#ef4444" height="45.8" opacity="0.88" rx="3" width="22" x="481.3" y="73.6"><title>Dez: -334,14 • 44,4% (4W/5L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="492.3" y="113.4">-334</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">C2000 0,38 (melhor)</th><th class="num">Hybrid C2000+A 1%</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="neg">-281,84</span><span class="wr">45,5%</span></td>
-<td class="mcell"><span class="neg">-1.441,27</span><span class="wr">33,3%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="neg">-59,08</span><span class="wr">50,0%</span></td>
-<td class="mcell"><span class="neg">-269,25</span><span class="wr">58,3%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="neg">-6,13</span><span class="wr">57,1%</span></td>
-<td class="mcell"><span class="neg">-222,29</span><span class="wr">54,2%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="neg">-513,67</span><span class="wr">59,1%</span></td>
-<td class="mcell"><span class="neg">-849,00</span><span class="wr">54,3%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="neg">-0,04</span><span class="wr">88,9%</span></td>
-<td class="mcell"><span class="pos">+573,38</span><span class="wr">75,0%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="pos">+172,67</span><span class="wr">83,3%</span></td>
-<td class="mcell"><span class="pos">+273,33</span><span class="wr">76,5%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="pos">+236,60</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+184,68</span><span class="wr">64,7%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="pos">+217,26</span><span class="wr">60,0%</span></td>
-<td class="mcell"><span class="pos">+871,59</span><span class="wr">80,8%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="neg">-36,91</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="neg">-286,61</span><span class="wr">60,5%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="pos">+390,89</span><span class="wr">80,0%</span></td>
-<td class="mcell"><span class="pos">+588,28</span><span class="wr">80,0%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="neg">-334,14</span><span class="wr">44,4%</span></td>
-<td class="mcell"><span class="neg">-693,96</span><span class="wr">50,0%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly" data-year="2023">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2023</h3><div class="pname">US30 C2000 0,38 — melhor</div><div class="chart-sub">Total 2023: <b class="neg">-286,25</b> • Acerto 55,9% • 19W/15L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="58.8" y2="58.8"></line><rect fill="#ef4444" height="34.2" opacity="0.88" rx="3" width="22" x="48.7" y="58.8"><title>Jan: -93,21 • 62,5% (5W/3L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="59.7" y="87">-93</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#ef4444" height="85.2" opacity="0.88" rx="3" width="22" x="88" y="58.8"><title>Fev: -232,40 • 25,0% (1W/3L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="99" y="138">-232</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#ef4444" height="56.3" opacity="0.88" rx="3" width="22" x="127.3" y="58.8"><title>Mar: -153,57 • 50,0% (5W/5L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="138.3" y="109.1">-154</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#ef4444" height="1.5" opacity="0.88" rx="3" width="22" x="166.7" y="58.8"><title>Abr: -0,27 • 50,0% (1W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="206" y="57.3"><title>Mai: +0,51 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="217" y="52.3">1</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="245.3" y="57.3"><title>Jun: +0,56 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="256.3" y="52.3">1</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#ef4444" height="1.5" opacity="0.88" rx="3" width="22" x="284.7" y="58.8"><title>Jul: -0,83 • 0,0% (0W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#ef4444" height="1.5" opacity="0.88" rx="3" width="22" x="324" y="58.8"><title>Ago: -0,71 • 50,0% (1W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="363.3" y="57.3"><title>Set: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="52.3">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#fb923c" height="31.9" opacity="0.88" rx="3" width="22" x="402.7" y="26.9"><title>Out: +87,01 • 66,7% (2W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="413.7" y="21.9">87</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#fb923c" height="38.8" opacity="0.88" rx="3" width="22" x="442" y="20"><title>Nov: +105,75 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="453" y="15">106</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="481.3" y="57.3"><title>Dez: +0,91 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="52.3">1</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">C2000 0,38 (melhor)</th><th class="num">Hybrid C2000+A 1%</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="neg">-93,21</span><span class="wr">62,5%</span></td>
-<td class="mcell"><span class="neg">-154,60</span><span class="wr">50,0%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="neg">-232,40</span><span class="wr">25,0%</span></td>
-<td class="mcell"><span class="neg">-608,82</span><span class="wr">40,0%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="neg">-153,57</span><span class="wr">50,0%</span></td>
-<td class="mcell"><span class="neg">-466,37</span><span class="wr">50,0%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="neg">-0,27</span><span class="wr">50,0%</span></td>
-<td class="mcell"><span class="neg">-143,79</span><span class="wr">40,0%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="pos">+0,51</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="neg">-31,98</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="pos">+0,56</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+176,52</span><span class="wr">85,7%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="neg">-0,83</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-59,38</span><span class="wr">57,1%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="neg">-0,71</span><span class="wr">50,0%</span></td>
-<td class="mcell"><span class="pos">+15,48</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="empty">—</td>
-<td class="mcell"><span class="pos">+43,96</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="pos">+87,01</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="pos">+24,56</span><span class="wr">71,4%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="pos">+105,75</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+180,66</span><span class="wr">80,0%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="pos">+0,91</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+76,18</span><span class="wr">71,4%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly" data-year="2024">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2024</h3><div class="pname">US30 C2000 0,38 — melhor</div><div class="chart-sub">Total 2024: <b class="pos">+523,18</b> • Acerto 68,6% • 24W/11L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="86.2" y2="86.2"></line><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="48.7" y="84.7"><title>Jan: +0,60 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="79.7">1</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#fb923c" height="14.3" opacity="0.88" rx="3" width="22" x="88" y="71.9"><title>Fev: +81,00 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="99" y="66.9">81</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#ef4444" height="1.5" opacity="0.88" rx="3" width="22" x="127.3" y="86.2"><title>Mar: -1,08 • 0,0% (0W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#fb923c" height="37.4" opacity="0.88" rx="3" width="22" x="166.7" y="48.8"><title>Abr: +212,06 • 100,0% (2W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="177.7" y="43.8">212</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#ef4444" height="2.9" opacity="0.88" rx="3" width="22" x="206" y="86.2"><title>Mai: -16,20 • 66,7% (2W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#ef4444" height="57.8" opacity="0.88" rx="3" width="22" x="245.3" y="86.2"><title>Jun: -327,20 • 20,0% (1W/4L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="256.3" y="138">-327</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#fb923c" height="25.5" opacity="0.88" rx="3" width="22" x="284.7" y="60.7"><title>Jul: +144,34 • 50,0% (3W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="55.7">144</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#fb923c" height="29.6" opacity="0.88" rx="3" width="22" x="324" y="56.6"><title>Ago: +167,56 • 83,3% (5W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="51.6">168</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#fb923c" height="66.2" opacity="0.88" rx="3" width="22" x="363.3" y="20"><title>Set: +375,04 • 100,0% (6W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="15">375</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#ef4444" height="20.4" opacity="0.88" rx="3" width="22" x="402.7" y="86.2"><title>Out: -115,70 • 0,0% (0W/1L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="413.7" y="100.7">-116</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="442" y="84.7"><title>Nov: +2,25 • 100,0% (2W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="453" y="79.7">2</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="481.3" y="84.7"><title>Dez: +0,51 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="79.7">1</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">C2000 0,38 (melhor)</th><th class="num">Hybrid C2000+A 1%</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="pos">+0,60</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="neg">-132,80</span><span class="wr">37,5%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="pos">+81,00</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="neg">-195,41</span><span class="wr">40,0%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="neg">-1,08</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-217,54</span><span class="wr">33,3%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="pos">+212,06</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+248,75</span><span class="wr">69,2%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="neg">-16,20</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="neg">-38,03</span><span class="wr">63,6%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="neg">-327,20</span><span class="wr">20,0%</span></td>
-<td class="mcell"><span class="neg">-448,58</span><span class="wr">30,0%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="pos">+144,34</span><span class="wr">50,0%</span></td>
-<td class="mcell"><span class="pos">+12,30</span><span class="wr">65,0%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="pos">+167,56</span><span class="wr">83,3%</span></td>
-<td class="mcell"><span class="pos">+46,36</span><span class="wr">60,0%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="pos">+375,04</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+523,05</span><span class="wr">71,4%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="neg">-115,70</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-175,87</span><span class="wr">50,0%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="pos">+2,25</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="neg">-278,43</span><span class="wr">46,2%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="pos">+0,51</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+306,84</span><span class="wr">100,0%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly" data-year="2025">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2025</h3><div class="pname">US30 C2000 0,38 — melhor</div><div class="chart-sub">Total 2025: <b class="neg">-93,21</b> • Acerto 60,0% • 57W/38L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="81.6" y2="81.6"></line><rect fill="#fb923c" height="61.6" opacity="0.88" rx="3" width="22" x="48.7" y="20"><title>Jan: +165,00 • 62,5% (5W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="15">165</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#ef4444" height="36.8" opacity="0.88" rx="3" width="22" x="88" y="81.6"><title>Fev: -98,49 • 60,0% (3W/2L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="99" y="112.4">-98</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#fb923c" height="61.3" opacity="0.88" rx="3" width="22" x="127.3" y="20.3"><title>Mar: +164,16 • 54,5% (6W/5L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="138.3" y="15.3">164</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#ef4444" height="18.4" opacity="0.88" rx="3" width="22" x="166.7" y="81.6"><title>Abr: -49,33 • 69,0% (20W/9L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="177.7" y="94.1">-49</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#ef4444" height="62.4" opacity="0.88" rx="3" width="22" x="206" y="81.6"><title>Mai: -166,95 • 33,3% (4W/8L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="217" y="138">-167</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#ef4444" height="14.3" opacity="0.88" rx="3" width="22" x="245.3" y="81.6"><title>Jun: -38,15 • 60,0% (3W/2L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#ef4444" height="5.2" opacity="0.88" rx="3" width="22" x="284.7" y="81.6"><title>Jul: -13,93 • 66,7% (2W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="324" y="80.1"><title>Ago: +1,56 • 100,0% (2W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="75.1">2</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#ef4444" height="36.5" opacity="0.88" rx="3" width="22" x="363.3" y="81.6"><title>Set: -97,64 • 0,0% (0W/2L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="374.3" y="112.1">-98</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#fb923c" height="19.8" opacity="0.88" rx="3" width="22" x="402.7" y="61.8"><title>Out: +53,10 • 62,5% (5W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="413.7" y="56.8">53</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#ef4444" height="5" opacity="0.88" rx="3" width="22" x="442" y="81.6"><title>Nov: -13,37 • 66,7% (4W/2L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="481.3" y="80.1"><title>Dez: +0,83 • 75,0% (3W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="75.1">1</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">C2000 0,38 (melhor)</th><th class="num">Hybrid C2000+A 1%</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="pos">+165,00</span><span class="wr">62,5%</span></td>
-<td class="mcell"><span class="pos">+435,23</span><span class="wr">71,4%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="neg">-98,49</span><span class="wr">60,0%</span></td>
-<td class="mcell"><span class="neg">-521,17</span><span class="wr">47,1%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="pos">+164,16</span><span class="wr">54,5%</span></td>
-<td class="mcell"><span class="pos">+173,71</span><span class="wr">67,9%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="neg">-49,33</span><span class="wr">69,0%</span></td>
-<td class="mcell"><span class="pos">+752,88</span><span class="wr">80,6%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="neg">-166,95</span><span class="wr">33,3%</span></td>
-<td class="mcell"><span class="neg">-234,54</span><span class="wr">57,1%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="neg">-38,15</span><span class="wr">60,0%</span></td>
-<td class="mcell"><span class="pos">+242,54</span><span class="wr">76,5%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="neg">-13,93</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="neg">-151,12</span><span class="wr">45,5%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="pos">+1,56</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="neg">-451,00</span><span class="wr">44,4%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="neg">-97,64</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-540,40</span><span class="wr">36,4%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="pos">+53,10</span><span class="wr">62,5%</span></td>
-<td class="mcell"><span class="neg">-517,43</span><span class="wr">55,6%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="neg">-13,37</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="pos">+61,08</span><span class="wr">69,2%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="pos">+0,83</span><span class="wr">75,0%</span></td>
-<td class="mcell"><span class="neg">-271,46</span><span class="wr">62,5%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly active" data-year="2026">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2026</h3><div class="pname">US30 C2000 0,38 — melhor</div><div class="chart-sub">Total 2026: <b class="pos">+1.148,01</b> • Acerto 67,1% • 116W/57L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="78.3" y2="78.3"></line><rect fill="#fb923c" height="40" opacity="0.88" rx="3" width="22" x="48.7" y="38.3"><title>Jan: +287,32 • 77,8% (7W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="33.3">287</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#fb923c" height="33" opacity="0.88" rx="3" width="22" x="88" y="45.3"><title>Fev: +236,82 • 69,2% (9W/4L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="99" y="40.3">237</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#fb923c" height="9.6" opacity="0.88" rx="3" width="22" x="127.3" y="68.6"><title>Mar: +69,16 • 55,2% (16W/13L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="138.3" y="63.6">69</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#ef4444" height="18.2" opacity="0.88" rx="3" width="22" x="166.7" y="78.3"><title>Abr: -130,54 • 68,8% (11W/5L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="177.7" y="90.4">-131</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#fb923c" height="42.6" opacity="0.88" rx="3" width="22" x="206" y="35.7"><title>Mai: +306,14 • 80,0% (8W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="217" y="30.7">306</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#ef4444" height="65.7" opacity="0.88" rx="3" width="22" x="245.3" y="78.3"><title>Jun: -472,49 • 44,4% (8W/10L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="256.3" y="138">-472</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#fb923c" height="58.3" opacity="0.88" rx="3" width="22" x="284.7" y="20"><title>Jul: +418,63 • 78,6% (11W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="15">419</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#fb923c" height="1.5" opacity="0.88" rx="3" width="22" x="324" y="76.8"><title>Ago: +6,18 • 75,0% (3W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="71.8">6</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#fb923c" height="52.8" opacity="0.88" rx="3" width="22" x="363.3" y="25.5"><title>Set: +379,27 • 92,9% (13W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="20.5">379</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#fb923c" height="7.6" opacity="0.88" rx="3" width="22" x="402.7" y="70.7"><title>Out: +54,29 • 81,8% (9W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="413.7" y="65.7">54</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#ef4444" height="18.3" opacity="0.88" rx="3" width="22" x="442" y="78.3"><title>Nov: -131,26 • 52,2% (12W/11L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="453" y="90.5">-131</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#fb923c" height="17.3" opacity="0.88" rx="3" width="22" x="481.3" y="60.9"><title>Dez: +124,49 • 75,0% (9W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="55.9">124</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">C2000 0,38 (melhor)</th><th class="num">Hybrid C2000+A 1%</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="pos">+287,32</span><span class="wr">77,8%</span></td>
-<td class="mcell"><span class="pos">+79,01</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="pos">+236,82</span><span class="wr">69,2%</span></td>
-<td class="mcell"><span class="neg">-145,42</span><span class="wr">59,0%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="pos">+69,16</span><span class="wr">55,2%</span></td>
-<td class="mcell"><span class="neg">-636,66</span><span class="wr">57,4%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="neg">-130,54</span><span class="wr">68,8%</span></td>
-<td class="mcell"><span class="neg">-73,69</span><span class="wr">70,7%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="pos">+306,14</span><span class="wr">80,0%</span></td>
-<td class="mcell"><span class="pos">+215,04</span><span class="wr">65,6%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="neg">-472,49</span><span class="wr">44,4%</span></td>
-<td class="mcell"><span class="neg">-893,16</span><span class="wr">47,5%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="pos">+418,63</span><span class="wr">78,6%</span></td>
-<td class="mcell"><span class="pos">+298,46</span><span class="wr">71,8%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="pos">+6,18</span><span class="wr">75,0%</span></td>
-<td class="mcell"><span class="pos">+93,72</span><span class="wr">63,2%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="pos">+379,27</span><span class="wr">92,9%</span></td>
-<td class="mcell"><span class="pos">+1.020,68</span><span class="wr">83,9%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="pos">+54,29</span><span class="wr">81,8%</span></td>
-<td class="mcell"><span class="neg">-27,94</span><span class="wr">63,2%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="neg">-131,26</span><span class="wr">52,2%</span></td>
-<td class="mcell"><span class="pos">+384,16</span><span class="wr">73,7%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="pos">+124,49</span><span class="wr">75,0%</span></td>
-<td class="mcell"><span class="neg">-100,39</span><span class="wr">55,6%</span></td>
-</tr>
-</tbody></table></div>
-<div class="asset-note"><b>US30:</b> o melhor foi C2000 isolado (RSI 80, 0,38) e o híbrido C2000+A em % foi muito pior (-3.375,93, DD 30,89%). O all-4 fixo ficou -127,20. Todo o período em M1 OHLC (sem tick real).</div>
-</section><section class="panel" id="panel-us100">
-<div class="panel-head"><div><h2>US100</h2><p>Nasdaq 100 • 2025–26 ticks reais • pesquisa</p></div></div>
-<div class="table-title">Resultado anual (líquido USD)</div>
-<table><thead><tr><th>Perfil</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026*</th><th class="num">Total</th><th class="num">DD</th><th class="num">PF</th><th class="num">Acerto</th><th class="num">Trades</th></tr></thead><tbody>
-<tr class="best"><td><b>US100 all-4 1% — recomendado</b></td><td class="num pos">+1.548,17</td><td class="num neg">-264,73</td><td class="num neg">-237,44</td><td class="num pos">+2.806,16</td><td class="num pos">+1.106,91</td><td class="num pos"><b>+4.959,07</b></td><td class="num">8,41%</td><td class="num">1,48</td><td class="num">70,51%</td><td class="num">356</td></tr>
-<tr class="best"><td><b>US100 all-4 2% — maior líquido</b></td><td class="num pos">+3.096,43</td><td class="num neg">-529,35</td><td class="num neg">-474,76</td><td class="num pos">+5.612,50</td><td class="num pos">+2.213,98</td><td class="num pos"><b>+9.918,80</b></td><td class="num">14,75%</td><td class="num">1,48</td><td class="num">70,51%</td><td class="num">356</td></tr>
-<tr class="test"><td><b>US100 Híbrido A/N4 1% — testado</b></td><td class="num pos">+1.431,56</td><td class="num neg">-304,92</td><td class="num neg">-331,99</td><td class="num pos">+2.771,20</td><td class="num pos">+347,63</td><td class="num pos"><b>+3.913,48</b></td><td class="num">9,02%</td><td class="num">1,34</td><td class="num">70,51%</td><td class="num">356</td></tr>
-<tr class="bad"><td><b>US100 Híbrido A/N4 2% — pior</b></td><td class="num pos">+2.808,09</td><td class="num neg">-595,99</td><td class="num neg">-687,39</td><td class="num pos">+6.228,18</td><td class="num pos">+595,65</td><td class="num pos"><b>+8.348,54</b></td><td class="num">17,23%</td><td class="num">1,34</td><td class="num">70,51%</td><td class="num">356</td></tr>
-</tbody></table>
-<div class="month-head"><h3>Resultado mensal e acerto</h3><div class="years">
-<button class="yearbtn" data-year="2022">2022</button>
-<button class="yearbtn" data-year="2023">2023</button>
-<button class="yearbtn" data-year="2024">2024</button>
-<button class="yearbtn" data-year="2025">2025</button>
-<button class="yearbtn active" data-year="2026">2026</button>
-</div></div>
-<div class="monthly" data-year="2022">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2022</h3><div class="pname">US100 all-4 2% — maior líquido</div><div class="chart-sub">Total 2022: <b class="pos">+3.096,43</b> • Acerto 73,3% • 44W/16L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="83" y2="83"></line><rect fill="#38bdf8" height="1.5" opacity="0.88" rx="3" width="22" x="48.7" y="81.5"><title>Jan: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="76.5">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#38bdf8" height="43.3" opacity="0.88" rx="3" width="22" x="88" y="39.7"><title>Fev: +558,07 • 87,5% (7W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="99" y="34.7">558</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#38bdf8" height="36.6" opacity="0.88" rx="3" width="22" x="127.3" y="46.4"><title>Mar: +471,58 • 100,0% (5W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="138.3" y="41.4">472</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#38bdf8" height="8.8" opacity="0.88" rx="3" width="22" x="166.7" y="74.2"><title>Abr: +113,08 • 66,7% (2W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="177.7" y="69.2">113</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#38bdf8" height="18.4" opacity="0.88" rx="3" width="22" x="206" y="64.5"><title>Mai: +237,68 • 66,7% (8W/4L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="217" y="59.5">238</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#38bdf8" height="24.5" opacity="0.88" rx="3" width="22" x="245.3" y="58.5"><title>Jun: +315,34 • 80,0% (4W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="256.3" y="53.5">315</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#38bdf8" height="9.1" opacity="0.88" rx="3" width="22" x="284.7" y="73.8"><title>Jul: +117,90 • 66,7% (2W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="68.8">118</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#38bdf8" height="30.1" opacity="0.88" rx="3" width="22" x="324" y="52.9"><title>Ago: +387,89 • 100,0% (2W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="47.9">388</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#38bdf8" height="63" opacity="0.88" rx="3" width="22" x="363.3" y="20"><title>Set: +811,74 • 83,3% (5W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="15">812</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#38bdf8" height="13.3" opacity="0.88" rx="3" width="22" x="402.7" y="69.6"><title>Out: +171,67 • 57,1% (4W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="413.7" y="64.6">172</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#38bdf8" height="54.2" opacity="0.88" rx="3" width="22" x="442" y="28.8"><title>Nov: +698,56 • 83,3% (5W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="453" y="23.8">699</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#ef4444" height="61" opacity="0.88" rx="3" width="22" x="481.3" y="83"><title>Dez: -787,08 • 0,0% (0W/3L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="492.3" y="138">-787</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">All-4 1% (rec.)</th><th class="num">Hybrid A/N4 1%</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="pos">+279,03</span><span class="wr">87,5%</span></td>
-<td class="mcell"><span class="pos">+340,61</span><span class="wr">87,5%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="pos">+235,79</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+308,55</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="pos">+56,54</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="pos">+1,70</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="pos">+118,84</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="pos">+18,75</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="pos">+157,67</span><span class="wr">80,0%</span></td>
-<td class="mcell"><span class="pos">+189,89</span><span class="wr">80,0%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="pos">+58,95</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="pos">+40,71</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="pos">+193,94</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+193,94</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="pos">+405,86</span><span class="wr">83,3%</span></td>
-<td class="mcell"><span class="pos">+373,25</span><span class="wr">83,3%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="pos">+85,82</span><span class="wr">57,1%</span></td>
-<td class="mcell"><span class="neg">-49,49</span><span class="wr">57,1%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="pos">+349,28</span><span class="wr">83,3%</span></td>
-<td class="mcell"><span class="pos">+316,92</span><span class="wr">83,3%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="neg">-393,55</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-303,27</span><span class="wr">0,0%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly" data-year="2023">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2023</h3><div class="pname">US100 all-4 2% — maior líquido</div><div class="chart-sub">Total 2023: <b class="neg">-529,35</b> • Acerto 50,0% • 8W/8L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="64.2" y2="64.2"></line><rect fill="#ef4444" height="59.2" opacity="0.88" rx="3" width="22" x="48.7" y="64.2"><title>Jan: -202,04 • 33,3% (1W/2L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="59.7" y="117.4">-202</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#ef4444" height="6.3" opacity="0.88" rx="3" width="22" x="88" y="64.2"><title>Fev: -21,60 • 60,0% (3W/2L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#ef4444" height="61.4" opacity="0.88" rx="3" width="22" x="127.3" y="64.2"><title>Mar: -209,27 • 33,3% (1W/2L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="138.3" y="119.6">-209</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#38bdf8" height="1.5" opacity="0.88" rx="3" width="22" x="166.7" y="62.7"><title>Abr: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="177.7" y="57.7">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#38bdf8" height="1.5" opacity="0.88" rx="3" width="22" x="206" y="62.7"><title>Mai: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="217" y="57.7">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#38bdf8" height="1.5" opacity="0.88" rx="3" width="22" x="245.3" y="62.7"><title>Jun: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="256.3" y="57.7">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#38bdf8" height="1.5" opacity="0.88" rx="3" width="22" x="284.7" y="62.7"><title>Jul: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="57.7">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#ef4444" height="16.3" opacity="0.88" rx="3" width="22" x="324" y="64.2"><title>Ago: -55,56 • 50,0% (1W/1L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="335" y="74.5">-56</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#38bdf8" height="23.6" opacity="0.88" rx="3" width="22" x="363.3" y="40.6"><title>Set: +80,48 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="35.6">80</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#ef4444" height="79.8" opacity="0.88" rx="3" width="22" x="402.7" y="64.2"><title>Out: -272,14 • 0,0% (0W/1L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="413.7" y="138">-272</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#38bdf8" height="44.2" opacity="0.88" rx="3" width="22" x="442" y="20"><title>Nov: +150,78 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="453" y="15">151</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#38bdf8" height="1.5" opacity="0.88" rx="3" width="22" x="481.3" y="62.7"><title>Dez: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="57.7">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">All-4 1% (rec.)</th><th class="num">Hybrid A/N4 1%</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="neg">-101,03</span><span class="wr">33,3%</span></td>
-<td class="mcell"><span class="neg">-114,32</span><span class="wr">33,3%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="neg">-10,80</span><span class="wr">60,0%</span></td>
-<td class="mcell"><span class="neg">-81,02</span><span class="wr">60,0%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="neg">-104,66</span><span class="wr">33,3%</span></td>
-<td class="mcell"><span class="neg">-119,99</span><span class="wr">33,3%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="neg">-27,78</span><span class="wr">50,0%</span></td>
-<td class="mcell"><span class="neg">-23,67</span><span class="wr">50,0%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="pos">+40,23</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+57,34</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="neg">-136,08</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-98,65</span><span class="wr">0,0%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="pos">+75,39</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+75,39</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-</tbody></table></div>
-<div class="monthly" data-year="2024">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2024</h3><div class="pname">US100 all-4 2% — maior líquido</div><div class="chart-sub">Total 2024: <b class="neg">-474,76</b> • Acerto 57,7% • 15W/11L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="67.1" y2="67.1"></line><rect fill="#38bdf8" height="1.5" opacity="0.88" rx="3" width="22" x="48.7" y="65.6"><title>Jan: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="60.6">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#ef4444" height="8" opacity="0.88" rx="3" width="22" x="88" y="67.1"><title>Fev: -98,88 • 0,0% (0W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#ef4444" height="1.5" opacity="0.88" rx="3" width="22" x="127.3" y="67.1"><title>Mar: -0,80 • — (0W/0L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#ef4444" height="76.9" opacity="0.88" rx="3" width="22" x="166.7" y="67.1"><title>Abr: -949,51 • 20,0% (1W/4L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="177.7" y="138">-950</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#38bdf8" height="1.5" opacity="0.88" rx="3" width="22" x="206" y="65.6"><title>Mai: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="217" y="60.6">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#38bdf8" height="1.5" opacity="0.88" rx="3" width="22" x="245.3" y="65.6"><title>Jun: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="256.3" y="60.6">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#38bdf8" height="47.1" opacity="0.88" rx="3" width="22" x="284.7" y="20"><title>Jul: +581,25 • 100,0% (5W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="15">581</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#38bdf8" height="2.7" opacity="0.88" rx="3" width="22" x="324" y="64.4"><title>Ago: +32,74 • 62,5% (5W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="59.4">33</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#ef4444" height="3" opacity="0.88" rx="3" width="22" x="363.3" y="67.1"><title>Set: -37,63 • 50,0% (1W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#ef4444" height="2.7" opacity="0.88" rx="3" width="22" x="402.7" y="67.1"><title>Out: -32,81 • 50,0% (1W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#ef4444" height="15.7" opacity="0.88" rx="3" width="22" x="442" y="67.1"><title>Nov: -194,31 • 0,0% (0W/1L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#38bdf8" height="18.2" opacity="0.88" rx="3" width="22" x="481.3" y="48.8"><title>Dez: +225,19 • 100,0% (2W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="43.8">225</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">All-4 1% (rec.)</th><th class="num">Hybrid A/N4 1%</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="neg">-49,44</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-101,35</span><span class="wr">0,0%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="neg">-474,79</span><span class="wr">20,0%</span></td>
-<td class="mcell"><span class="neg">-414,53</span><span class="wr">20,0%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="pos">+290,62</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+310,23</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="pos">+16,37</span><span class="wr">62,5%</span></td>
-<td class="mcell"><span class="neg">-54,00</span><span class="wr">62,5%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="neg">-18,82</span><span class="wr">50,0%</span></td>
-<td class="mcell"><span class="neg">-41,88</span><span class="wr">50,0%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="neg">-16,41</span><span class="wr">50,0%</span></td>
-<td class="mcell"><span class="neg">-20,27</span><span class="wr">50,0%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="neg">-97,16</span><span class="wr">0,0%</span></td>
-<td class="mcell"><span class="neg">-97,16</span><span class="wr">0,0%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="pos">+112,59</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+87,25</span><span class="wr">100,0%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly" data-year="2025">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2025</h3><div class="pname">US100 all-4 2% — maior líquido</div><div class="chart-sub">Total 2025: <b class="pos">+5.612,50</b> • Acerto 83,3% • 70W/14L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="144" y2="144"></line><rect fill="#38bdf8" height="124" opacity="0.88" rx="3" width="22" x="48.7" y="20"><title>Jan: +1.234,30 • 90,0% (9W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="15">1,23k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#38bdf8" height="40.7" opacity="0.88" rx="3" width="22" x="88" y="103.3"><title>Fev: +405,35 • 100,0% (4W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="99" y="98.3">405</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#38bdf8" height="78.3" opacity="0.88" rx="3" width="22" x="127.3" y="65.7"><title>Mar: +779,38 • 100,0% (7W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="138.3" y="60.7">779</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#38bdf8" height="99" opacity="0.88" rx="3" width="22" x="166.7" y="45"><title>Abr: +985,41 • 73,9% (17W/6L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="177.7" y="40">985</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#38bdf8" height="45.9" opacity="0.88" rx="3" width="22" x="206" y="98.1"><title>Mai: +457,20 • 81,8% (9W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="217" y="93.1">457</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#38bdf8" height="30" opacity="0.88" rx="3" width="22" x="245.3" y="114"><title>Jun: +298,18 • 100,0% (3W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="256.3" y="109">298</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#38bdf8" height="12.3" opacity="0.88" rx="3" width="22" x="284.7" y="131.7"><title>Jul: +122,70 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="295.7" y="126.7">123</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#38bdf8" height="1.5" opacity="0.88" rx="3" width="22" x="324" y="142.5"><title>Ago: +0,00 • — (0W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="137.5">0</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#38bdf8" height="41.1" opacity="0.88" rx="3" width="22" x="363.3" y="102.9"><title>Set: +408,78 • 100,0% (3W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="374.3" y="97.9">409</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#38bdf8" height="17.7" opacity="0.88" rx="3" width="22" x="402.7" y="126.3"><title>Out: +176,14 • 62,5% (5W/3L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="413.7" y="121.3">176</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#38bdf8" height="56.5" opacity="0.88" rx="3" width="22" x="442" y="87.5"><title>Nov: +562,87 • 88,9% (8W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="453" y="82.5">563</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#38bdf8" height="18.3" opacity="0.88" rx="3" width="22" x="481.3" y="125.7"><title>Dez: +182,19 • 80,0% (4W/1L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="120.7">182</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">All-4 1% (rec.)</th><th class="num">Hybrid A/N4 1%</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="pos">+617,13</span><span class="wr">90,0%</span></td>
-<td class="mcell"><span class="pos">+510,92</span><span class="wr">90,0%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="pos">+202,67</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+192,38</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="pos">+389,69</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+463,24</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="pos">+492,70</span><span class="wr">73,9%</span></td>
-<td class="mcell"><span class="pos">+227,44</span><span class="wr">73,9%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="pos">+228,60</span><span class="wr">81,8%</span></td>
-<td class="mcell"><span class="pos">+443,42</span><span class="wr">81,8%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="pos">+149,07</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+164,02</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="pos">+61,35</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+59,81</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="empty">—</td>
-<td class="empty">—</td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="pos">+204,39</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+199,27</span><span class="wr">100,0%</span></td></tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="pos">+88,06</span><span class="wr">62,5%</span></td>
-<td class="mcell"><span class="pos">+10,95</span><span class="wr">62,5%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="pos">+281,42</span><span class="wr">88,9%</span></td>
-<td class="mcell"><span class="pos">+397,36</span><span class="wr">88,9%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="pos">+91,08</span><span class="wr">80,0%</span></td>
-<td class="mcell"><span class="pos">+102,39</span><span class="wr">80,0%</span></td>
-</tr>
-</tbody></table></div>
-<div class="monthly active" data-year="2026">
-<div class="chart-card monthlychart"><h3>Melhor perfil — mensal 2026</h3><div class="pname">US100 all-4 2% — maior líquido</div><div class="chart-sub">Total 2026: <b class="pos">+2.213,98</b> • Acerto 67,1% • 114W/56L</div><svg class="svgchart" role="img" viewbox="0 0 520 168"><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="20" y2="20"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="82" y2="82"></line><line stroke="#22334d" stroke-width="1" x1="40" x2="512" y1="144" y2="144"></line><line stroke="#3a5075" stroke-width="1.2" x1="40" x2="512" y1="105.2" y2="105.2"></line><rect fill="#38bdf8" height="5.2" opacity="0.88" rx="3" width="22" x="48.7" y="100"><title>Jan: +94,47 • 100,0% (1W/0L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="59.7" y="95">94</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="59.7" y="161">Jan</text><rect fill="#ef4444" height="1.5" opacity="0.88" rx="3" width="22" x="88" y="105.2"><title>Fev: -2,80 • 64,3% (9W/5L)</title></rect><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="99" y="161">Fev</text><rect fill="#38bdf8" height="51.5" opacity="0.88" rx="3" width="22" x="127.3" y="53.7"><title>Mar: +942,30 • 72,2% (13W/5L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="138.3" y="48.7">942</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="138.3" y="161">Mar</text><rect fill="#38bdf8" height="4.4" opacity="0.88" rx="3" width="22" x="166.7" y="100.8"><title>Abr: +79,81 • 75,0% (6W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="177.7" y="95.8">80</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="177.7" y="161">Abr</text><rect fill="#38bdf8" height="20.4" opacity="0.88" rx="3" width="22" x="206" y="84.8"><title>Mai: +372,72 • 66,7% (10W/5L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="217" y="79.8">373</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="217" y="161">Mai</text><rect fill="#38bdf8" height="85.2" opacity="0.88" rx="3" width="22" x="245.3" y="20"><title>Jun: +1.558,96 • 88,9% (16W/2L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="256.3" y="15">1,56k</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="256.3" y="161">Jun</text><rect fill="#ef4444" height="34.8" opacity="0.88" rx="3" width="22" x="284.7" y="105.2"><title>Jul: -636,36 • 57,1% (8W/6L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="295.7" y="134">-636</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="295.7" y="161">Jul</text><rect fill="#38bdf8" height="23.5" opacity="0.88" rx="3" width="22" x="324" y="81.7"><title>Ago: +429,16 • 66,7% (10W/5L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="335" y="76.7">429</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="335" y="161">Ago</text><rect fill="#ef4444" height="38.8" opacity="0.88" rx="3" width="22" x="363.3" y="105.2"><title>Set: -709,81 • 60,0% (6W/4L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="374.3" y="138">-710</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="374.3" y="161">Set</text><rect fill="#38bdf8" height="12.3" opacity="0.88" rx="3" width="22" x="402.7" y="92.9"><title>Out: +225,58 • 58,8% (10W/7L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="413.7" y="87.9">226</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="413.7" y="161">Out</text><rect fill="#ef4444" height="34.3" opacity="0.88" rx="3" width="22" x="442" y="105.2"><title>Nov: -628,21 • 61,5% (16W/10L)</title></rect><text fill="#0b1626" font-size="10" text-anchor="middle" x="453" y="133.5">-628</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="453" y="161">Nov</text><rect fill="#38bdf8" height="26.7" opacity="0.88" rx="3" width="22" x="481.3" y="78.5"><title>Dez: +488,16 • 64,3% (9W/5L)</title></rect><text fill="#9fb0c7" font-size="10" text-anchor="middle" x="492.3" y="73.5">488</text><text fill="#8ea1ba" font-size="10.5" text-anchor="middle" x="492.3" y="161">Dez</text></svg></div>
-<table><thead><tr><th>Mês</th><th class="num">All-4 1% (rec.)</th><th class="num">Hybrid A/N4 1%</th></tr></thead><tbody>
-<tr><td><b>Jan</b></td>
-<td class="mcell"><span class="pos">+47,23</span><span class="wr">100,0%</span></td>
-<td class="mcell"><span class="pos">+18,90</span><span class="wr">100,0%</span></td>
-</tr>
-<tr><td><b>Fev</b></td>
-<td class="mcell"><span class="neg">-1,40</span><span class="wr">64,3%</span></td>
-<td class="mcell"><span class="neg">-5,94</span><span class="wr">64,3%</span></td>
-</tr>
-<tr><td><b>Mar</b></td>
-<td class="mcell"><span class="pos">+471,15</span><span class="wr">72,2%</span></td>
-<td class="mcell"><span class="pos">+276,85</span><span class="wr">72,2%</span></td>
-</tr>
-<tr><td><b>Abr</b></td>
-<td class="mcell"><span class="pos">+39,90</span><span class="wr">75,0%</span></td>
-<td class="mcell"><span class="pos">+34,97</span><span class="wr">75,0%</span></td>
-</tr>
-<tr><td><b>Mai</b></td>
-<td class="mcell"><span class="pos">+186,36</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="pos">+4,85</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Jun</b></td>
-<td class="mcell"><span class="pos">+779,48</span><span class="wr">88,9%</span></td>
-<td class="mcell"><span class="pos">+634,02</span><span class="wr">88,9%</span></td>
-</tr>
-<tr><td><b>Jul</b></td>
-<td class="mcell"><span class="neg">-318,18</span><span class="wr">57,1%</span></td>
-<td class="mcell"><span class="neg">-253,24</span><span class="wr">57,1%</span></td>
-</tr>
-<tr><td><b>Ago</b></td>
-<td class="mcell"><span class="pos">+214,56</span><span class="wr">66,7%</span></td>
-<td class="mcell"><span class="neg">-127,72</span><span class="wr">66,7%</span></td>
-</tr>
-<tr><td><b>Set</b></td>
-<td class="mcell"><span class="neg">-354,93</span><span class="wr">60,0%</span></td>
-<td class="mcell"><span class="neg">-139,88</span><span class="wr">60,0%</span></td>
-</tr>
-<tr><td><b>Out</b></td>
-<td class="mcell"><span class="pos">+112,78</span><span class="wr">58,8%</span></td>
-<td class="mcell"><span class="neg">-17,91</span><span class="wr">58,8%</span></td>
-</tr>
-<tr><td><b>Nov</b></td>
-<td class="mcell"><span class="neg">-314,12</span><span class="wr">61,5%</span></td>
-<td class="mcell"><span class="neg">-213,19</span><span class="wr">61,5%</span></td>
-</tr>
-<tr><td><b>Dez</b></td>
-<td class="mcell"><span class="pos">+244,08</span><span class="wr">64,3%</span></td>
-<td class="mcell"><span class="pos">+135,92</span><span class="wr">64,3%</span></td>
-</tr>
-</tbody></table></div>
-<div class="asset-note"><b>US100:</b> 1% é o recomendado; 2% é ~2x o líquido do 1% (mesmos 356 trades e acerto). O híbrido A/N4 é pior (1% +3.913,48; 2% ~2,13x, DD 17,23%). 2022–2024 M1; 2025–2026 ticks reais.</div>
-</section><div class="footer">
-*2026 até 16/12, parcial e in-sample. US30 todo em M1 OHLC; US100 2022–2024 M1 e 2025–2026 ticks reais; XAUUSD ticks reais. A EA principal instalada é a XAUUSD. US30/US100 são presets de pesquisa. Nenhuma ordem real foi enviada. Backtests não garantem resultados futuros.<br/>
-Fontes: R0134 (XAU 2%), R0135 (XAU hybrid), R0137 (US30 C2000/hybrid C2000+A e US100 all-4/hybrid A/N4), R0136 (EA final).
-</div></div>
-  </section>
-  <div class="footer-main">Marketcicle Adaptive · R0138 · Atualizado em 19/12/2026. Este HTML é um painel estático de consulta dos relatórios de backtest; não executa operações nem inicia backtests. Nenhuma ordem real foi enviada. Os resultados históricos não garantem resultados futuros.</div>
+  <div class="footer-main">Dados atualizados em 19/12/2026. Painel estático dos resultados aprovados; não executa operações nem inicia backtests. Nenhuma ordem real foi enviada. Resultados históricos não garantem resultados futuros.</div>
  </main>
 </div>
 <script>
-let DATA={profiles:[],monthly:[],benchmarkIds:[],years:[],months:[]};const COLORS={xau2:'#27c8f5',us30best:'#f5a524',us1001:'#aa82f6'};
-const LABELS={xau2:'XAUUSD — Perfil 2%',us30best:'US30 — C2000 isolado',us1001:'US100 — All-4 1% recomendado'};
+let DATA={profiles:[],monthly:[],benchmarkIds:[],years:[],months:[]};const COLORS={'xau-p1-r2':'#27c8f5','us30-p1-rx':'#f5a524','us100-p1-r1':'#aa82f6'};
 const MONTHS=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 let byId=Object.fromEntries(DATA.profiles.map(p=>[p.id,p]));
 const money=n=>{const s=Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});return (n<0?'-':' +').replace(' ','')+'US$ '+s;};
 const compact=n=>{const a=Math.abs(n);return (n<0?'-':'')+(a>=1000?(a/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+'k':a.toLocaleString('pt-BR',{maximumFractionDigits:0}));};
 const num=v=>Number(v);
+const profileCaption=p=>p.asset+' · '+p.name+' — '+p.risk;
 function selectedProfiles(){
- const asset=document.getElementById('assetFilter').value, prof=document.getElementById('profileFilter').value, model=document.getElementById('modelFilter').value;
- return DATA.profiles.filter(p=>(asset==='all'||p.asset===asset)&&(prof==='all'||p.id===prof)&&(model==='all'||p.model===model));
+ const asset=document.getElementById('assetFilter').value, prof=document.getElementById('profileFilter').value;
+ return DATA.profiles.filter(p=>(asset==='all'||p.asset===asset)&&(prof==='all'||p.id===prof));
 }
 function fillProfileOptions(){
- const asset=document.getElementById('assetFilter').value, model=document.getElementById('modelFilter').value;
- const sel=document.getElementById('profileFilter'), old=sel.value;
- const list=DATA.profiles.filter(p=>(asset==='all'||p.asset===asset)&&(model==='all'||p.model===model));
- sel.innerHTML='<option value="all">Todos</option>'+list.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+ const asset=document.getElementById('assetFilter').value, sel=document.getElementById('profileFilter'), old=sel.value;
+ const list=DATA.profiles.filter(p=>asset==='all'||p.asset===asset);
+ sel.innerHTML='<option value="all">Todos</option>'+list.map(p=>`<option value="${p.id}">${p.name} — ${p.risk}</option>`).join('');
  if(list.some(p=>p.id===old)) sel.value=old; else sel.value='all';
 }
 function renderKPIs(list){
@@ -1096,9 +257,9 @@ function renderKPIs(list){
  if(!list.length){root.innerHTML='<div class="kpi"><div class="k-label">Nenhum perfil corresponde aos filtros</div></div>';return;}
  const best=[...list].sort((a,b)=>b.totalNum-a.totalNum)[0], low=[...list].sort((a,b)=>a.ddNum-b.ddNum)[0], pf=[...list].sort((a,b)=>b.pfNum-a.pfNum)[0];
  const items=[
-  {label:'Maior lucro líquido',value:money(best.totalNum),note:best.asset+' · '+best.name,cls:best.totalNum>=0?'pos':'neg'},
-  {label:'Menor drawdown máximo',value:low.dd,note:low.asset+' · '+low.name,cls:'cyan'},
-  {label:'Maior Profit Factor',value:pf.pf.replace('.',','),note:pf.asset+' · '+pf.name,cls:'amber'},
+  {label:'Maior lucro líquido',value:money(best.totalNum),note:profileCaption(best),cls:best.totalNum>=0?'pos':'neg'},
+  {label:'Menor drawdown máximo',value:low.dd,note:profileCaption(low),cls:'cyan'},
+  {label:'Maior Profit Factor',value:pf.pf.replace('.',','),note:profileCaption(pf),cls:'amber'},
   {label:'Perfis no filtro',value:String(list.length),note:'Configurações comparadas',cls:''}
  ];
  root.innerHTML=items.map(x=>`<div class="kpi"><div class="k-label">${x.label}</div><div class="k-val ${x.cls}">${x.value}</div><div class="k-note">${x.note}</div></div>`).join('');
@@ -1118,41 +279,37 @@ function renderChart(list){
  for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4, yy=y(v);s+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#1d3a59" stroke-width="1"/><text x="${L-8}" y="${yy+3}" fill="#7894af" font-size="9" text-anchor="end">${compact(v)}</text>`;}
  const zero=y(0);s+=`<line x1="${L}" y1="${zero}" x2="${W-R}" y2="${zero}" stroke="#66809a" stroke-dasharray="4 4"/>`;
  years.forEach((yr,i)=>s+=`<text x="${x(i)}" y="${H-9}" fill="#8ba6c0" font-size="10" text-anchor="middle">${yr}${yr===2026?'*':''}</text>`);
- series.forEach(p=>{const pts=years.map((yr,i)=>{const v=p.cum[DATA.years.indexOf(yr)];return v==null?null:`${x(i)},${y(v)}`;}).filter(Boolean); if(!pts.length)return; const color=COLORS[p.id]||'#43b6de';s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;years.forEach((yr,i)=>{const v=p.cum[DATA.years.indexOf(yr)];if(v==null)return;s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.6" fill="${color}"><title>${p.name} · ${yr}: ${money(v)}</title></circle>`;});const end=p.cum[DATA.years.indexOf(years[years.length-1])];s+=`<text x="${W-R-2}" y="${Math.max(T+11,y(end)-8)}" fill="${color}" font-size="10" text-anchor="end" font-weight="700">${compact(end)}</text>`;});
+ series.forEach(p=>{const pts=years.map((yr,i)=>{const v=p.cum[DATA.years.indexOf(yr)];return v==null?null:`${x(i)},${y(v)}`;}).filter(Boolean); if(!pts.length)return; const color=COLORS[p.id]||'#43b6de';s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;years.forEach((yr,i)=>{const v=p.cum[DATA.years.indexOf(yr)];if(v==null)return;s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.6" fill="${color}"><title>${profileCaption(p)} · ${yr}: ${money(v)}</title></circle>`;});const end=p.cum[DATA.years.indexOf(years[years.length-1])];s+=`<text x="${W-R-2}" y="${Math.max(T+11,y(end)-8)}" fill="${color}" font-size="10" text-anchor="end" font-weight="700">${compact(end)}</text>`;});
  svg.innerHTML=s;
- legend.innerHTML=series.map(p=>`<span><i class="swatch" style="background:${COLORS[p.id]||'#43b6de'}"></i>${p.name}</span>`).join('');
+ legend.innerHTML=series.map(p=>`<span><i class="swatch" style="background:${COLORS[p.id]||'#43b6de'}"></i>${profileCaption(p)}</span>`).join('');
 }
 function renderRisk(list){
  const root=document.getElementById('riskList');
  if(!list.length){root.innerHTML='';return;}
  const sorted=[...list].sort((a,b)=>a.ddNum-b.ddNum),max=Math.max(10,...sorted.map(p=>p.ddNum));
- root.innerHTML=sorted.map(p=>{const cls=p.ddNum>20?'high':p.ddNum>12?'warn':'';return `<div class="risk-row"><div class="risk-name" title="${p.name}">${p.asset} · ${p.name.replace(p.asset,'').trim().slice(0,20)}</div><div class="risk-track"><div class="risk-fill ${cls}" style="width:${Math.max(2,p.ddNum/max*100)}%"></div></div><div class="risk-val">${p.dd.replace('.',',')}</div></div>`;}).join('');
+ root.innerHTML=sorted.map(p=>{const cls=p.ddNum>20?'high':p.ddNum>12?'warn':'';return `<div class="risk-row"><div class="risk-name" title="${profileCaption(p)}">${profileCaption(p)}</div><div class="risk-track"><div class="risk-fill ${cls}" style="width:${Math.max(2,p.ddNum/max*100)}%"></div></div><div class="risk-val">${p.dd.replace('.',',')}</div></div>`;}).join('');
  const low=sorted[0];document.getElementById('riskConclusion').innerHTML=`<b>Menor risco no filtro:</b> ${low.asset} — ${low.name} com drawdown máximo de <b>${low.dd.replace('.',',')}</b>. Compare o risco com o lucro líquido antes de escolher um perfil.`;
 }
 function renderTable(list){
  const rows=document.getElementById('summaryRows');document.getElementById('profileCount').textContent=list.length+' perfis';
  const best=[...list].sort((a,b)=>b.totalNum-a.totalNum)[0],low=[...list].sort((a,b)=>a.ddNum-b.ddNum)[0];
- rows.innerHTML=list.map(p=>{const cls=p.id===best?.id?'row-best':p.id===low?.id?'row-lowrisk':'';const tags=(p.id===best?.id?'<span class="badge">Maior líquido</span>':'')+(p.id===low?.id?'<span class="badge blue">Menor DD</span>':'');return `<tr class="${cls}"><td><span class="asset-chip">${p.asset}</span><span class="profile-name">${p.name.replace(p.asset,'').replace('—','').trim()}</span>${tags}</td><td class="num">${p.tradesNum.toLocaleString('pt-BR')}</td><td class="num">${p.win.replace('.',',')}</td><td class="num">${p.pf.replace('.',',')}</td><td class="num">${p.dd.replace('.',',')}</td><td class="num ${p.totalNum>=0?'pos':'neg'}"><b>${money(p.totalNum)}</b></td><td class="num ${p.annualNum[4]>=0?'pos':'neg'}">${money(p.annualNum[4])}</td></tr>`;}).join('');
- document.getElementById('annualDetails').innerHTML=list.map(p=>`<div class="year-mini"><b>${p.asset} · ${p.name}</b><br>${DATA.years.map((y,i)=>y+': '+money(p.annualNum[i])).join(' &nbsp; | &nbsp; ')}<br><span style="color:#8ca6bf">Execução: ${p.modelLabel}</span></div>`).join('');
+ rows.innerHTML=list.map(p=>{const cls=p.id===best?.id?'row-best':p.id===low?.id?'row-lowrisk':'';const tags=(p.id===best?.id?'<span class="badge">Maior líquido</span>':'')+(p.id===low?.id?'<span class="badge blue">Menor DD</span>':'');return `<tr class="${cls}"><td><span class="asset-chip">${p.asset}</span><span class="profile-name">${p.name} — ${p.risk}</span>${tags}</td><td class="num">${p.tradesNum.toLocaleString('pt-BR')}</td><td class="num">${p.win.replace('.',',')}</td><td class="num">${p.pf.replace('.',',')}</td><td class="num">${p.dd.replace('.',',')}</td><td class="num ${p.totalNum>=0?'pos':'neg'}"><b>${money(p.totalNum)}</b></td><td class="num ${p.annualNum[4]>=0?'pos':'neg'}">${money(p.annualNum[4])}</td></tr>`;}).join('');
+ document.getElementById('annualDetails').innerHTML=list.map(p=>`<div class="year-mini"><b>${profileCaption(p)}</b><br>${DATA.years.map((y,i)=>y+': '+money(p.annualNum[i])).join(' &nbsp; | &nbsp; ')}<br><span style="color:#8ca6bf"></span></div>`).join('');
 }
 function renderHeatmap(){
- const year=document.getElementById('heatYear').value,root=document.getElementById('heatmap'),asset=document.getElementById('assetFilter').value,model=document.getElementById('modelFilter').value;
- const ids=DATA.benchmarkIds.map(id=>byId[id]).filter(p=>(asset==='all'||p.asset===asset)&&(model==='all'||p.model===model));
+ const year=document.getElementById('heatYear').value,root=document.getElementById('heatmap'),asset=document.getElementById('assetFilter').value;
+ const ids=DATA.benchmarkIds.map(id=>byId[id]).filter(p=>p&&(asset==='all'||p.asset===asset));
  let out='<div class="hm-month"></div>'+MONTHS.map(m=>`<div class="hm-month">${m}</div>`).join('');
- ids.forEach(p=>{const rows=DATA.monthly[p.id]?.[year]||[];out+=`<div class="hm-name" title="${p.name}">${p.asset}</div>`;for(let i=0;i<12;i++){const d=rows[i];if(!d||d.net===null){out+='<div class="hm-cell empty" title="Sem dados">—</div>';continue;}const cls=d.net>=0?'pos':'neg',tip=`${p.name} · ${MONTHS[i]}/${year} · ${money(d.net)} · Acerto ${d.win||'—'}`;out+=`<div class="hm-cell ${cls}" title="${tip}">${d.net>=0?'+':'−'}</div>`;}});
+ ids.forEach(p=>{const rows=DATA.monthly[p.id]?.[year]||[];out+=`<div class="hm-name" title="${profileCaption(p)}">${profileCaption(p)}</div>`;for(let i=0;i<12;i++){const d=rows[i];if(!d||d.net===null){out+='<div class="hm-cell empty" title="Sem dados">—</div>';continue;}const cls=d.net>=0?'pos':'neg',tip=`${profileCaption(p)} · ${MONTHS[i]}/${year} · ${money(d.net)} · Acerto ${d.win||'—'}`;out+=`<div class="hm-cell ${cls}" title="${tip}">${d.net>=0?'+':'−'}</div>`;}});
  if(!ids.length)out='<div style="grid-column:1/-1;color:#91a9c1;padding:15px">Nenhum perfil de referência para os filtros selecionados.</div>';
  root.innerHTML=out;
 }
 function renderAll(){fillProfileOptions();const list=selectedProfiles();renderKPIs(list);renderChart(list);renderRisk(list);renderTable(list);renderHeatmap();}
-['assetFilter','profileFilter','periodFilter','modelFilter'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(id==='assetFilter'||id==='modelFilter')fillProfileOptions();renderAll();}));
+['assetFilter','profileFilter','periodFilter'].forEach(id=>document.getElementById(id).addEventListener('change',renderAll));
 document.getElementById('heatYear').addEventListener('change',renderHeatmap);
-document.getElementById('resetBtn').addEventListener('click',()=>{document.getElementById('assetFilter').value='all';document.getElementById('modelFilter').value='all';document.getElementById('periodFilter').value='2022';document.getElementById('profileFilter').value='all';document.getElementById('heatYear').value='2026';renderAll();});
+document.getElementById('resetBtn').addEventListener('click',()=>{document.getElementById('assetFilter').value='all';document.getElementById('periodFilter').value='2022';document.getElementById('profileFilter').value='all';document.getElementById('heatYear').value='2026';renderAll();});
 document.getElementById('printBtn').addEventListener('click',()=>window.print());
 document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.remove('active'));a.classList.add('active');}));
-// Preserve the detailed asset/year drilldown controls from the source dashboard.
-const tabs=document.querySelectorAll('.legacy .tab'),panels=document.querySelectorAll('.legacy .panel');
-tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');panels.forEach(p=>p.classList.toggle('active',p.id==='panel-'+t.dataset.asset));}));
-document.querySelectorAll('.legacy .yearbtn').forEach(btn=>btn.addEventListener('click',()=>{const panel=btn.closest('.panel');panel.querySelectorAll('.yearbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');panel.querySelectorAll('.monthly[data-year]').forEach(m=>m.classList.toggle('active',m.dataset.year===btn.dataset.year));}));
 fetch('./data/backtests.json?v=1', {cache:'no-store'})
 .then(async response => {
   if (!response.ok) throw new Error('HTTP ' + response.status);
