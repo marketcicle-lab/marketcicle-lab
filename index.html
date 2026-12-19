@@ -361,6 +361,26 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 .official-table .annual-year-row.negative-row td{background:rgba(240,83,99,.025)}
 .official-table .annual-year-row.positive-row td:first-child{border-left:2px solid #29c985}
 .official-table .annual-year-row.negative-row td:first-child{border-left:2px solid #ec6573}
+.annual-best-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+.annual-best-loading{grid-column:1/-1;padding:13px;border:1px dashed #31516e;border-radius:9px;color:#91a9c1;font-size:9px}
+.annual-best-card{min-width:0;padding:11px;border:1px solid #2b6b65;border-radius:10px;background:linear-gradient(145deg,rgba(15,55,62,.75),rgba(8,27,43,.96));box-shadow:inset 0 1px 0 rgba(99,230,190,.08)}
+.annual-best-card-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:8px}
+.annual-best-card-head b{font-size:11px;letter-spacing:.06em;color:#8ee8d0}
+.annual-best-pill{font-size:7px;font-weight:900;letter-spacing:.06em;color:#082b25;background:#66e0b4;padding:4px 6px;border-radius:5px;white-space:nowrap}
+.annual-best-test{font-size:10px;font-weight:850;color:#f0f8ff;line-height:1.4}
+.annual-best-risk{font-size:8px;color:#a7c0d5;margin-top:2px}
+.annual-best-metrics{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:5px;margin-top:10px}
+.annual-best-metric{min-width:0;padding:7px 6px;border:1px solid rgba(63,101,127,.45);border-radius:7px;background:rgba(4,18,31,.55)}
+.annual-best-metric span{display:block;color:#86a4bd;font-size:7px;text-transform:uppercase;letter-spacing:.04em}
+.annual-best-metric strong{display:block;margin-top:4px;color:#eef7ff;font-size:10px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.annual-best-metric .positive{color:#45dfa1}.annual-best-metric .negative{color:#ff7c88}
+.annual-best-alternates{display:grid;gap:4px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(63,101,127,.35);color:#9db5c9;font-size:8px;line-height:1.4}
+.annual-best-alternates b{color:#d9e9f5}
+.best-test-badge{display:inline-block;vertical-align:middle;margin-left:7px;padding:3px 5px;border-radius:4px;background:rgba(54,211,157,.15);border:1px solid rgba(81,221,174,.45);color:#6fe4b6;font-size:7px;font-weight:900;letter-spacing:.05em}
+.official-table .annual-test-heading.best-test-row td{background:rgba(26,119,91,.20);border-top:1px solid rgba(81,221,174,.35)}
+@media(max-width:1050px){.annual-best-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.annual-best-grid{grid-template-columns:1fr}.annual-best-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 
 .official-notes{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:10px}
 .official-dd-note,.official-source-note{padding:9px 11px;border-radius:8px;font-size:9px;line-height:1.5;color:#adc1d3;background:rgba(11,34,54,.78)}
@@ -425,6 +445,8 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
   </section>
   <section class="official-panel official-annual-panel">
    <div class="official-panel-head"><div><b>Resultado anual por ativo e perfil</b><small>Agrupado por ativo e teste; anos positivos primeiro, sem somar estratégias</small></div></div>
+   <div id="annualBestByAsset" class="annual-best-grid"><div class="annual-best-loading">Calculando o melhor equilíbrio por ativo…</div></div>
+   <div class="official-source-note annual-ranking-note">Critério do destaque: ranking com pesos iguais para maior lucro líquido, menor drawdown e maior Profit Factor. Em caso de empate na pontuação, prevalece o menor drawdown.</div>
    <div class="official-table-wrap"><table class="official-table">
     <thead><tr><th>Ano</th><th class="num">Líquido anual</th><th class="num">DD global do perfil</th><th class="num">PF global do perfil</th></tr></thead>
     <tbody id="annualProfileRows"><tr><td colspan="4">Carregando resultados por ativo e perfil…</td></tr></tbody>
@@ -741,9 +763,30 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
      const profiles=ds.profiles||[];
      const assetOrder=[...new Set(profiles.map(p=>p.asset))];
      const fmt=n=>(n<0?'−':' +').replace(' ','')+'US$ '+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+     const fmtPct=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
      const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+     const bestByAsset=new Map();
+     const rankFor=(items,key,descending)=>{
+      const sorted=[...items].sort((a,b)=>descending?Number(b[key])-Number(a[key]):Number(a[key])-Number(b[key]));
+      const ranks=new Map();let lastValue=null,lastRank=0;
+      sorted.forEach((p,i)=>{const value=Number(p[key]);if(i===0||value!==lastValue)lastRank=i+1;ranks.set(p.id,lastRank);lastValue=value;});
+      return ranks;
+     };
+     const bestCards=assetOrder.map(asset=>{
+      const items=profiles.filter(p=>p.asset===asset);
+      const rp=rankFor(items,'totalNum',true),rd=rankFor(items,'ddNum',false),rf=rankFor(items,'pfNum',true);
+      const scored=items.map(p=>({...p,_score:rp.get(p.id)+rd.get(p.id)+rf.get(p.id)}));
+      scored.sort((a,b)=>a._score-b._score||Number(a.ddNum)-Number(b.ddNum)||Number(b.pfNum)-Number(a.pfNum)||Number(b.totalNum)-Number(a.totalNum));
+      const best=scored[0],maxProfit=[...items].sort((a,b)=>Number(b.totalNum)-Number(a.totalNum))[0],minDD=[...items].sort((a,b)=>Number(a.ddNum)-Number(b.ddNum))[0];
+      bestByAsset.set(asset,best);
+      const testLabel=p=>(p.name||'Teste')+' · risco '+(p.risk||'Não informado');
+      return '<article class="annual-best-card"><div class="annual-best-card-head"><b>'+escapeHtml(asset)+'</b><span class="annual-best-pill">MELHOR EQUILÍBRIO</span></div><div class="annual-best-test">'+escapeHtml(testLabel(best))+'</div><div class="annual-best-risk">Pontuação de ranking: '+best._score+' (menor é melhor)</div><div class="annual-best-metrics"><div class="annual-best-metric"><span>Lucro líquido</span><strong class="'+(Number(best.totalNum)>=0?'positive':'negative')+'">'+fmt(Number(best.totalNum))+'</strong></div><div class="annual-best-metric"><span>DD global</span><strong>'+fmtPct(best.ddNum)+'</strong></div><div class="annual-best-metric"><span>Profit Factor</span><strong>'+escapeHtml(best.pf)+'</strong></div></div><div class="annual-best-alternates"><div><b>Maior lucro:</b> '+escapeHtml(testLabel(maxProfit))+' · '+fmt(Number(maxProfit.totalNum))+'</div><div><b>Menor DD:</b> '+escapeHtml(testLabel(minDD))+' · '+fmtPct(minDD.ddNum)+'</div></div></article>';
+     });
+     const bestContainer=document.getElementById('annualBestByAsset');
+     if(bestContainer)bestContainer.innerHTML=bestCards.join('');
      let html='';
      assetOrder.forEach(asset=>{
+      const best=bestByAsset.get(asset);
       const tests=profiles.filter(p=>p.asset===asset).sort((a,b)=>{
        const pa=Number((String(a.name||'').match(/\d+/)||[999])[0]);
        const pb=Number((String(b.name||'').match(/\d+/)||[999])[0]);
@@ -756,7 +799,8 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
       html+='<tr class="annual-asset-heading"><td colspan="4">'+escapeHtml(asset)+'</td></tr>';
       tests.forEach(p=>{
        const risk=p.risk||'Não informado';
-       html+='<tr class="annual-test-heading"><td colspan="4">'+escapeHtml(p.name||'Teste')+' · Risco '+escapeHtml(risk)+'</td></tr>';
+       const isBest=best&&p.id===best.id;
+       html+='<tr class="annual-test-heading'+(isBest?' best-test-row':'')+'"><td colspan="4">'+escapeHtml(p.name||'Teste')+' · Risco '+escapeHtml(risk)+(isBest?'<span class="best-test-badge">MELHOR EQUILÍBRIO</span>':'')+'</td></tr>';
        const annual=(p.annualNum||[]).map((net,i)=>({year:years[i],net})).filter(r=>Number.isFinite(r.net));
        const positives=annual.filter(r=>r.net>0).sort((a,b)=>a.year-b.year);
        const neutral=annual.filter(r=>r.net===0).sort((a,b)=>a.year-b.year);
