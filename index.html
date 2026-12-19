@@ -826,7 +826,6 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
        return Number.isFinite(ra)&&Number.isFinite(rb)?ra-rb:0;
       });
       const bestItems=profiles.filter(p=>p.asset===asset);
-      const best=bestByAsset.get(asset);
       const maxProfit=[...bestItems].sort((a,b)=>Number(b.totalNum)-Number(a.totalNum))[0];
       const minDD=[...bestItems].sort((a,b)=>Number(a.ddNum)-Number(b.ddNum))[0];
       const testLabel=p=>(p.name||'Teste')+' · risco '+(p.risk||'Não informado');
