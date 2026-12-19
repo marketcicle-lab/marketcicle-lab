@@ -193,6 +193,96 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 @media(max-width:900px){.hybrid-channels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:450px){.hybrid-channels{grid-template-columns:1fr 1fr;gap:7px}.hybrid-channel{padding:9px}.hybrid-channel h3{font-size:12px}.hybrid-channel p{font-size:9px}}
 
+
+/* Executive panel: responsive summary and financial transparency */
+.hybrid-featured{align-items:center;min-height:94px;padding:15px 18px;gap:14px}
+.hybrid-featured-copy{min-width:0}
+.hybrid-featured h2{overflow-wrap:anywhere}
+.hybrid-featured p{max-width:900px}
+.hybrid-profile-note{margin-bottom:12px}
+.hybrid-summary{margin:0 0 18px;padding:15px;border:1px solid #274866;border-radius:14px;background:linear-gradient(155deg,rgba(14,34,56,.98),rgba(7,21,37,.98));box-shadow:0 9px 26px rgba(0,0,0,.18)}
+.hybrid-summary-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:12px}
+.hybrid-summary-eyebrow{font-size:9px;font-weight:850;color:#ffd36e;text-transform:uppercase;letter-spacing:.13em}
+.hybrid-summary-head h2{font-size:15px;margin:4px 0 0;line-height:1.25;color:#eff7ff;overflow-wrap:anywhere}
+.hybrid-summary-hint{max-width:420px;color:#91abc4;font-size:10px;line-height:1.45;text-align:right}
+.hybrid-metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.hybrid-metric{min-width:0;min-height:94px;padding:11px 12px;border:1px solid #25425f;border-radius:10px;background:linear-gradient(145deg,#102942,#0a1b2d);display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.hybrid-metric>span{font-size:9px;line-height:1.35;color:#95aec5;font-weight:750;text-transform:uppercase;letter-spacing:.045em}
+.hybrid-metric>strong{font-size:19px;line-height:1.15;color:#edf6ff;font-weight:850;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.hybrid-metric>small{font-size:9px;line-height:1.4;color:#829db7}
+.hybrid-metric-worst>strong{font-size:15px}
+.hybrid-metric .positive{color:#39d995}
+.hybrid-metric .negative{color:#ff7a86}
+.hybrid-annual{margin-top:13px;padding-top:12px;border-top:1px solid #223d59}
+.hybrid-annual-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hybrid-annual-head b{display:block;font-size:11px;color:#e8f2fb}
+.hybrid-annual-head small{display:block;color:#8da8c1;font-size:9px;margin-top:3px}
+.hybrid-annual-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.hybrid-annual-year{padding:9px 10px;border:1px solid #23415e;border-radius:8px;background:#091a2c;min-width:0}
+.hybrid-annual-year span{display:block;font-size:9px;color:#8fa9c1}
+.hybrid-annual-year b{display:block;margin-top:4px;font-size:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.hybrid-annual-year small{display:block;margin-top:3px;font-size:8px;color:#819bb4;line-height:1.35}
+.hybrid-annual-empty{grid-column:1/-1;color:#8fa9c1;font-size:10px;padding:10px;border:1px dashed #2b4864;border-radius:8px}
+.hybrid-data-caveat{margin-top:11px;padding:9px 11px;border-left:3px solid #d7a43b;border-radius:0 7px 7px 0;background:rgba(194,138,35,.08);color:#b1c2d2;font-size:9px;line-height:1.5}
+@media(max-width:1250px){
+ .hybrid-metrics-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hybrid-annual-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .sidebar{position:relative;height:auto;min-height:0;padding:12px 12px 9px;gap:10px}
+ .brand{padding:0 5px 10px}
+ .nav{display:flex;flex-direction:row;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;gap:6px;padding:0 0 5px}
+ .nav a{flex:0 0 auto;padding:9px 10px}
+ .workspace{padding:14px 12px 24px}
+ .topbar{align-items:stretch}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .filter{min-width:0}
+ .filter select{width:100%;min-width:0}
+ .hybrid-summary-head{align-items:flex-start;flex-direction:column}
+ .hybrid-summary-hint{text-align:left;max-width:none}
+ .hybrid-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hybrid-annual-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ body{font-size:13px}
+ .workspace{padding:11px 9px 20px}
+ .heading h1{font-size:19px}
+ .heading p{font-size:10px;line-height:1.45}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .filter label{font-size:9px}
+ .filter select{padding:9px 7px;font-size:11px}
+ .action{font-size:10px;padding:9px 7px}
+ .hybrid-featured{display:grid;grid-template-columns:38px minmax(0,1fr);gap:9px;padding:12px;min-height:0}
+ .hybrid-featured-mark{grid-row:1 / span 2;width:38px;height:38px;flex-basis:38px;font-size:20px}
+ .hybrid-featured-copy{grid-column:2}
+ .hybrid-featured-eyebrow{font-size:8px}
+ .hybrid-featured h2{font-size:15px}
+ .hybrid-featured p{font-size:9px;line-height:1.4}
+ .hybrid-featured-tag{grid-column:2;justify-self:start;margin:0;padding:5px 8px;font-size:8px}
+ .hybrid-channels{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .hybrid-channel{padding:9px}
+ .hybrid-channel h3{font-size:12px}
+ .hybrid-channel p{font-size:9px}
+ .hybrid-profile-note{font-size:9px;padding:8px}
+ .hybrid-summary{padding:11px;margin-bottom:13px}
+ .hybrid-summary-head h2{font-size:13px}
+ .hybrid-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .hybrid-metric{min-height:88px;padding:9px}
+ .hybrid-metric>span{font-size:8px}
+ .hybrid-metric>strong{font-size:16px}
+ .hybrid-metric-worst>strong{font-size:13px}
+ .hybrid-metric>small{font-size:8px}
+ .hybrid-annual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .summary-table{min-width:680px}
+ .bottom-grid,.lower-grid,.top-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){
+ .hybrid-metrics-grid{grid-template-columns:minmax(0,1fr)}
+ .filters{grid-template-columns:minmax(0,1fr)}
+ .hybrid-annual-grid{grid-template-columns:minmax(0,1fr)}
+}
+
 </style>
 </head>
 <body>
@@ -226,7 +316,7 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
    <div class="hybrid-featured-mark" aria-hidden="true">H</div>
    <div class="hybrid-featured-copy">
     <div class="hybrid-featured-eyebrow">Perfil em destaque</div>
-    <h2>Perfil Híbrido <span>Marketcicle Adaptive v1.71</span></h2>
+    <h2>Perfil Híbrido <span>Marketcicle Adaptive</span></h2>
     <p>PERFIL é o portfólio completo: quatro canais independentes, com risco percentual nos Perfis 1 e 2 e lote fixo nos Perfis 3 e 4.</p>
    </div>
    <div class="hybrid-featured-tag">Perfil geral</div>
@@ -253,7 +343,31 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
     <p>Dimensionamento: <strong>lote fixo 0,02</strong></p>
    </article>
   </section>
-  <div class="hybrid-profile-note">O Perfil Híbrido é o conjunto dos quatro canais. A tabela histórica de backtests abaixo mantém os registros já publicados; eles não são uma correspondência individual comprovada com estes quatro canais da EA oficial.</div>
+  <div class="hybrid-profile-note">O Perfil Híbrido é o conjunto dos quatro canais. Os resultados históricos existentes permanecem separados por ativo e perfil; não somamos configurações alternativas.</div>
+  <section class="hybrid-summary" id="hybrid-summary" aria-label="Resumo financeiro do backtest selecionado">
+   <div class="hybrid-summary-head">
+    <div>
+     <div class="hybrid-summary-eyebrow">Indicadores financeiros do backtest</div>
+     <h2 id="hybridSelectedProfile">Selecione um perfil para consultar os números</h2>
+    </div>
+    <div class="hybrid-summary-hint" id="hybridSummaryHint">Use os filtros de ativo e perfil acima. Perfis diferentes não são somados.</div>
+   </div>
+   <div class="hybrid-metrics-grid">
+    <article class="hybrid-metric"><span>Capital inicial utilizado</span><strong id="hybridCapitalStart">Não informado</strong><small id="hybridCapitalStartNote">A base publicada não contém saldo inicial.</small></article>
+    <article class="hybrid-metric"><span>Capital final / evolução</span><strong id="hybridCapitalEnd">Não calculável</strong><small id="hybridCapitalEndNote">Falta o capital inicial e a curva de saldo/equity.</small></article>
+    <article class="hybrid-metric"><span>Lucro líquido acumulado</span><strong id="hybridNet">—</strong><small id="hybridNetNote">Resultado do período disponível.</small></article>
+    <article class="hybrid-metric"><span>Profit Factor</span><strong id="hybridPF">—</strong><small id="hybridPFNote">PF global do registro selecionado.</small></article>
+    <article class="hybrid-metric"><span>Drawdown máximo global</span><strong id="hybridDD">—</strong><small id="hybridDDNote">Valor informado na base histórica.</small></article>
+    <article class="hybrid-metric"><span>Drawdown anual</span><strong id="hybridAnnualDD">Não disponível</strong><small id="hybridAnnualDDNote">A base não contém curva de equity por ano.</small></article>
+    <article class="hybrid-metric"><span>Drawdown mensal</span><strong id="hybridMonthlyDD">Não disponível</strong><small id="hybridMonthlyDDNote">Resultado mensal não é suficiente para calcular DD.</small></article>
+    <article class="hybrid-metric hybrid-metric-worst"><span>Pior resultado mensal líquido</span><strong id="hybridWorstMonth">—</strong><small id="hybridWorstMonthNote">Mês/ano e resultado líquido; não representa DD mensal.</small></article>
+   </div>
+   <div class="hybrid-annual">
+    <div class="hybrid-annual-head"><div><b>Resultado líquido por ano</b><small>Lucro/prejuízo anual publicado — não confundir com drawdown anual.</small></div></div>
+    <div class="hybrid-annual-grid" id="hybridAnnualResults"><div class="hybrid-annual-empty">Selecione um único perfil para visualizar a evolução anual.</div></div>
+   </div>
+   <div class="hybrid-data-caveat">Transparência da base: o arquivo atual fornece lucro anual/mensal, PF e DD máximo global. Não fornece capital inicial/final, série de saldo/equity, DD máximo por ano nem DD intramês. Esses campos ficam identificados como indisponíveis até que a fonte dos backtests contenha os dados necessários.</div>
+  </section>
   <div class="content-label"><span>Visão de performance</span><div class="status-pills"><span>2026 parcial até 16/12</span><span>Backtests históricos</span><span>Sem ordens reais</span></div></div>
   <div class="top-grid">
    <section class="card chart-card" aria-label="Evolução do resultado acumulado">
@@ -305,7 +419,7 @@ function selectedProfiles(){
 function fillProfileOptions(){
  const asset=document.getElementById('assetFilter').value, sel=document.getElementById('profileFilter'), old=sel.value;
  const list=DATA.profiles.filter(p=>asset==='all'||p.asset===asset);
- sel.innerHTML='<option value="all">Todos</option>'+list.map(p=>`<option value="${p.id}">${p.name} — ${p.risk}</option>`).join('');
+ sel.innerHTML='<option value="all">Todos</option>'+list.map(p=>`<option value="${p.id}">${p.asset} — ${p.name} — ${p.risk}</option>`).join('');
  if(list.some(p=>p.id===old)) sel.value=old; else sel.value='all';
 }
 function renderKPIs(list){
@@ -360,7 +474,61 @@ function renderHeatmap(){
  if(!ids.length)out='<div style="grid-column:1/-1;color:#91a9c1;padding:15px">Nenhum perfil de referência para os filtros selecionados.</div>';
  root.innerHTML=out;
 }
-function renderAll(){fillProfileOptions();const list=selectedProfiles();renderKPIs(list);renderChart(list);renderRisk(list);renderTable(list);renderHeatmap();}
+
+function renderHybridSummary(list){
+ const setMetric=(id,value,note,cls="")=>{
+  const el=document.getElementById(id);
+  if(el){el.textContent=value;el.classList.remove("positive","negative");if(cls)el.classList.add(cls);}
+  const n=document.getElementById(id+"Note");if(n&&note)n.textContent=note;
+ };
+ const title=document.getElementById("hybridSelectedProfile");
+ const hint=document.getElementById("hybridSummaryHint");
+ const annual=document.getElementById("hybridAnnualResults");
+ if(list.length!==1){
+  if(title) title.textContent="Selecione um único perfil para consultar os indicadores";
+  if(hint) hint.textContent="O painel não soma perfis alternativos. Escolha um ativo e um perfil nos filtros.";
+  setMetric("hybridCapitalStart","Não informado","A base publicada não contém saldo inicial.");
+  setMetric("hybridCapitalEnd","Não calculável","Falta o capital inicial e a curva de saldo/equity.");
+  setMetric("hybridNet","—","Selecione apenas um perfil.");
+  setMetric("hybridPF","—","Selecione apenas um perfil.");
+  setMetric("hybridDD","—","Selecione apenas um perfil.");
+  setMetric("hybridAnnualDD","Não disponível","A base não contém curva de equity por ano.");
+  setMetric("hybridMonthlyDD","Não disponível","Resultado mensal não permite calcular DD.");
+  setMetric("hybridWorstMonth","—","Selecione apenas um perfil.");
+  if(annual) annual.innerHTML='<div class="hybrid-annual-empty">Selecione um único perfil para visualizar o resultado líquido por ano.</div>';
+  return;
+ }
+ const p=list[0];
+ if(title) title.textContent=p.asset+" · "+p.name+" · "+p.risk;
+ if(hint) hint.textContent="Indicadores individuais deste registro. Nenhum outro perfil foi somado.";
+ setMetric("hybridCapitalStart","Não informado","O arquivo backtests.json não registra o capital inicial.");
+ setMetric("hybridCapitalEnd","Não calculável","Sem capital inicial e série de saldo/equity.");
+ setMetric("hybridNet",money(p.totalNum),"Lucro líquido acumulado no período.",p.totalNum>=0?"positive":"negative");
+ setMetric("hybridPF",String(p.pf).replace(".",","),"Profit Factor global do backtest.");
+ setMetric("hybridDD",p.dd,"Drawdown máximo global informado na fonte.");
+ setMetric("hybridAnnualDD","Não disponível","Faltam os picos e vales da curva anual.");
+ setMetric("hybridMonthlyDD","Não disponível","Falta a curva de equity intramês.");
+ let worst=null;
+ const byYear=DATA.monthly&&DATA.monthly[p.id]?DATA.monthly[p.id]:{};
+ Object.entries(byYear).forEach(([year,months])=>(months||[]).forEach((m,index)=>{
+  if(typeof m.net==="number"&&(!worst||m.net<worst.net)) worst={year,month:m.month||MONTHS[index]||"",net:m.net,win:m.win||""};
+ }));
+ if(worst){
+  const monthLabel=worst.month+"/"+worst.year;
+  setMetric("hybridWorstMonth",money(worst.net),monthLabel+" · pior resultado mensal líquido (não é DD).",worst.net<0?"negative":"positive");
+ }else{
+  setMetric("hybridWorstMonth","Sem dados","Não há resultado mensal numérico para este perfil.");
+ }
+ if(annual){
+  annual.innerHTML=(DATA.years||[]).map((year,i)=>{
+   const val=(p.annualNum||[])[i];
+   if(typeof val!=="number") return '<div class="hybrid-annual-year"><span>'+year+'</span><b>Não informado</b><small>Resultado anual indisponível</small></div>';
+   return '<div class="hybrid-annual-year"><span>'+year+'</span><b class="'+(val>=0?"positive":"negative")+'">'+money(val)+'</b><small>Resultado líquido anual · DD anual não informado</small></div>';
+  }).join("");
+ }
+}
+
+function renderAll(){fillProfileOptions();const list=selectedProfiles();renderKPIs(list);renderChart(list);renderRisk(list);renderTable(list);renderHeatmap();renderHybridSummary(list);}
 ['assetFilter','profileFilter','periodFilter'].forEach(id=>document.getElementById(id).addEventListener('change',renderAll));
 document.getElementById('heatYear').addEventListener('change',renderHeatmap);
 document.getElementById('resetBtn').addEventListener('click',()=>{document.getElementById('assetFilter').value='all';document.getElementById('periodFilter').value='2022';document.getElementById('profileFilter').value='all';document.getElementById('heatYear').value='2026';renderAll();});
