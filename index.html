@@ -1076,7 +1076,7 @@ Fontes: R0134 (XAU 2%), R0135 (XAU hybrid), R0137 (US30 C2000/hybrid C2000+A e U
 let DATA={profiles:[],monthly:[],benchmarkIds:[],years:[],months:[]};const COLORS={xau2:'#27c8f5',us30best:'#f5a524',us1001:'#aa82f6'};
 const LABELS={xau2:'XAUUSD — Perfil 2%',us30best:'US30 — C2000 isolado',us1001:'US100 — All-4 1% recomendado'};
 const MONTHS=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const byId=Object.fromEntries(DATA.profiles.map(p=>[p.id,p]));
+let byId=Object.fromEntries(DATA.profiles.map(p=>[p.id,p]));
 const money=n=>{const s=Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});return (n<0?'-':' +').replace(' ','')+'US$ '+s;};
 const compact=n=>{const a=Math.abs(n);return (n<0?'-':'')+(a>=1000?(a/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+'k':a.toLocaleString('pt-BR',{maximumFractionDigits:0}));};
 const num=v=>Number(v);
@@ -1161,6 +1161,7 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
 .then(payload => {
   if (!payload || !Array.isArray(payload.profiles)) throw new Error('Formato inválido em data/backtests.json');
   DATA = payload;
+  byId = Object.fromEntries(DATA.profiles.map(p=>[p.id,p]));
   renderAll();
   const stamp = document.getElementById('dataStamp');
   if (stamp) stamp.textContent = 'Dados carregados: ' + new Date().toLocaleString('pt-BR');
