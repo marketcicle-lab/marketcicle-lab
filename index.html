@@ -353,6 +353,15 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 .official-table td{padding:8px 6px;color:#d8e7f4;border-bottom:1px solid rgba(39,68,96,.55);white-space:nowrap}
 .official-table th.num,.official-table td.num{text-align:right;font-variant-numeric:tabular-nums}
 .official-table .official-total td{border-top:1px solid #456581;border-bottom:0;font-weight:850;color:#f5f9ff;background:rgba(42,110,151,.10)}
+.official-table .annual-asset-heading td{padding:11px 8px 7px;color:#63d4ff;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#0c2942;border-top:2px solid #315574;border-bottom:1px solid #315574}
+.official-table .annual-test-heading td{padding:8px;color:#e6f2fc;font-size:9px;font-weight:800;background:#10243a;border-bottom:1px solid #294661}
+.official-table .annual-status-heading td{padding:6px 8px;color:#8fa9c1;font-size:8px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(8,25,42,.85)}
+.official-table .annual-year-row td:first-child{padding-left:18px}
+.official-table .annual-year-row.positive-row td{background:rgba(32,185,119,.035)}
+.official-table .annual-year-row.negative-row td{background:rgba(240,83,99,.025)}
+.official-table .annual-year-row.positive-row td:first-child{border-left:2px solid #29c985}
+.official-table .annual-year-row.negative-row td:first-child{border-left:2px solid #ec6573}
+
 .official-notes{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:10px}
 .official-dd-note,.official-source-note{padding:9px 11px;border-radius:8px;font-size:9px;line-height:1.5;color:#adc1d3;background:rgba(11,34,54,.78)}
 .official-dd-note{border-left:3px solid #e3b454}
@@ -415,9 +424,9 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
    <div class="official-chart-wrap"><svg id="officialBalanceChart" viewBox="0 0 700 260" role="img" aria-label="Evolução anual do saldo da conta"></svg></div>
   </section>
   <section class="official-panel official-annual-panel">
-   <div class="official-panel-head"><div><b>Resultado anual por ativo e perfil</b><small>Cada combinação permanece independente; não há soma entre estratégias</small></div></div>
+   <div class="official-panel-head"><div><b>Resultado anual por ativo e perfil</b><small>Agrupado por ativo e teste; anos positivos primeiro, sem somar estratégias</small></div></div>
    <div class="official-table-wrap"><table class="official-table">
-    <thead><tr><th>Ano</th><th>Ativo</th><th>Perfil</th><th class="num">Risco</th><th class="num">Líquido anual</th><th class="num">DD global do perfil</th><th class="num">PF global do perfil</th></tr></thead>
+    <thead><tr><th>Ano</th><th class="num">Líquido anual</th><th class="num">DD global do perfil</th><th class="num">PF global do perfil</th></tr></thead>
     <tbody id="annualProfileRows"><tr><td colspan="7">Carregando resultados por ativo e perfil…</td></tr></tbody>
    </table></div>
    <div class="official-source-note">DD e PF são métricas globais do perfil no período completo, não métricas anuais. Cada linha mostra somente o resultado líquido daquele ano. Perfis diferentes nunca são somados.</div>
@@ -725,16 +734,51 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
   drawBalance(data);
   const profileBody=document.getElementById('annualProfileRows');
   if(profileBody){
-   fetch('./data/backtests.json?v=2',{cache:'no-store'})
+   fetch('./data/backtests.json?v=3',{cache:'no-store'})
     .then(r=>{if(!r.ok)throw new Error('Falha ao carregar perfis');return r.json();})
     .then(ds=>{
      const years=ds.years||[];
      const profiles=ds.profiles||[];
-     const rows=years.flatMap((year,i)=>profiles.map(p=>({year,asset:p.asset,profile:p.name,risk:p.risk||'Não informado',net:(p.annualNum||[])[i],dd:p.dd||'—',pf:p.pf||'—'})));
+     const assetOrder=[...new Set(profiles.map(p=>p.asset))];
      const fmt=n=>(n<0?'−':' +').replace(' ','')+'US$ '+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-     profileBody.innerHTML=rows.length?rows.map(r=>'<tr><td>'+r.year+'</td><td>'+r.asset+'</td><td>'+r.profile+'</td><td class="num">'+r.risk+'</td><td class="num '+(Number(r.net)>=0?'positive':'negative')+'">'+(Number.isFinite(r.net)?fmt(r.net):'—')+'</td><td class="num">'+r.dd+'</td><td class="num">'+r.pf+'</td></tr>').join(''):'<tr><td colspan="7">Nenhum perfil anual publicado.</td></tr>';
+     const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+     let html='';
+     assetOrder.forEach(asset=>{
+      const tests=profiles.filter(p=>p.asset===asset).sort((a,b)=>{
+       const pa=Number((String(a.name||'').match(/\d+/)||[999])[0]);
+       const pb=Number((String(b.name||'').match(/\d+/)||[999])[0]);
+       if(pa!==pb)return pa-pb;
+       const ra=parseFloat(String(a.risk||'').replace(',','.'));
+       const rb=parseFloat(String(b.risk||'').replace(',','.'));
+       if(Number.isFinite(ra)!==Number.isFinite(rb))return Number.isFinite(ra)?-1:1;
+       return Number.isFinite(ra)&&Number.isFinite(rb)?ra-rb:0;
+      });
+      html+='<tr class="annual-asset-heading"><td colspan="4">'+escapeHtml(asset)+'</td></tr>';
+      tests.forEach(p=>{
+       const risk=p.risk||'Não informado';
+       html+='<tr class="annual-test-heading"><td colspan="4">'+escapeHtml(p.name||'Teste')+' · Risco '+escapeHtml(risk)+'</td></tr>';
+       const annual=(p.annualNum||[]).map((net,i)=>({year:years[i],net})).filter(r=>Number.isFinite(r.net));
+       const positives=annual.filter(r=>r.net>0).sort((a,b)=>a.year-b.year);
+       const neutral=annual.filter(r=>r.net===0).sort((a,b)=>a.year-b.year);
+       const negatives=annual.filter(r=>r.net<0).sort((a,b)=>a.year-b.year);
+       if(positives.length){
+        html+='<tr class="annual-status-heading"><td colspan="4">Resultados positivos</td></tr>';
+        html+=positives.map(r=>'<tr class="annual-year-row positive-row"><td>'+escapeHtml(r.year)+'</td><td class="num positive">'+fmt(r.net)+'</td><td class="num">'+escapeHtml(p.dd||'—')+'</td><td class="num">'+escapeHtml(p.pf||'—')+'</td></tr>').join('');
+       }
+       if(neutral.length){
+        html+='<tr class="annual-status-heading"><td colspan="4">Resultados neutros</td></tr>';
+        html+=neutral.map(r=>'<tr class="annual-year-row"><td>'+escapeHtml(r.year)+'</td><td class="num">US$ 0,00</td><td class="num">'+escapeHtml(p.dd||'—')+'</td><td class="num">'+escapeHtml(p.pf||'—')+'</td></tr>').join('');
+       }
+       if(negatives.length){
+        html+='<tr class="annual-status-heading"><td colspan="4">Resultados negativos</td></tr>';
+        html+=negatives.map(r=>'<tr class="annual-year-row negative-row"><td>'+escapeHtml(r.year)+'</td><td class="num negative">'+fmt(r.net)+'</td><td class="num">'+escapeHtml(p.dd||'—')+'</td><td class="num">'+escapeHtml(p.pf||'—')+'</td></tr>').join('');
+       }
+       if(!annual.length)html+='<tr><td colspan="4">Sem resultados anuais numéricos para este teste.</td></tr>';
+      });
+     });
+     profileBody.innerHTML=html||'<tr><td colspan="4">Nenhum perfil anual publicado.</td></tr>';
     })
-    .catch(err=>{profileBody.innerHTML='<tr><td colspan="7">Não foi possível carregar os resultados por ativo e perfil: '+err.message+'</td></tr>';});
+    .catch(err=>{profileBody.innerHTML='<tr><td colspan="4">Não foi possível carregar os resultados por ativo e perfil: '+escapeHtml(err.message)+'</td></tr>';});
   }
   const source=document.getElementById('officialSourceNote');
   if(source){
