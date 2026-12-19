@@ -1,9 +1,9 @@
 {
   "profiles": [
     {
-      "id": "xau2",
+      "id": "xau-p1-r2",
       "asset": "XAUUSD",
-      "name": "XAUUSD 2% — maior líquido",
+      "name": "Perfil 1",
       "annual": [
         "+245,57",
         "+556,35",
@@ -16,8 +16,6 @@
       "pf": "1,31",
       "win": "69,32%",
       "trades": "1.271",
-      "model": "ticks",
-      "modelLabel": "Ticks reais · 2022–2026",
       "annualNum": [
         245.57,
         556.35,
@@ -29,12 +27,13 @@
       "ddNum": 32.31,
       "pfNum": 1.31,
       "winNum": 69.32,
-      "tradesNum": 1271
+      "tradesNum": 1271,
+      "risk": "2%"
     },
     {
-      "id": "xauhyb",
+      "id": "xau-p2-rx",
       "asset": "XAUUSD",
-      "name": "XAUUSD Hybrid — final",
+      "name": "Perfil 2",
       "annual": [
         "-289,42",
         "+379,91",
@@ -47,8 +46,6 @@
       "pf": "1,30",
       "win": "69,32%",
       "trades": "1.271",
-      "model": "ticks",
-      "modelLabel": "Ticks reais · 2022–2026",
       "annualNum": [
         -289.42,
         379.91,
@@ -60,12 +57,13 @@
       "ddNum": 12.22,
       "pfNum": 1.3,
       "winNum": 69.32,
-      "tradesNum": 1271
+      "tradesNum": 1271,
+      "risk": "Não informado"
     },
     {
-      "id": "us30best",
+      "id": "us30-p1-rx",
       "asset": "US30",
-      "name": "US30 C2000 isolado 0,38 — melhor",
+      "name": "Perfil 1",
       "annual": [
         "-214,39",
         "-286,25",
@@ -78,8 +76,6 @@
       "pf": "1,09",
       "win": "63,94%",
       "trades": "452",
-      "model": "m1",
-      "modelLabel": "M1 OHLC · 2022–2026",
       "annualNum": [
         -214.39,
         -286.25,
@@ -91,12 +87,13 @@
       "ddNum": 10.84,
       "pfNum": 1.09,
       "winNum": 63.94,
-      "tradesNum": 452
+      "tradesNum": 452,
+      "risk": "Não informado"
     },
     {
-      "id": "us30hyb",
+      "id": "us30-p2-r1",
       "asset": "US30",
-      "name": "US30 Híbrido C2000+A 1% — testado",
+      "name": "Perfil 2",
       "annual": [
         "-1.271,12",
         "-947,58",
@@ -109,8 +106,6 @@
       "pf": "0,92",
       "win": "62,02%",
       "trades": "1.198",
-      "model": "m1",
-      "modelLabel": "M1 OHLC · 2022–2026",
       "annualNum": [
         -1271.12,
         -947.58,
@@ -122,12 +117,13 @@
       "ddNum": 30.89,
       "pfNum": 0.92,
       "winNum": 62.02,
-      "tradesNum": 1198
+      "tradesNum": 1198,
+      "risk": "1%"
     },
     {
-      "id": "us1001",
+      "id": "us100-p1-r1",
       "asset": "US100",
-      "name": "US100 all-4 1% — recomendado",
+      "name": "Perfil 1",
       "annual": [
         "+1.548,17",
         "-264,73",
@@ -140,8 +136,6 @@
       "pf": "1,48",
       "win": "70,51%",
       "trades": "356",
-      "model": "mixed",
-      "modelLabel": "M1 OHLC 2022–2024 · ticks reais 2025–2026",
       "annualNum": [
         1548.17,
         -264.73,
@@ -153,12 +147,13 @@
       "ddNum": 8.41,
       "pfNum": 1.48,
       "winNum": 70.51,
-      "tradesNum": 356
+      "tradesNum": 356,
+      "risk": "1%"
     },
     {
-      "id": "us1002",
+      "id": "us100-p1-r2",
       "asset": "US100",
-      "name": "US100 all-4 2% — maior líquido",
+      "name": "Perfil 1",
       "annual": [
         "+3.096,43",
         "-529,35",
@@ -171,8 +166,6 @@
       "pf": "1,48",
       "win": "70,51%",
       "trades": "356",
-      "model": "mixed",
-      "modelLabel": "M1 OHLC 2022–2024 · ticks reais 2025–2026",
       "annualNum": [
         3096.43,
         -529.35,
@@ -184,12 +177,13 @@
       "ddNum": 14.75,
       "pfNum": 1.48,
       "winNum": 70.51,
-      "tradesNum": 356
+      "tradesNum": 356,
+      "risk": "2%"
     },
     {
-      "id": "ushyb1",
+      "id": "us100-p2-r1",
       "asset": "US100",
-      "name": "US100 Híbrido A/N4 1% — testado",
+      "name": "Perfil 2",
       "annual": [
         "+1.431,56",
         "-304,92",
@@ -202,8 +196,6 @@
       "pf": "1,34",
       "win": "70,51%",
       "trades": "356",
-      "model": "mixed",
-      "modelLabel": "M1 OHLC 2022–2024 · ticks reais 2025–2026",
       "annualNum": [
         1431.56,
         -304.92,
@@ -215,12 +207,13 @@
       "ddNum": 9.02,
       "pfNum": 1.34,
       "winNum": 70.51,
-      "tradesNum": 356
+      "tradesNum": 356,
+      "risk": "1%"
     },
     {
-      "id": "ushyb2",
+      "id": "us100-p2-r2",
       "asset": "US100",
-      "name": "US100 Híbrido A/N4 2% — pior",
+      "name": "Perfil 2",
       "annual": [
         "+2.808,09",
         "-595,99",
@@ -233,8 +226,6 @@
       "pf": "1,34",
       "win": "70,51%",
       "trades": "356",
-      "model": "mixed",
-      "modelLabel": "M1 OHLC 2022–2024 · ticks reais 2025–2026",
       "annualNum": [
         2808.09,
         -595.99,
@@ -246,11 +237,12 @@
       "ddNum": 17.23,
       "pfNum": 1.34,
       "winNum": 70.51,
-      "tradesNum": 356
+      "tradesNum": 356,
+      "risk": "2%"
     }
   ],
   "monthly": {
-    "xau2": {
+    "xau-p1-r2": {
       "2022": [
         {
           "month": "Jan",
@@ -562,7 +554,7 @@
         }
       ]
     },
-    "xauhyb": {
+    "xau-p2-rx": {
       "2022": [
         {
           "month": "Jan",
@@ -874,7 +866,7 @@
         }
       ]
     },
-    "us30best": {
+    "us30-p1-rx": {
       "2022": [
         {
           "month": "Jan",
@@ -1186,7 +1178,7 @@
         }
       ]
     },
-    "us30hyb": {
+    "us30-p2-r1": {
       "2022": [
         {
           "month": "Jan",
@@ -1498,7 +1490,7 @@
         }
       ]
     },
-    "us1001": {
+    "us100-p1-r1": {
       "2022": [
         {
           "month": "Jan",
@@ -1810,7 +1802,7 @@
         }
       ]
     },
-    "ushyb1": {
+    "us100-p2-r1": {
       "2022": [
         {
           "month": "Jan",
@@ -2124,9 +2116,9 @@
     }
   },
   "benchmarkIds": [
-    "xau2",
-    "us30best",
-    "us1001"
+    "xau-p1-r2",
+    "us30-p1-rx",
+    "us100-p1-r1"
   ],
   "years": [
     2022,
