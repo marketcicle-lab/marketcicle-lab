@@ -1,0 +1,333 @@
+{
+  "campaign": "Marketcicle_Campanha_5M_4Ativos_20261109",
+  "sourceBaseline": "Marketcicle_v1(3).mq5",
+  "sourceInternalVersion": "1.18.126",
+  "sourceNotCurrentOfficialEa": true,
+  "broker": "HantecMarketsMU-MT5",
+  "periodStart": "2026-01-01",
+  "periodEnd": "2026-05-31",
+  "execution": "Marketcicle Replay no gráfico MT5; ticks nativos; Strategy Tester não substituiu o Replay.",
+  "accountCurrency": "USD",
+  "capitalInitialPerMonth": 10000,
+  "monthlyReset": true,
+  "carryover": false,
+  "riskPercent": 0.5,
+  "capitalMonths": 50000,
+  "returnNonCompounded": true,
+  "drawdownMethod": "Mark-to-market por tick, precificado por OrderCalcProfit; DD auditado por segmento mensal.",
+  "importantCaveat": "Campanha executada com Marketcicle_v1(3).mq5 / versão interna 1.18.126. Não pertence à EA oficial atual Marketcicle Adaptive v1.70; é exibida exclusivamente como arquivo histórico separado.",
+  "sourceFiles": {
+    "BASELINE_5M.csv": {
+      "path": "./reports/BASELINE_5M.csv",
+      "sha256": "6ac9bd7cc145a44f7647209cc2beb32e6261ec387649dbcd849f60f81ce15f42"
+    },
+    "RESULTADOS_POR_MES.csv": {
+      "path": "./reports/RESULTADOS_POR_MES.csv",
+      "sha256": "69be17ab4933622ef810bcb1e2815ff039c3ed1b99c462e5b2fa180bc8af3409"
+    },
+    "AUDITORIA_EQUITY_DRAWDOWN.md": {
+      "path": "./reports/AUDITORIA_EQUITY_DRAWDOWN_RESUMO.md",
+      "sha256": "0031819aac4a5d47968037cfb34fbe44c463d2f00dba295751c77eac8bca1131",
+      "label": "Resumo baseado no arquivo original preservado na Library"
+    }
+  },
+  "assets": [
+    {
+      "symbol": "XAUUSD",
+      "timeframe": "M5",
+      "months": [
+        [
+          "2026-01",
+          10000,
+          11000.43,
+          1000.43,
+          3.0309,
+          76,
+          1493.03,
+          492.6,
+          139.12,
+          1.3912,
+          true
+        ],
+        [
+          "2026-02",
+          10000,
+          10355.68,
+          355.68,
+          1.4189,
+          67,
+          1204.68,
+          849,
+          299.39,
+          2.9939,
+          true
+        ],
+        [
+          "2026-03",
+          10000,
+          9761.47,
+          -238.53,
+          0.7857,
+          71,
+          874.56,
+          1113.09,
+          560.75,
+          5.6075,
+          true
+        ],
+        [
+          "2026-04",
+          10000,
+          9977.14,
+          -22.86,
+          0.9707,
+          66,
+          756.89,
+          779.75,
+          218.73,
+          2.1873,
+          true
+        ],
+        [
+          "2026-05",
+          10000,
+          9847.38,
+          -152.62,
+          0.8086,
+          66,
+          644.84,
+          797.46,
+          392.27,
+          3.9227,
+          true
+        ]
+      ]
+    },
+    {
+      "symbol": "US100",
+      "timeframe": "M5",
+      "months": [
+        [
+          "2026-01",
+          10000,
+          10322.63,
+          322.63,
+          1.522,
+          64,
+          940.66,
+          618.03,
+          177.09,
+          1.7709,
+          false
+        ],
+        [
+          "2026-02",
+          10000,
+          9957.15,
+          -42.85,
+          0.9324,
+          56,
+          591.25,
+          634.1,
+          319.75,
+          3.1975,
+          false
+        ],
+        [
+          "2026-03",
+          10000,
+          9999.8,
+          -0.2,
+          0.9997,
+          63,
+          591.82,
+          592.02,
+          237.01,
+          2.3701,
+          false
+        ],
+        [
+          "2026-04",
+          10000,
+          10327.74,
+          327.74,
+          1.6742,
+          67,
+          813.85,
+          486.11,
+          209.58,
+          2.0958,
+          false
+        ],
+        [
+          "2026-05",
+          10000,
+          10564.38,
+          564.38,
+          2.3573,
+          65,
+          980.18,
+          415.8,
+          164.12,
+          1.6412,
+          false
+        ]
+      ]
+    },
+    {
+      "symbol": "US30",
+      "timeframe": "M5",
+      "months": [
+        [
+          "2026-01",
+          10000,
+          10354.41,
+          354.41,
+          1.8331,
+          59,
+          779.84,
+          425.43,
+          192.5,
+          1.925,
+          false
+        ],
+        [
+          "2026-02",
+          10000,
+          10054.07,
+          54.07,
+          1.0793,
+          61,
+          736.04,
+          681.97,
+          371.63,
+          3.7163,
+          false
+        ],
+        [
+          "2026-03",
+          10000,
+          9750.12,
+          -249.88,
+          0.7668,
+          70,
+          821.48,
+          1071.36,
+          598.04,
+          5.9804,
+          false
+        ],
+        [
+          "2026-04",
+          10000,
+          10035.54,
+          35.54,
+          1.0492,
+          61,
+          757.98,
+          722.44,
+          238.03,
+          2.3803,
+          false
+        ],
+        [
+          "2026-05",
+          10000,
+          9734.65,
+          -265.35,
+          0.6412,
+          58,
+          474.18,
+          739.53,
+          292.06,
+          2.9206,
+          false
+        ]
+      ]
+    },
+    {
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "months": [
+        [
+          "2026-01",
+          10000,
+          9710.17,
+          -289.83,
+          0.5977,
+          64,
+          430.6,
+          720.43,
+          493.55,
+          4.9355,
+          true
+        ],
+        [
+          "2026-02",
+          10000,
+          9863.98,
+          -136.02,
+          0.8306,
+          63,
+          666.71,
+          802.73,
+          245.44,
+          2.4544,
+          true
+        ],
+        [
+          "2026-03",
+          10000,
+          10009.18,
+          9.18,
+          1.0113,
+          69,
+          819.39,
+          810.21,
+          547.97,
+          5.4797,
+          true
+        ],
+        [
+          "2026-04",
+          10000,
+          10373.44,
+          373.44,
+          1.9215,
+          62,
+          778.71,
+          405.27,
+          170,
+          1.7,
+          true
+        ],
+        [
+          "2026-05",
+          10000,
+          9930.76,
+          -69.24,
+          0.9099,
+          64,
+          699.38,
+          768.62,
+          359.5,
+          3.595,
+          true
+        ]
+      ]
+    }
+  ],
+  "monthColumns": [
+    "month",
+    "capitalOpen",
+    "capitalClose",
+    "netProfit",
+    "profitFactor",
+    "executionLegs",
+    "grossProfit",
+    "grossLoss",
+    "auditedMtmDrawdownMoney",
+    "auditedMtmDrawdownPct",
+    "reportedDdValid"
+  ]
+}
