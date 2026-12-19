@@ -639,7 +639,7 @@ function bindProfileRowSelection(){
   document.getElementById('assetFilter').value=p.asset;
   document.getElementById('profileFilter').value=p.id;
   renderAll();
-  document.getElementById('hybrid-summary').scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('comparison-table').scrollIntoView({behavior:'smooth',block:'start'});
  };
  rows.addEventListener('click',e=>{const tr=e.target.closest('tr[data-profile-id]');if(tr)choose(tr);});
  rows.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const tr=e.target.closest('tr[data-profile-id]');if(tr){e.preventDefault();choose(tr);}});
