@@ -822,7 +822,7 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
      });
      profileBody.innerHTML=html||'<tr><td colspan="4">Nenhum perfil anual publicado.</td></tr>';
     })
-    .catch(err=>{const msg=String(err.message||err).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));profileBody.innerHTML='<tr><td colspan="4">Não foi possível carregar os resultados por ativo e perfil: '+msg+'</td></tr>';});
+    .catch(err=>{const msg=String(err&&err.message||err).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));profileBody.innerHTML='<tr><td colspan="4">Não foi possível carregar os resultados por ativo e perfil: '+msg+'</td></tr>';});
   }
   const source=document.getElementById('officialSourceNote');
   if(source){
