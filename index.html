@@ -427,7 +427,7 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
    <div class="official-panel-head"><div><b>Resultado anual por ativo e perfil</b><small>Agrupado por ativo e teste; anos positivos primeiro, sem somar estratégias</small></div></div>
    <div class="official-table-wrap"><table class="official-table">
     <thead><tr><th>Ano</th><th class="num">Líquido anual</th><th class="num">DD global do perfil</th><th class="num">PF global do perfil</th></tr></thead>
-    <tbody id="annualProfileRows"><tr><td colspan="7">Carregando resultados por ativo e perfil…</td></tr></tbody>
+    <tbody id="annualProfileRows"><tr><td colspan="4">Carregando resultados por ativo e perfil…</td></tr></tbody>
    </table></div>
    <div class="official-source-note">DD e PF são métricas globais do perfil no período completo, não métricas anuais. Cada linha mostra somente o resultado líquido daquele ano. Perfis diferentes nunca são somados.</div>
   </section>
@@ -778,7 +778,7 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
      });
      profileBody.innerHTML=html||'<tr><td colspan="4">Nenhum perfil anual publicado.</td></tr>';
     })
-    .catch(err=>{profileBody.innerHTML='<tr><td colspan="4">Não foi possível carregar os resultados por ativo e perfil: '+escapeHtml(err.message)+'</td></tr>';});
+    .catch(err=>{const msg=String(err.message||err).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));profileBody.innerHTML='<tr><td colspan="4">Não foi possível carregar os resultados por ativo e perfil: '+msg+'</td></tr>';});
   }
   const source=document.getElementById('officialSourceNote');
   if(source){
