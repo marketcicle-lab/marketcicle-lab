@@ -415,7 +415,15 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
    <div class="official-chart-wrap"><svg id="officialBalanceChart" viewBox="0 0 700 260" role="img" aria-label="Evolução anual do saldo da conta"></svg></div>
   </section>
   <section class="official-panel official-annual-panel">
-   <div class="official-panel-head"><div><b>Resultado anual e drawdown</b><small>Drawdown máximo de saldo em cada ano</small></div></div>
+   <div class="official-panel-head"><div><b>Resultado anual por ativo e perfil</b><small>Cada combinação permanece independente; não há soma entre estratégias</small></div></div>
+   <div class="official-table-wrap"><table class="official-table">
+    <thead><tr><th>Ano</th><th>Ativo</th><th>Perfil</th><th class="num">Risco</th><th class="num">Líquido anual</th><th class="num">DD global do perfil</th><th class="num">PF global do perfil</th></tr></thead>
+    <tbody id="annualProfileRows"><tr><td colspan="7">Carregando resultados por ativo e perfil…</td></tr></tbody>
+   </table></div>
+   <div class="official-source-note">DD e PF são métricas globais do perfil no período completo, não métricas anuais. Cada linha mostra somente o resultado líquido daquele ano. Perfis diferentes nunca são somados.</div>
+  </section>
+  <section class="official-panel official-annual-panel">
+   <div class="official-panel-head"><div><b>Resumo anual oficial — EA única XAUUSD</b><small>Relatório consolidado da EA única; mantido separado dos perfis acima</small></div></div>
    <div class="official-table-wrap"><table class="official-table">
     <thead><tr><th>Ano</th><th class="num">Líquido</th><th class="num">DD saldo</th><th class="num">PF</th></tr></thead>
     <tbody id="officialAnnualRows">
@@ -715,6 +723,19 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
    '<tr class="official-total"><td>Total</td><td class="num positive">'+money(t.netProfit)+'</td><td class="num">'+pct(t.maxBalanceDrawdownPct)+'</td><td class="num">'+t.profitFactor.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td></tr>';
   }
   drawBalance(data);
+  const profileBody=document.getElementById('annualProfileRows');
+  if(profileBody){
+   fetch('./data/backtests.json?v=2',{cache:'no-store'})
+    .then(r=>{if(!r.ok)throw new Error('Falha ao carregar perfis');return r.json();})
+    .then(ds=>{
+     const years=ds.years||[];
+     const profiles=ds.profiles||[];
+     const rows=years.flatMap((year,i)=>profiles.map(p=>({year,asset:p.asset,profile:p.name,risk:p.risk||'Não informado',net:(p.annualNum||[])[i],dd:p.dd||'—',pf:p.pf||'—'})));
+     const fmt=n=>(n<0?'−':' +').replace(' ','')+'US$ '+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+     profileBody.innerHTML=rows.length?rows.map(r=>'<tr><td>'+r.year+'</td><td>'+r.asset+'</td><td>'+r.profile+'</td><td class="num">'+r.risk+'</td><td class="num '+(Number(r.net)>=0?'positive':'negative')+'">'+(Number.isFinite(r.net)?fmt(r.net):'—')+'</td><td class="num">'+r.dd+'</td><td class="num">'+r.pf+'</td></tr>').join(''):'<tr><td colspan="7">Nenhum perfil anual publicado.</td></tr>';
+    })
+    .catch(err=>{profileBody.innerHTML='<tr><td colspan="7">Não foi possível carregar os resultados por ativo e perfil: '+err.message+'</td></tr>';});
+  }
   const source=document.getElementById('officialSourceNote');
   if(source){
    const y=data.annual.find(x=>x.insample);
