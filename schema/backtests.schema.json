@@ -23,14 +23,13 @@
           "pf",
           "win",
           "trades",
-          "model",
-          "modelLabel",
           "annualNum",
           "totalNum",
           "ddNum",
           "pfNum",
           "winNum",
-          "tradesNum"
+          "tradesNum",
+          "risk"
         ],
         "properties": {
           "id": {
@@ -57,12 +56,6 @@
           "trades": {
             "type": "string"
           },
-          "model": {
-            "type": "string"
-          },
-          "modelLabel": {
-            "type": "string"
-          },
           "annualNum": {
             "type": "array",
             "items": {
@@ -85,6 +78,10 @@
           "tradesNum": {
             "type": "integer",
             "minimum": 0
+          },
+          "risk": {
+            "type": "string",
+            "description": "Percentual de risco do teste; 'Não informado' quando a fonte não especifica."
           }
         },
         "additionalProperties": true
