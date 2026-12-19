@@ -416,7 +416,7 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
  <div class="archive-months"><div class="archive-section-head"><div><b>Resultado e drawdown mensal auditado</b><small>DD mark-to-market por tick, recalculado com OrderCalcProfit.</small></div></div>
  <div class="archive-table-wrap"><table><thead><tr><th>Mês</th><th class="num">Capital inicial</th><th class="num">Saldo final</th><th class="num">Lucro líquido</th><th class="num">PF</th><th class="num">DD auditado</th><th class="num">DD %</th></tr></thead><tbody id="archiveMonthRows"></tbody></table></div></div>
  <div class="archive-caveat" id="archiveCaveat">O indicador anual é o maior DD mensal auditado no recorte disponível de 2026 (janeiro–maio), porque o capital reinicia em cada mês; não representa uma curva anual contínua.</div>
- <div class="archive-links"><a href="./reports/BASELINE_5M.csv" target="_blank" rel="noopener">BASELINE_5M.csv original</a><a href="./reports/RESULTADOS_POR_MES.csv" target="_blank" rel="noopener">RESULTADOS_POR_MES.csv original</a><a href="./reports/AUDITORIA_EQUITY_DRAWDOWN_RESUMO.md" target="_blank" rel="noopener">Metodologia e auditoria de DD</a></div>
+ <div class="archive-links"><a href="./data/reports/BASELINE_5M.csv" target="_blank" rel="noopener">BASELINE_5M.csv original</a><a href="./data/reports/RESULTADOS_POR_MES.csv" target="_blank" rel="noopener">RESULTADOS_POR_MES.csv original</a><a href="./data/reports/AUDITORIA_EQUITY_DRAWDOWN_RESUMO.md" target="_blank" rel="noopener">Metodologia e auditoria de DD</a></div>
 </section>
 <div class="content-label"><span>Visão de performance</span><div class="status-pills"><span>2026 parcial até 16/12</span><span>Backtests históricos</span><span>Sem ordens reais</span></div></div>
   <div class="top-grid">
@@ -662,7 +662,7 @@ function renderArchive(){
   ['Capital-mês alocado','US$ 50.000','5 segmentos independentes de US$ 10.000; não é capital simultâneo.'],
   ['Resultado líquido (5 meses)',archiveMoney(netTotal),'Soma dos resultados mensais, sem compounding.',netTotal>=0?'positive':'negative'],
   ['Profit Factor consolidado',pfTotal.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),'Lucro bruto total ÷ prejuízo bruto total.'],
-  ['Pior DD mensal auditado',worstDD.ddPct.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%',monthLabel(worstDD.month)+' · pico-a-vale de '+archiveMoney(-worstDD.ddMoney)+'.','negative'],
+  ['DD anual observado (jan–mai)',worstDD.ddPct.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%',monthLabel(worstDD.month)+' · pico-a-vale de '+archiveMoney(-worstDD.ddMoney)+'.','negative'],
   ['Pior mês por lucro líquido',archiveMoney(worstNet.net),monthLabel(worstNet.month)+' · resultado mensal mais baixo.',worstNet.net<0?'negative':'positive']
  ];
  root.innerHTML=kpis.map(x=>'<article class="archive-kpi"><span>'+x[0]+'</span><strong class="'+(x[3]||'')+'">'+x[1]+'</strong><small>'+x[2]+'</small></article>').join('');
