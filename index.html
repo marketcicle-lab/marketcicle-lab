@@ -183,6 +183,15 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 .hybrid-featured p{font-size:11px;color:#a9bdd1;line-height:1.45;margin:5px 0 0}
 .hybrid-featured-tag{flex:0 0 auto;border:1px solid rgba(245,190,76,.58);border-radius:999px;padding:7px 11px;background:rgba(245,158,11,.11);color:#ffdc91;font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
 @media(max-width:600px){.hybrid-featured{align-items:flex-start;padding:13px;gap:11px}.hybrid-featured-mark{flex-basis:38px;width:38px;height:38px;font-size:20px}.hybrid-featured h2{font-size:16px}.hybrid-featured-tag{font-size:8px;padding:6px 8px;margin-left:auto}}
+.hybrid-channels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:-5px 0 9px}
+.hybrid-channel{min-width:0;padding:12px;border:1px solid #294966;border-radius:10px;background:linear-gradient(145deg,#102941,#0a1b2d);box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.hybrid-channel .channel-kicker{font-size:9px;font-weight:850;letter-spacing:.11em;color:#ffd36e;text-transform:uppercase}
+.hybrid-channel h3{font-size:14px;margin:5px 0 4px;color:#edf6ff}
+.hybrid-channel p{font-size:10px;line-height:1.45;color:#9eb5ca;margin:0}
+.hybrid-channel strong{color:#d9edff}
+.hybrid-profile-note{margin:0 0 17px;padding:8px 11px;border-left:3px solid #547b9d;border-radius:0 7px 7px 0;background:rgba(39,91,133,.12);font-size:9px;line-height:1.5;color:#91abc4}
+@media(max-width:900px){.hybrid-channels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.hybrid-channels{grid-template-columns:1fr 1fr;gap:7px}.hybrid-channel{padding:9px}.hybrid-channel h3{font-size:12px}.hybrid-channel p{font-size:9px}}
 
 </style>
 </head>
@@ -217,11 +226,34 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
    <div class="hybrid-featured-mark" aria-hidden="true">H</div>
    <div class="hybrid-featured-copy">
     <div class="hybrid-featured-eyebrow">Perfil em destaque</div>
-    <h2>Perfil Híbrido <span>Marketcicle Adaptive v1.70</span></h2>
-    <p>EA oficial de referência para os próximos testes e estudos. Risco híbrido: 1% do saldo em C1500/C2000B25 e lote fixo 0,02 em A_BODY25/N4.</p>
+    <h2>Perfil Híbrido <span>Marketcicle Adaptive v1.71</span></h2>
+    <p>PERFIL é o portfólio completo: quatro canais independentes, com risco percentual nos Perfis 1 e 2 e lote fixo nos Perfis 3 e 4.</p>
    </div>
-   <div class="hybrid-featured-tag">Em foco</div>
+   <div class="hybrid-featured-tag">Perfil geral</div>
   </section>
+  <section class="hybrid-channels" aria-label="Composição do Perfil Híbrido">
+   <article class="hybrid-channel">
+    <div class="channel-kicker">Perfil 1</div>
+    <h3>C1500</h3>
+    <p>Risco percentual: <strong>1% do saldo</strong></p>
+   </article>
+   <article class="hybrid-channel">
+    <div class="channel-kicker">Perfil 2</div>
+    <h3>C2000B25</h3>
+    <p>Risco percentual: <strong>1% do saldo</strong></p>
+   </article>
+   <article class="hybrid-channel">
+    <div class="channel-kicker">Perfil 3</div>
+    <h3>A_BODY25</h3>
+    <p>Dimensionamento: <strong>lote fixo 0,02</strong></p>
+   </article>
+   <article class="hybrid-channel">
+    <div class="channel-kicker">Perfil 4</div>
+    <h3>N4</h3>
+    <p>Dimensionamento: <strong>lote fixo 0,02</strong></p>
+   </article>
+  </section>
+  <div class="hybrid-profile-note">O Perfil Híbrido é o conjunto dos quatro canais. A tabela histórica de backtests abaixo mantém os registros já publicados; eles não são uma correspondência individual comprovada com estes quatro canais da EA oficial.</div>
   <div class="content-label"><span>Visão de performance</span><div class="status-pills"><span>2026 parcial até 16/12</span><span>Backtests históricos</span><span>Sem ordens reais</span></div></div>
   <div class="top-grid">
    <section class="card chart-card" aria-label="Evolução do resultado acumulado">
