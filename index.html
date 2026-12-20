@@ -435,6 +435,122 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 @media(max-width:560px){.official-overview{padding:11px;margin-bottom:16px}.official-overview-head{gap:10px;margin-bottom:11px}.official-overview-head h2{font-size:18px}.official-overview-head p{font-size:9px}.official-capital{max-width:none;padding:9px 11px}.official-capital strong{font-size:18px}.official-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.official-kpi{padding:9px}.official-kpi strong{font-size:14px}.official-results-grid{gap:7px}.official-panel{padding:10px}.official-table{min-width:400px}.official-dd-note,.official-source-note{font-size:8px}.research-controls{padding:10px}.research-controls .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.research-controls .filter{min-width:0}.research-controls .filter select{min-width:0;width:100%}}
 
 </style>
+
+<style id="marketcicle-monthly-dashboard">
+.marketcicle-topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 11px;padding:8px 2px 12px;border-bottom:1px solid #1c3d5c}
+.mc-brand-lockup{display:flex;align-items:center;gap:12px;min-width:0}
+.mc-brand-mark{height:36px;width:32px;display:flex;align-items:flex-end;gap:4px;padding:3px 1px}
+.mc-brand-mark i{display:block;width:6px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#47e2c0,#20a9d7);box-shadow:0 0 12px rgba(37,197,218,.18)}
+.mc-brand-mark i:nth-child(1){height:13px}.mc-brand-mark i:nth-child(2){height:23px}.mc-brand-mark i:nth-child(3){height:32px}
+.mc-brand-lockup h1{margin:0;color:#f1f7ff;font-size:21px;line-height:1.1;font-weight:900;letter-spacing:-.5px}
+.mc-brand-lockup p{margin:4px 0 0;color:#9ab2ca;font-size:9px}
+.mc-brand-lockup p span{color:#43cce9;padding:0 3px}
+.mc-topbar-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mc-profile-pill,.mc-period-pill{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 12px;border-radius:10px;font-size:9px;font-weight:850;white-space:nowrap}
+.mc-profile-pill{color:#5af0b1;background:rgba(13,75,63,.26);border:1px solid #16d99a;text-decoration:none;box-shadow:inset 0 0 14px rgba(19,208,146,.07)}
+.mc-period-pill{color:#b8cbe0;background:#0a1e32;border:1px solid #264663;font-weight:500}
+.mc-period-pill b{margin-left:5px;color:#f0f6fd;font-weight:850}
+.marketcicle-overview{margin:0 0 16px;padding:12px;border:1px solid #23425e;border-radius:14px;background:linear-gradient(155deg,rgba(9,28,47,.98),rgba(5,17,30,.99));box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.mc-kpis{grid-template-columns:1.25fr repeat(4,minmax(0,1fr));gap:8px}
+.mc-kpis .official-kpi{padding:10px 11px;min-height:75px;background:linear-gradient(145deg,#0e2a42,#091b2d);border-color:#24506f}
+.mc-kpis .official-kpi:first-child{border-color:#218f88;background:linear-gradient(145deg,rgba(8,68,69,.65),rgba(7,29,43,.98))}
+.mc-kpis .official-kpi strong{margin-top:5px;font-size:16px}
+.mc-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.9fr);gap:10px;margin-top:10px;align-items:stretch}
+.mc-hero-grid .official-panel{min-width:0;padding:12px;background:linear-gradient(155deg,rgba(9,30,48,.95),rgba(5,18,31,.98))}
+.mc-chart-panel{display:flex;flex-direction:column}
+.mc-chart-wrap{width:100%;max-width:none;flex:1;display:flex;align-items:center;overflow:hidden}
+.mc-chart-wrap svg{width:100%;height:auto;max-height:235px;min-height:0}
+.mc-best-panel{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.mc-best-heading{display:flex;align-items:center;gap:9px}
+.mc-trophy{width:29px;height:29px;display:grid;place-items:center;flex:0 0 auto;border-radius:9px;background:rgba(240,184,60,.13);color:#f6c54e;font-size:17px}
+.mc-best-heading b{display:block;color:#eef6ff;font-size:12px;font-weight:900}
+.mc-best-heading small{display:block;margin-top:3px;color:#91a9c0;font-size:8px}
+.mc-best-identity{padding:0 2px;color:#9bb4ca;font-size:9px;line-height:1.5}
+.mc-best-identity strong{color:#eef6ff}
+.mc-best-pill{display:inline-flex;align-items:center;margin-left:6px;padding:3px 6px;border:1px solid #15d99a;border-radius:99px;color:#5ff0b1;background:rgba(12,88,68,.22);font-size:7px;font-weight:900;white-space:nowrap}
+.mc-best-metrics{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:7px}
+.mc-best-metric{min-width:0;padding:9px 10px;border:1px solid #284c68;border-radius:9px;background:rgba(2,16,29,.57)}
+.mc-best-metric span{display:block;color:#8ea9c1;font-size:7px;text-transform:uppercase;letter-spacing:.04em}
+.mc-best-metric strong{display:block;margin-top:5px;color:#eef6ff;font-size:15px;line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mc-best-metric .positive{color:#45dfa1}.mc-best-metric .negative{color:#ff7c88}
+.mc-best-alternates{display:grid;gap:7px;padding-top:7px;border-top:1px solid rgba(63,101,127,.35);color:#b2c6d8;font-size:8px;line-height:1.4}
+.mc-best-alternate{display:flex;align-items:flex-start;gap:7px}
+.mc-best-alternate b{color:#e5f2fb}
+.mc-best-arrow{font-size:13px;line-height:1;color:#43dda0}
+.mc-best-arrow.down{color:#ff6e7b}
+.mc-best-loading,.mc-loading{padding:12px;border:1px dashed #31516e;border-radius:9px;color:#91a9c1;font-size:9px}
+.mc-monthly-section{margin-top:10px;padding:12px;border:1px solid #244663;border-radius:13px;background:linear-gradient(155deg,rgba(8,27,45,.95),rgba(5,17,30,.98))}
+.mc-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 10px}
+.mc-section-heading b{display:block;color:#f0f7ff;font-size:13px;font-weight:900}
+.mc-section-heading small{display:block;margin-top:4px;color:#9bb2c8;font-size:8px}
+.mc-monthly-assets{display:grid;gap:9px}
+.monthly-asset-card{min-width:0;overflow:hidden;border:1px solid #2b6884;border-radius:11px;background:linear-gradient(145deg,#0b2438,#071a2b)}
+.monthly-asset-summary{display:grid;grid-template-columns:minmax(155px,1.25fr) repeat(5,minmax(82px,1fr)) minmax(110px,1.15fr) minmax(64px,.7fr) minmax(54px,.55fr) 18px;gap:6px;align-items:center;padding:9px 10px;cursor:pointer;list-style:none;min-width:980px}
+.monthly-asset-summary::-webkit-details-marker{display:none}
+.monthly-asset-card>summary::marker{content:""}
+.monthly-asset-card[open]>.monthly-asset-summary{border-bottom:1px solid #315b77;background:rgba(10,51,65,.28)}
+.mc-asset-id{display:flex;align-items:center;gap:9px;min-width:0}
+.mc-asset-symbol{display:grid;place-items:center;width:31px;height:31px;flex:0 0 auto;border-radius:8px;background:rgba(24,183,177,.12);color:#42d7d1;font-size:16px;font-weight:900}
+.mc-asset-name{display:block;color:#f1f7ff;font-size:12px;font-weight:900;letter-spacing:.035em}
+.mc-asset-profile{display:block;margin-top:3px;color:#b1c6d8;font-size:8px}
+.mc-asset-badge{display:inline-flex;margin-top:4px;padding:2px 5px;border:1px solid rgba(75,222,174,.48);border-radius:4px;background:rgba(30,157,111,.15);color:#5fe4b1;font-size:6px;font-weight:900;letter-spacing:.04em}
+.mc-year-preview{min-width:0;padding:5px 5px;border-radius:6px;background:rgba(3,17,30,.38);text-align:right}
+.mc-year-preview span{display:block;color:#819cb5;font-size:7px;line-height:1.2}
+.mc-year-preview strong{display:block;margin-top:3px;font-size:8px;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+.mc-year-preview .positive{color:#45dfa1}.mc-year-preview .negative{color:#ff7c88}.mc-year-preview .neutral{color:#9bb1c5}
+.mc-summary-metric{min-width:0;padding:5px 6px;border-left:1px solid rgba(53,91,119,.45)}
+.mc-summary-metric span{display:block;color:#849fb8;font-size:7px;text-transform:uppercase}
+.mc-summary-metric strong{display:block;margin-top:3px;color:#e7f2fb;font-size:9px;font-weight:850;white-space:nowrap}
+.mc-summary-chevron{color:#8eb4cc;font-size:17px;text-align:center;transition:transform .15s}
+.monthly-asset-card[open] .mc-summary-chevron{transform:rotate(180deg)}
+.mc-asset-detail{padding:9px 10px 10px}
+.mc-detail-label{margin:0 0 7px;color:#91a9c0;font-size:8px}
+.mc-monthly-table-wrap{width:100%;overflow-x:auto;border:1px solid #244762;border-radius:8px}
+.mc-monthly-table{width:100%;min-width:660px;border-collapse:collapse;font-size:8px}
+.mc-monthly-table th{padding:7px 8px;background:#082037;color:#a4bed3;border-bottom:1px solid #315572;text-align:right;font-size:8px;white-space:nowrap;text-transform:uppercase;letter-spacing:.035em}
+.mc-monthly-table th:first-child,.mc-monthly-table td:first-child{text-align:left}
+.mc-monthly-table td{padding:5px 8px;color:#d9e8f5;text-align:right;white-space:nowrap;border-bottom:1px solid rgba(43,76,104,.43);font-variant-numeric:tabular-nums}
+.mc-monthly-table tbody tr:nth-child(even) td{background:rgba(21,50,73,.23)}
+.mc-monthly-table td.month-positive{color:#45dfa1}
+.mc-monthly-table td.month-negative{color:#ff7c88}
+.mc-monthly-table td.month-neutral{color:#a5b9cb}
+.mc-monthly-table td.month-missing{color:#617d97}
+.mc-monthly-table tfoot td{padding:8px;font-weight:900;color:#eaf5ff;border-top:1px solid #3c6b8d;background:#0c2942}
+.mc-monthly-table tfoot td.year-positive{color:#45dfa1}
+.mc-monthly-table tfoot td.year-negative{color:#ff7c88}
+.mc-data-note{margin-top:9px;padding:8px 10px;border-left:3px solid #2ca5d2;border-radius:0 7px 7px 0;background:rgba(13,47,70,.42);color:#a9bfd2;font-size:8px;line-height:1.5}
+.mc-official-annual{margin-top:10px;padding:9px 11px;border:1px solid #254662;border-radius:9px;background:rgba(5,19,32,.65)}
+.mc-official-annual summary{cursor:pointer;color:#b9cee0;font-size:9px;font-weight:800;list-style:none}
+.mc-official-annual summary::-webkit-details-marker{display:none}
+.mc-official-annual .official-table-wrap{margin-top:9px}
+.mc-official-annual .official-table{min-width:420px}
+.marketcicle-overview .official-notes{margin-top:9px}
+.marketcicle-overview .official-dd-note,.marketcicle-overview .official-source-note{font-size:8px}
+@media(max-width:1250px){
+ .mc-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mc-hero-grid{grid-template-columns:minmax(0,1fr) minmax(330px,.95fr)}
+}
+@media(max-width:900px){
+ .mc-brand-lockup h1{font-size:18px}
+ .mc-hero-grid{grid-template-columns:minmax(0,1fr)}
+ .mc-chart-wrap svg{max-height:240px}
+ .monthly-asset-card{overflow-x:auto}
+ .monthly-asset-summary{grid-template-columns:150px repeat(5,minmax(80px,1fr)) 110px 65px 55px 18px}
+}
+@media(max-width:560px){
+ .marketcicle-topbar{align-items:flex-start;flex-direction:column}
+ .mc-topbar-actions{width:100%;justify-content:space-between}
+ .mc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .mc-kpis .official-kpi{padding:8px}
+ .mc-kpis .official-kpi strong{font-size:13px}
+ .mc-best-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .mc-best-metric{padding:7px}
+ .mc-best-metric strong{font-size:11px}
+ .mc-monthly-section{padding:9px}
+ .monthly-asset-summary{min-width:900px}
+ .mc-monthly-table{min-width:620px}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -454,59 +570,58 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
   <div class="side-foot"><div class="side-status"><i class="dot"></i>Dados carregados</div>Relatório público • 19/12/2026<br>Modo de visualização: relatório local<br>Sem conexão com execução de ordens<div id="dataStamp" style="font-size:10px;color:#7892ad;padding:5px 8px">Carregando dados…</div></div>
  </aside>
  <main class="workspace" id="overview">
-  <div class="topbar">
- <div class="heading"><h1>Visão Geral — Marketcicle Adaptive</h1><p>Relatório da EA única · XAUUSD M5 · resultados oficiais do backtest de referência</p></div>
-</div>  <section class="official-overview" id="official-ea-report" aria-label="Resultados oficiais da Marketcicle Adaptive">
- <div class="official-overview-head">
-  <div>
-   <div class="official-eyebrow">RESULTADO DA EA · BACKTEST DE REFERÊNCIA</div>
-   <h2>Marketcicle Adaptive</h2>
-   <p>XAUUSD · M5 · lote fixo 0,02 · janela histórica 2022–2026</p>
-  </div>
-  <div class="official-capital">
-   <span>Capital inicial da conta</span>
-   <strong id="officialCapitalLabel">US$ 10.000,00</strong>
-   <small>Capital global compartilhado; não multiplicado pela quantidade de ativos.</small>
-  </div>
+  <div class="topbar marketcicle-topbar">
+ <div class="mc-brand-lockup">
+  <div class="mc-brand-mark"><i></i><i></i><i></i></div>
+  <div><h1>Marketcicle Lab</h1><p>Trading Intelligence <span>·</span> Resultados Anuais e Mensais</p></div>
  </div>
- <div class="official-kpis" id="officialKpis">
-  <article class="official-kpi"><span>Capital inicial</span><strong>US$ 10.000,00</strong></article>
-  <article class="official-kpi"><span>Capital final</span><strong>US$ 12.798,40</strong></article>
-  <article class="official-kpi"><span>Lucro líquido</span><strong class="positive">+US$ 2.798,40</strong></article>
-  <article class="official-kpi"><span>Profit Factor</span><strong>1,22</strong></article>
-  <article class="official-kpi"><span>DD máximo do período</span><strong>5,93%</strong></article>
+ <div class="mc-topbar-actions">
+  <a class="mc-profile-pill" href="#hybrid-profile">Perfil Híbrido</a>
+  <span class="mc-period-pill">Período: <b>2022 – 2026</b></span>
+ </div>
+</div>
+<section class="official-overview marketcicle-overview" id="official-ea-report" aria-label="Marketcicle Lab — resultados oficiais e mensais">
+ <div class="official-kpis mc-kpis" id="officialKpis">
+  <article class="official-kpi"><span>Lucro líquido · EA única</span><strong class="positive">+US$ 2.798,40</strong><small>+27,98% sobre o capital inicial</small></article>
+  <article class="official-kpi"><span>Profit Factor</span><strong>1,22</strong><small>Resultado total da EA de referência</small></article>
+  <article class="official-kpi"><span>DD máximo do período</span><strong>5,93%</strong><small>Drawdown de saldo</small></article>
   <article class="official-kpi"><span>Acerto / operações</span><strong>66,86%</strong><small>1.038 operações</small></article>
+  <article class="official-kpi"><span>Capital inicial</span><strong>US$ 10.000,00</strong><small>Conta global compartilhada</small></article>
  </div>
- <div class="official-results-grid">
-  <section class="official-panel">
+ <div class="mc-hero-grid">
+  <section class="official-panel mc-chart-panel">
    <div class="official-panel-head"><div><b>Evolução do capital</b><small>Saldo final ao encerrar cada ano · USD</small></div><span class="official-return" id="officialReturn">+27,98%</span></div>
-   <div class="official-chart-wrap"><svg id="officialBalanceChart" viewBox="0 0 700 260" role="img" aria-label="Evolução anual do saldo da conta"></svg></div>
+   <div class="official-chart-wrap mc-chart-wrap"><svg id="officialBalanceChart" viewBox="0 0 700 260" role="img" aria-label="Evolução anual do saldo da conta"></svg></div>
   </section>
-  <section class="official-panel official-annual-panel">
-   <div class="official-panel-head"><div><b>Resultado anual por ativo e perfil</b><small>Matriz anual por teste: cada ano em sua própria coluna; positivos em verde e negativos em vermelho</small></div></div>
-   <div class="official-table-wrap"><table class="official-table annual-matrix-table">
-    <tbody id="annualProfileRows"><tr><td colspan="10">Carregando resultados por ativo e perfil…</td></tr></tbody>
-   </table></div>
-   <div class="official-source-note">Cada linha representa um teste independente; as colunas mostram o resultado líquido de cada ano. DD e PF são métricas globais do perfil no período completo, não métricas anuais. Resultados positivos e negativos usam cores distintas. Perfis diferentes nunca são somados.</div>
-  </section>
-  <section class="official-panel official-annual-panel">
-   <div class="official-panel-head"><div><b>Resumo anual oficial — EA única XAUUSD</b><small>Relatório consolidado da EA única; mantido separado dos perfis acima</small></div></div>
-   <div class="official-table-wrap"><table class="official-table">
-    <thead><tr><th>Ano</th><th class="num">Líquido</th><th class="num">DD saldo</th><th class="num">PF</th></tr></thead>
-    <tbody id="officialAnnualRows">
-     <tr><td>2022*</td><td class="num negative">−US$ 21,79</td><td class="num">2,60%</td><td class="num">0,96</td></tr>
-     <tr><td>2023</td><td class="num positive">+US$ 119,25</td><td class="num">0,64%</td><td class="num">1,49</td></tr>
-     <tr><td>2024</td><td class="num positive">+US$ 118,71</td><td class="num">2,63%</td><td class="num">1,13</td></tr>
-     <tr><td>2025</td><td class="num positive">+US$ 357,97</td><td class="num">5,93%</td><td class="num">1,10</td></tr>
-     <tr><td>2026</td><td class="num positive">+US$ 2.224,26</td><td class="num">3,57%</td><td class="num">1,30</td></tr>
-     <tr class="official-total"><td>Total</td><td class="num positive">+US$ 2.798,40</td><td class="num">5,93%</td><td class="num">1,22</td></tr>
-    </tbody>
-   </table></div>
+  <section class="official-panel mc-best-panel" id="bestOverallSummary">
+   <div class="mc-best-heading"><span class="mc-trophy">★</span><div><b>Resumo do melhor teste (geral)</b><small>Comparação independente dos testes publicados</small></div></div>
+   <div class="mc-best-loading">Calculando o melhor equilíbrio entre lucro, drawdown e Profit Factor…</div>
   </section>
  </div>
+ <section class="mc-monthly-section">
+  <div class="mc-section-heading"><div><b>Resultado mensal por ativo e perfil</b><small>Resultados mensais (US$) organizados por ano. Verde representa lucro e vermelho representa prejuízo.</small></div></div>
+  <div id="monthlyAssetResults" class="mc-monthly-assets">
+   <div class="mc-loading">Carregando resultados mensais por ativo…</div>
+  </div>
+  <div class="mc-data-note">Cada ativo mostra seu melhor teste pelo critério equilibrado. Os perfis são alternativas independentes e não são somados. “—” indica mês sem registro. Os totais anuais seguem os valores anuais publicados para cada perfil.</div>
+ </section>
+ <details class="mc-official-annual">
+  <summary>Resumo anual oficial da EA única XAUUSD M5 · ver detalhes</summary>
+  <div class="official-table-wrap"><table class="official-table">
+   <thead><tr><th>Ano</th><th class="num">Líquido</th><th class="num">DD saldo</th><th class="num">PF</th></tr></thead>
+   <tbody id="officialAnnualRows">
+    <tr><td>2022 (fev–dez)</td><td class="num negative">−US$ 21,79</td><td class="num">2,60%</td><td class="num">0,96</td></tr>
+    <tr><td>2023</td><td class="num positive">+US$ 119,25</td><td class="num">0,64%</td><td class="num">1,49</td></tr>
+    <tr><td>2024</td><td class="num positive">+US$ 118,71</td><td class="num">2,63%</td><td class="num">1,13</td></tr>
+    <tr><td>2025</td><td class="num positive">+US$ 357,97</td><td class="num">5,93%</td><td class="num">1,10</td></tr>
+    <tr><td>2026</td><td class="num positive">+US$ 2.224,26</td><td class="num">3,57%</td><td class="num">1,30</td></tr>
+    <tr class="official-total"><td>Total</td><td class="num positive">+US$ 2.798,40</td><td class="num">5,93%</td><td class="num">1,22</td></tr>
+   </tbody>
+  </table></div>
+ </details>
  <div class="official-notes">
-  <div class="official-dd-note"><b>Drawdown mensal:</b> o resumo original disponível não contém a curva intramensal necessária para calcular o DD real de cada mês. Os valores apresentados são DD máximo de saldo por ano e máximo do período; não foram estimados a partir do lucro mensal.</div>
-  <div class="official-source-note" id="officialSourceNote">2026 está marcado como período in-sample e concentra aproximadamente 79,5% do lucro total. Resultados históricos não garantem desempenho futuro.</div>
+  <div class="official-dd-note"><b>Drawdown mensal:</b> a fonte oficial da EA única não contém a curva intramensal necessária para calcular o DD real de cada mês. Não estimamos drawdown a partir do lucro mensal.</div>
+  <div class="official-source-note" id="officialSourceNote">Backtest de referência: XAUUSD M5 · lote fixo 0,02. 2026 está identificado como período in-sample. Resultados históricos não garantem desempenho futuro.</div>
  </div>
 </section>
 <section class="research-controls" aria-label="Filtros para análises comparativas">
@@ -773,12 +888,11 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
  function render(data){
   const t=data.total;
   const kpis=[
-   ['Capital inicial',money(data.capitalInitial),'Conta única compartilhada'],
-   ['Capital final',money(t.finalBalance),'Após o resultado acumulado'],
-   ['Lucro líquido',money(t.netProfit),pct(t.returnPct)+' sobre o capital inicial',t.netProfit>=0?'positive':'negative'],
+   ['Lucro líquido · EA única',money(t.netProfit),pct(t.returnPct)+' sobre o capital inicial',t.netProfit>=0?'positive':'negative'],
    ['Profit Factor',t.profitFactor.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),'Resultado total da EA'],
    ['DD máximo do período',pct(t.maxBalanceDrawdownPct),'Drawdown de saldo'],
-   ['Acerto / operações',pct(t.winRatePct),t.trades.toLocaleString('pt-BR')+' operações']
+   ['Acerto / operações',pct(t.winRatePct),t.trades.toLocaleString('pt-BR')+' operações'],
+   ['Capital inicial',money(data.capitalInitial),'Conta única compartilhada']
   ];
   const root=document.getElementById('officialKpis');
   if(root)root.innerHTML=kpis.map(x=>'<article class="official-kpi"><span>'+x[0]+'</span><strong class="'+(x[3]||'')+'">'+x[1]+'</strong><small>'+x[2]+'</small></article>').join('');
@@ -790,69 +904,81 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
    '<tr class="official-total"><td>Total</td><td class="num positive">'+money(t.netProfit)+'</td><td class="num">'+pct(t.maxBalanceDrawdownPct)+'</td><td class="num">'+t.profitFactor.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td></tr>';
   }
   drawBalance(data);
-  const profileBody=document.getElementById('annualProfileRows');
-  if(profileBody){
-   fetch('./data/backtests.json?v=3',{cache:'no-store'})
-    .then(r=>{if(!r.ok)throw new Error('Falha ao carregar perfis');return r.json();})
+  const monthlyHost=document.getElementById('monthlyAssetResults');
+  if(monthlyHost){
+   fetch('./data/backtests.json?v=4',{cache:'no-store'})
+    .then(r=>{if(!r.ok)throw new Error('Falha ao carregar o histórico mensal');return r.json();})
     .then(ds=>{
      const years=ds.years||[];
+     const months=ds.months||['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
      const profiles=ds.profiles||[];
-     const assetOrder=[...new Set(profiles.map(p=>p.asset))];
-     const fmt=n=>(n<0?'−':' +').replace(' ','')+'US$ '+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+     const assets=[...new Set(profiles.map(p=>p.asset))];
+     const fmt=n=>(Number(n)<0?'−':'+')+'US$ '+Math.abs(Number(n)).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
      const fmtPct=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
-     const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-     const bestByAsset=new Map();
+     const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
      const rankFor=(items,key,descending)=>{
       const sorted=[...items].sort((a,b)=>descending?Number(b[key])-Number(a[key]):Number(a[key])-Number(b[key]));
       const ranks=new Map();let lastValue=null,lastRank=0;
       sorted.forEach((p,i)=>{const value=Number(p[key]);if(i===0||value!==lastValue)lastRank=i+1;ranks.set(p.id,lastRank);lastValue=value;});
       return ranks;
      };
-     assetOrder.forEach(asset=>{
-      const items=profiles.filter(p=>p.asset===asset);
+     const bestInGroup=items=>{
       const rp=rankFor(items,'totalNum',true),rd=rankFor(items,'ddNum',false),rf=rankFor(items,'pfNum',true);
-      const scored=items.map(p=>({...p,_score:rp.get(p.id)+rd.get(p.id)+rf.get(p.id)}));
-      scored.sort((a,b)=>a._score-b._score||Number(a.ddNum)-Number(b.ddNum)||Number(b.pfNum)-Number(a.pfNum)||Number(b.totalNum)-Number(a.totalNum));
-      bestByAsset.set(asset,scored[0]);
-     });
-     let html='';
-     assetOrder.forEach(asset=>{
-      const best=bestByAsset.get(asset);
-      const tests=profiles.filter(p=>p.asset===asset).sort((a,b)=>{
-       const bestDiff=(a.id===best?.id?0:1)-(b.id===best?.id?0:1);
-       if(bestDiff)return bestDiff;
-       const pa=Number((String(a.name||'').match(/\d+/)||[999])[0]);
-       const pb=Number((String(b.name||'').match(/\d+/)||[999])[0]);
-       if(pa!==pb)return pa-pb;
-       const ra=parseFloat(String(a.risk||'').replace(',','.'));
-       const rb=parseFloat(String(b.risk||'').replace(',','.'));
-       if(Number.isFinite(ra)!==Number.isFinite(rb))return Number.isFinite(ra)?-1:1;
-       return Number.isFinite(ra)&&Number.isFinite(rb)?ra-rb:0;
-      });
-      const bestItems=profiles.filter(p=>p.asset===asset);
-      const maxProfit=[...bestItems].sort((a,b)=>Number(b.totalNum)-Number(a.totalNum))[0];
-      const minDD=[...bestItems].sort((a,b)=>Number(a.ddNum)-Number(b.ddNum))[0];
-      const testLabel=p=>(p.name||'Teste')+' · risco '+(p.risk||'Não informado');
-      const bestTotal=Number(best.totalNum);
-      html+='<tr class="annual-asset-heading"><td colspan="10"><div class="annual-asset-block"><div class="annual-asset-title"><strong>'+escapeHtml(asset)+'</strong><span>MELHOR EQUILÍBRIO</span></div><div class="annual-asset-best"><div class="annual-asset-best-test"><small>Teste em destaque</small><b>'+escapeHtml(testLabel(best))+'</b><em>Pontuação combinada '+best._score+' · menor é melhor</em></div><div class="annual-asset-best-metric"><small>Lucro líquido</small><strong class="'+(bestTotal>=0?'positive':'negative')+'">'+fmt(bestTotal)+'</strong></div><div class="annual-asset-best-metric"><small>DD global</small><strong>'+fmtPct(best.ddNum)+'</strong></div><div class="annual-asset-best-metric"><small>Profit Factor</small><strong>'+escapeHtml(best.pf)+'</strong></div></div><div class="annual-asset-alternates"><div><b>Maior lucro:</b> '+escapeHtml(testLabel(maxProfit))+' · '+fmt(Number(maxProfit.totalNum))+'</div><div><b>Menor DD:</b> '+escapeHtml(testLabel(minDD))+' · '+fmtPct(minDD.ddNum)+'</div></div><div class="annual-asset-ranking-note">Critério do destaque: pesos iguais para lucro líquido, drawdown e Profit Factor. Empate: menor drawdown.</div></div></td></tr>';
-      html+='<tr class="annual-columns-heading"><th scope="col">Teste</th><th scope="col">Risco</th>'+years.map(year=>'<th scope="col" class="num">'+escapeHtml(year)+'</th>').join('')+'<th scope="col" class="num">Resultado total</th><th scope="col" class="num">DD global</th><th scope="col" class="num">PF</th></tr>';
-      tests.forEach(p=>{
-       const isBest=best&&p.id===best.id;
-       const risk=p.risk||'Não informado';
-       const annualCells=years.map((year,i)=>{
-        const net=(p.annualNum||[])[i];
-        if(!Number.isFinite(net))return '<td class="year-missing">—</td>';
-        const cls=net>0?'year-positive':net<0?'year-negative':'year-neutral';
+      const ranked=items.map(p=>({...p,_score:rp.get(p.id)+rd.get(p.id)+rf.get(p.id)}));
+      ranked.sort((a,b)=>a._score-b._score||Number(a.ddNum)-Number(b.ddNum)||Number(b.pfNum)-Number(a.pfNum)||Number(b.totalNum)-Number(a.totalNum));
+      return ranked[0];
+     };
+     const globalBest=bestInGroup(profiles);
+     const globalMax=[...profiles].sort((a,b)=>Number(b.totalNum)-Number(a.totalNum))[0];
+     const globalMinDD=[...profiles].sort((a,b)=>Number(a.ddNum)-Number(b.ddNum))[0];
+     const summary=document.getElementById('bestOverallSummary');
+     const testLabel=p=>(p.name||'Teste')+' · risco '+(p.risk||'Não informado');
+     if(summary){
+      summary.innerHTML='<div class="mc-best-heading"><span class="mc-trophy">★</span><div><b>Resumo do melhor teste (geral)</b><small>Melhor equilíbrio entre lucro, drawdown e Profit Factor</small></div></div>'+
+       '<div class="mc-best-identity">Ativo: <strong>'+esc(globalBest.asset)+'</strong> · '+esc(testLabel(globalBest))+' <span class="mc-best-pill">MELHOR EQUILÍBRIO</span></div>'+
+       '<div class="mc-best-metrics"><div class="mc-best-metric"><span>Lucro líquido</span><strong class="'+(Number(globalBest.totalNum)>=0?'positive':'negative')+'">'+fmt(globalBest.totalNum)+'</strong></div><div class="mc-best-metric"><span>Drawdown global</span><strong>'+esc(globalBest.dd)+'</strong></div><div class="mc-best-metric"><span>Profit Factor</span><strong>'+esc(globalBest.pf)+'</strong></div></div>'+
+       '<div class="mc-best-alternates"><div class="mc-best-alternate"><span class="mc-best-arrow">↑</span><div><b>Maior lucro individual:</b> '+esc(globalMax.asset+' · '+testLabel(globalMax))+' · '+fmt(globalMax.totalNum)+'</div></div><div class="mc-best-alternate"><span class="mc-best-arrow down">↓</span><div><b>Menor DD:</b> '+esc(globalMinDD.asset+' · '+testLabel(globalMinDD))+' · '+esc(globalMinDD.dd)+'</div></div></div>';
+     }
+     let output='';
+     assets.forEach((asset,assetIndex)=>{
+      const group=profiles.filter(p=>p.asset===asset);
+      const best=bestInGroup(group);
+      const monthly=ds.monthly&&ds.monthly[best.id]||{};
+      const yearPreview=years.map((year,i)=>{
+       const net=(best.annualNum||[])[i];
+       const cls=!Number.isFinite(net)?'neutral':net>0?'positive':net<0?'negative':'neutral';
+       return '<div class="mc-year-preview"><span>'+esc(year)+'</span><strong class="'+cls+'">'+(Number.isFinite(net)?fmt(net):'—')+'</strong></div>';
+      }).join('');
+      const monthlyMap={};
+      Object.keys(monthly).forEach(y=>{monthlyMap[y]=new Map((monthly[y]||[]).map(m=>[m.month,m.net]));});
+      const monthRows=months.map(month=>{
+       const values=years.map(year=>{
+        const map=monthlyMap[String(year)];
+        const net=map&&map.has(month)?map.get(month):null;
+        if(typeof net!=='number'||!Number.isFinite(net))return '<td class="month-missing">—</td>';
+        const cls=net>0?'month-positive':net<0?'month-negative':'month-neutral';
         return '<td class="'+cls+'">'+fmt(net)+'</td>';
        }).join('');
-       const total=Number(p.totalNum);
-       const totalClass=total>0?'profile-total-positive':total<0?'profile-total-negative':'year-neutral';
-       html+='<tr class="annual-profile-row'+(isBest?' best-profile-row':'')+'"><td>'+escapeHtml(p.name||'Teste')+(isBest?'<span class="best-test-badge">MELHOR</span>':'')+'</td><td class="annual-risk-cell">'+escapeHtml(risk)+'</td>'+annualCells+'<td class="'+totalClass+'">'+(Number.isFinite(total)?fmt(total):'—')+'</td><td class="annual-global-dd">'+escapeHtml(p.dd||'—')+'</td><td class="annual-global-pf">'+escapeHtml(p.pf||'—')+'</td></tr>';
-      });
+       return '<tr><th scope="row">'+esc(month)+'</th>'+values+'</tr>';
+      }).join('');
+      const annualTotals=years.map((year,i)=>{
+       const net=(best.annualNum||[])[i];
+       if(!Number.isFinite(net))return '<td class="month-missing">—</td>';
+       return '<td class="'+(net>0?'year-positive':net<0?'year-negative':'')+'">'+fmt(net)+'</td>';
+      }).join('');
+      const badge=assetIndex===0?'MELHOR EQUILÍBRIO':'MELHOR EQUILÍBRIO';
+      output+='<details class="monthly-asset-card" '+(assetIndex===0?'open':'')+'>'+
+       '<summary class="monthly-asset-summary"><div class="mc-asset-id"><span class="mc-asset-symbol">'+(asset==='XAUUSD'?'◆':asset==='US30'?'▥':'▮')+'</span><div><strong class="mc-asset-name">'+esc(asset)+'</strong><span class="mc-asset-profile">'+esc(best.name)+' · Risco '+esc(best.risk||'Não informado')+'</span><span class="mc-asset-badge">'+badge+'</span></div></div>'+
+       yearPreview+
+       '<div class="mc-summary-metric"><span>Resultado total</span><strong class="'+(Number(best.totalNum)>=0?'positive':'negative')+'">'+fmt(best.totalNum)+'</strong></div>'+
+       '<div class="mc-summary-metric"><span>DD global</span><strong>'+esc(best.dd)+'</strong></div>'+
+       '<div class="mc-summary-metric"><span>PF</span><strong>'+esc(best.pf)+'</strong></div><span class="mc-summary-chevron">⌄</span></summary>'+
+       '<div class="mc-asset-detail"><div class="mc-detail-label">Resultado líquido mensal (US$) · '+esc(testLabel(best))+' · valores publicados por mês</div>'+
+       '<div class="mc-monthly-table-wrap"><table class="mc-monthly-table"><thead><tr><th>Mês</th>'+years.map(y=>'<th>'+esc(y)+'</th>').join('')+'</tr></thead><tbody>'+monthRows+'</tbody><tfoot><tr><td>Total anual</td>'+annualTotals+'</tr></tfoot></table></div></div></details>';
      });
-     profileBody.innerHTML=html||'<tr><td colspan="10">Nenhum perfil anual publicado.</td></tr>';
+     monthlyHost.innerHTML=output||'<div class="mc-loading">Nenhum perfil mensal publicado.</div>';
     })
-    .catch(err=>{const msg=String(err&&err.message||err).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));profileBody.innerHTML='<tr><td colspan="10">Não foi possível carregar os resultados por ativo e perfil: '+msg+'</td></tr>';});
+    .catch(err=>{const msg=String(err&&err.message||err).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));monthlyHost.innerHTML='<div class="mc-loading">Não foi possível carregar os resultados mensais: '+msg+'</div>';});
   }
   const source=document.getElementById('officialSourceNote');
   if(source){
@@ -861,7 +987,7 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
    source.textContent=(y?y.year+' está identificado como in-sample e concentra '+pct(share)+' do lucro líquido total. ':'')+'Backtest de referência: '+data.symbol+' '+data.timeframe+' · lote '+String(data.fixedLot).replace('.',',')+'. Resultados históricos não garantem desempenho futuro.';
   }
  }
- fetch('./data/official_ea_summary.json?v=1',{cache:'no-store'})
+ fetch('./data/official_ea_summary.json?v=2',{cache:'no-store'})
  .then(r=>{if(!r.ok)throw new Error('Falha ao carregar relatório oficial');return r.json();})
  .then(render)
  .catch(err=>{const node=document.getElementById('officialSourceNote');if(node)node.textContent='Não foi possível carregar o resumo oficial de backtest. '+err.message;});
