@@ -568,9 +568,18 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
  .mc-summary-chevron{grid-column:1/-1;font-size:12px}
  .mc-asset-detail{padding:8px}
  .mc-detail-label{font-size:12px;line-height:1.4}
- .mc-monthly-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
- .mc-monthly-table{width:max-content;min-width:820px;font-size:12px}
- .mc-monthly-table th,.mc-monthly-table td,.mc-monthly-table tfoot td{font-size:12px;padding:8px 9px}
+ /* Five-year monthly matrix: keep all years visible at once on narrow screens. */
+ .mc-monthly-table-wrap{max-width:100%;overflow-x:visible;overscroll-behavior-x:contain}
+ .mc-monthly-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12px}
+ .mc-monthly-table th,.mc-monthly-table td,.mc-monthly-table tfoot td{font-size:12px;padding:8px 3px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;text-align:center;vertical-align:middle}
+ .mc-monthly-table th:first-child,.mc-monthly-table td:first-child{width:17%;min-width:0;text-align:left;padding-left:6px;position:sticky;left:0;z-index:1;background:#0a2238}
+ .mc-monthly-table thead th{position:sticky;top:0;z-index:2;background:#082037}
+ .mc-monthly-table thead th:first-child{z-index:3}
+ .mc-monthly-table tbody tr:nth-child(even) th:first-child{background:#102b43}
+ .mc-monthly-table tbody td{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+ .mc-monthly-table tfoot td:first-child{background:#0c2942}
+ .mc-monthly-table tfoot td{font-weight:900}
+ .mc-monthly-table th:not(:first-child),.mc-monthly-table td:not(:first-child){width:16.6%}
  .mc-data-note{font-size:12px;line-height:1.45}
  .mc-official-annual summary{font-size:12px;line-height:1.4}
  .mc-official-annual .official-table{min-width:520px}
@@ -584,8 +593,8 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
  .mc-best-metric{padding:7px}
  .mc-best-metric strong{font-size:12px}
  .mc-monthly-section{padding:9px}
- .monthly-asset-summary{min-width:900px}
- .mc-monthly-table{min-width:620px}
+ .monthly-asset-summary{min-width:0}
+ .mc-monthly-table{min-width:0}
 }
 </style>
 </head>
