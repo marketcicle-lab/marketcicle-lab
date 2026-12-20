@@ -538,6 +538,43 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
  .monthly-asset-summary{grid-template-columns:150px repeat(5,minmax(80px,1fr)) 110px 65px 55px 18px}
 }
 @media(max-width:560px){
+ /* Mobile: preserve 12px numeric typography and reflow asset summaries instead of shrinking text. */
+ .marketcicle-overview{padding:8px}
+ .mc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .mc-kpis .official-kpi{padding:8px;min-width:0}
+ .mc-kpis .official-kpi strong{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+ .mc-hero-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .mc-chart-wrap{width:100%;max-width:100%;overflow-x:auto}
+ .mc-chart-wrap svg{width:100%;min-width:340px;max-height:190px}
+ .mc-best-panel{gap:8px}
+ .mc-best-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .mc-best-metric{padding:7px 6px;min-width:0}
+ .mc-best-metric strong{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+ .mc-best-alternates{font-size:12px;line-height:1.4}
+ .mc-best-arrow{font-size:12px}
+ .mc-monthly-section{padding:9px}
+ .monthly-asset-card{overflow:hidden}
+ .monthly-asset-summary{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px}
+ .mc-asset-id{grid-column:1/-1;min-width:0}
+ .mc-asset-name{font-size:12px}
+ .mc-asset-profile{font-size:12px;line-height:1.3}
+ .mc-asset-badge{font-size:10px}
+ .mc-year-preview{padding:7px 6px;text-align:left;min-width:0}
+ .mc-year-preview span,.mc-year-preview strong{font-size:12px;line-height:1.25}
+ .mc-year-preview strong{white-space:normal;overflow-wrap:anywhere}
+ .mc-summary-metric{padding:7px 6px;border:1px solid rgba(53,91,119,.45);border-radius:6px;min-width:0}
+ .mc-summary-metric span{font-size:12px;line-height:1.25}
+ .mc-summary-metric strong{font-size:12px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+ .mc-summary-chevron{grid-column:1/-1;font-size:12px}
+ .mc-asset-detail{padding:8px}
+ .mc-detail-label{font-size:12px;line-height:1.4}
+ .mc-monthly-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ .mc-monthly-table{width:max-content;min-width:820px;font-size:12px}
+ .mc-monthly-table th,.mc-monthly-table td,.mc-monthly-table tfoot td{font-size:12px;padding:8px 9px}
+ .mc-data-note{font-size:12px;line-height:1.45}
+ .mc-official-annual summary{font-size:12px;line-height:1.4}
+ .mc-official-annual .official-table{min-width:520px}
+ .mc-official-annual .official-table th,.mc-official-annual .official-table td{font-size:12px}
  .marketcicle-topbar{align-items:flex-start;flex-direction:column}
  .mc-topbar-actions{width:100%;justify-content:space-between}
  .mc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
