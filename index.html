@@ -577,9 +577,20 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
  .mc-monthly-table thead th:first-child{z-index:3}
  .mc-monthly-table tbody tr:nth-child(even) th:first-child{background:#102b43}
  .mc-monthly-table tbody td{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
- .mc-monthly-table tfoot td:first-child{background:#0c2942}
- .mc-monthly-table tfoot td{font-weight:900}
+ /* Stronger mobile color coding: tinted cells, bold figures and clear annual-total band. */
+ .mc-monthly-table tbody td.month-positive{color:#63f0b4;font-weight:900;background:rgba(24,166,112,.16);box-shadow:inset 0 0 0 1px rgba(69,223,161,.18)}
+ .mc-monthly-table tbody td.month-negative{color:#ff929c;font-weight:900;background:rgba(196,61,78,.17);box-shadow:inset 0 0 0 1px rgba(255,124,136,.2)}
+ .mc-monthly-table tbody td.month-neutral{color:#d5e4f1;font-weight:700;background:rgba(116,145,170,.1)}
+ .mc-monthly-table tbody td.month-missing{color:#718aa1;background:rgba(43,67,88,.12)}
+ .mc-monthly-table tfoot tr{border-top:2px solid #62b8dc;border-bottom:1px solid #315b77}
+ .mc-monthly-table tfoot td:first-child{background:#123752;color:#f2f8ff;text-align:left}
+ .mc-monthly-table tfoot td{font-weight:900;background:#103149;box-shadow:inset 0 1px 0 rgba(107,190,225,.2)}
+ .mc-monthly-table tfoot td.year-positive{color:#63f0b4;background:rgba(24,166,112,.23)}
+ .mc-monthly-table tfoot td.year-negative{color:#ff929c;background:rgba(196,61,78,.24)}
+ .mc-monthly-table tfoot td.month-missing{color:#718aa1}
  .mc-monthly-table th:not(:first-child),.mc-monthly-table td:not(:first-child){width:16.6%}
+ .mc-monthly-table tfoot td{padding-top:10px;padding-bottom:10px}
+ .mc-detail-label:after{content:"\A Verde: positivo   •   Vermelho: negativo   •   Faixa destacada: total anual";display:block;white-space:pre-wrap;margin-top:5px;color:#b8cde0;font-size:12px;font-weight:700;line-height:1.45}
  .mc-data-note{font-size:12px;line-height:1.45}
  .mc-official-annual summary{font-size:12px;line-height:1.4}
  .mc-official-annual .official-table{min-width:520px}
