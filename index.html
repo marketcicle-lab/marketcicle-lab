@@ -455,12 +455,12 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 .mc-kpis .official-kpi{padding:10px 11px;min-height:75px;background:linear-gradient(145deg,#0e2a42,#091b2d);border-color:#24506f}
 .mc-kpis .official-kpi:first-child{border-color:#218f88;background:linear-gradient(145deg,rgba(8,68,69,.65),rgba(7,29,43,.98))}
 .mc-kpis .official-kpi strong{margin-top:5px;font-size:16px}
-.mc-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.9fr);gap:10px;margin-top:10px;align-items:stretch}
-.mc-hero-grid .official-panel{min-width:0;padding:12px;background:linear-gradient(155deg,rgba(9,30,48,.95),rgba(5,18,31,.98))}
-.mc-chart-panel{display:flex;flex-direction:column}
-.mc-chart-wrap{width:100%;max-width:none;flex:1;display:flex;align-items:center;overflow:hidden}
-.mc-chart-wrap svg{width:100%;height:auto;max-height:235px;min-height:0}
-.mc-best-panel{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.mc-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.9fr);gap:9px;margin-top:9px;align-items:stretch}
+.mc-hero-grid .official-panel{min-width:0;padding:10px 11px;background:linear-gradient(155deg,rgba(9,30,48,.95),rgba(5,18,31,.98))}
+.mc-chart-panel{display:flex;flex-direction:column;justify-content:flex-start;min-height:0}
+.mc-chart-wrap{width:100%;max-width:900px;margin:0 auto;flex:0 0 auto;display:flex;align-items:center;overflow:hidden}
+.mc-chart-wrap svg{display:block;width:100%;height:auto;max-height:195px;min-height:0}
+.mc-best-panel{display:flex;flex-direction:column;justify-content:flex-start;align-self:stretch;gap:8px}
 .mc-best-heading{display:flex;align-items:center;gap:9px}
 .mc-trophy{width:29px;height:29px;display:grid;place-items:center;flex:0 0 auto;border-radius:9px;background:rgba(240,184,60,.13);color:#f6c54e;font-size:17px}
 .mc-best-heading b{display:block;color:#eef6ff;font-size:12px;font-weight:900}
@@ -468,12 +468,12 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 .mc-best-identity{padding:0 2px;color:#9bb4ca;font-size:9px;line-height:1.5}
 .mc-best-identity strong{color:#eef6ff}
 .mc-best-pill{display:inline-flex;align-items:center;margin-left:6px;padding:3px 6px;border:1px solid #15d99a;border-radius:99px;color:#5ff0b1;background:rgba(12,88,68,.22);font-size:7px;font-weight:900;white-space:nowrap}
-.mc-best-metrics{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:7px}
-.mc-best-metric{min-width:0;padding:9px 10px;border:1px solid #284c68;border-radius:9px;background:rgba(2,16,29,.57)}
+.mc-best-metrics{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:6px}
+.mc-best-metric{min-width:0;padding:7px 8px;border:1px solid #284c68;border-radius:8px;background:rgba(2,16,29,.57)}
 .mc-best-metric span{display:block;color:#8ea9c1;font-size:7px;text-transform:uppercase;letter-spacing:.04em}
-.mc-best-metric strong{display:block;margin-top:5px;color:#eef6ff;font-size:15px;line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mc-best-metric strong{display:block;margin-top:4px;color:#eef6ff;font-size:14px;line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .mc-best-metric .positive{color:#45dfa1}.mc-best-metric .negative{color:#ff7c88}
-.mc-best-alternates{display:grid;gap:7px;padding-top:7px;border-top:1px solid rgba(63,101,127,.35);color:#b2c6d8;font-size:8px;line-height:1.4}
+.mc-best-alternates{display:grid;gap:5px;padding-top:5px;border-top:1px solid rgba(63,101,127,.35);color:#b2c6d8;font-size:8px;line-height:1.35}
 .mc-best-alternate{display:flex;align-items:flex-start;gap:7px}
 .mc-best-alternate b{color:#e5f2fb}
 .mc-best-arrow{font-size:13px;line-height:1;color:#43dda0}
@@ -533,7 +533,7 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 @media(max-width:900px){
  .mc-brand-lockup h1{font-size:18px}
  .mc-hero-grid{grid-template-columns:minmax(0,1fr)}
- .mc-chart-wrap svg{max-height:240px}
+ .mc-chart-wrap svg{max-height:190px}
  .monthly-asset-card{overflow-x:auto}
  .monthly-asset-summary{grid-template-columns:150px repeat(5,minmax(80px,1fr)) 110px 65px 55px 18px}
 }
@@ -591,7 +591,7 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
  <div class="mc-hero-grid">
   <section class="official-panel mc-chart-panel">
    <div class="official-panel-head"><div><b>Evolução do capital</b><small>Saldo final ao encerrar cada ano · USD</small></div><span class="official-return" id="officialReturn">+27,98%</span></div>
-   <div class="official-chart-wrap mc-chart-wrap"><svg id="officialBalanceChart" viewBox="0 0 700 260" role="img" aria-label="Evolução anual do saldo da conta"></svg></div>
+   <div class="official-chart-wrap mc-chart-wrap"><svg id="officialBalanceChart" viewBox="0 0 900 210" role="img" aria-label="Evolução anual do saldo da conta"></svg></div>
   </section>
   <section class="official-panel mc-best-panel" id="bestOverallSummary">
    <div class="mc-best-heading"><span class="mc-trophy">★</span><div><b>Resumo do melhor teste (geral)</b><small>Comparação independente dos testes publicados</small></div></div>
@@ -867,7 +867,7 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
  const pct=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
  function drawBalance(data){
   const svg=document.getElementById('officialBalanceChart');if(!svg)return;
-  const rows=data.annual||[],w=700,h=260,left=58,right=24,top=22,bottom=40;
+  const rows=data.annual||[],w=900,h=210,left=52,right=24,top=16,bottom=32;
   const vals=rows.map(x=>x.balanceClose),min=Math.min(data.capitalInitial,...vals)-180,max=Math.max(data.capitalInitial,...vals)+180,range=Math.max(1,max-min);
   const x=i=>left+i*(w-left-right)/Math.max(1,rows.length-1),y=v=>top+(max-v)*(h-top-bottom)/range;
   let lines='',labels='';
@@ -887,12 +887,13 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
  }
  function render(data){
   const t=data.total;
+  const plainMoney=n=>'US$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
   const kpis=[
    ['Lucro líquido · EA única',money(t.netProfit),pct(t.returnPct)+' sobre o capital inicial',t.netProfit>=0?'positive':'negative'],
    ['Profit Factor',t.profitFactor.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),'Resultado total da EA'],
    ['DD máximo do período',pct(t.maxBalanceDrawdownPct),'Drawdown de saldo'],
    ['Acerto / operações',pct(t.winRatePct),t.trades.toLocaleString('pt-BR')+' operações'],
-   ['Capital inicial',money(data.capitalInitial),'Conta única compartilhada']
+   ['Capital inicial',plainMoney(data.capitalInitial),'Conta única compartilhada']
   ];
   const root=document.getElementById('officialKpis');
   if(root)root.innerHTML=kpis.map(x=>'<article class="official-kpi"><span>'+x[0]+'</span><strong class="'+(x[3]||'')+'">'+x[1]+'</strong><small>'+x[2]+'</small></article>').join('');
