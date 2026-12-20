@@ -368,6 +368,8 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
 .annual-asset-best-metric strong.positive{color:#45dfa1}.annual-asset-best-metric strong.negative{color:#ff7c88}
 .annual-asset-alternates{display:flex;gap:7px 18px;flex-wrap:wrap;padding-top:1px;color:#9db5c9;font-size:7px;line-height:1.4}
 .annual-asset-alternates b{color:#d9e9f5}
+.annual-asset-ranking-note{padding-top:6px;border-top:1px solid rgba(63,101,127,.30);color:#819bb4;font-size:7px;line-height:1.4}
+
 
 .official-table .annual-test-heading td{padding:8px;color:#e6f2fc;font-size:9px;font-weight:800;background:#10243a;border-bottom:1px solid #294661}
 .official-table .annual-status-heading td{padding:6px 8px;color:#8fa9c1;font-size:8px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(8,25,42,.85)}
@@ -478,7 +480,6 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
   </section>
   <section class="official-panel official-annual-panel">
    <div class="official-panel-head"><div><b>Resultado anual por ativo e perfil</b><small>Matriz anual por teste: cada ano em sua própria coluna; positivos em verde e negativos em vermelho</small></div></div>
-   <div class="official-source-note annual-ranking-note">O destaque de cada ativo considera, com pesos iguais, lucro líquido, drawdown e Profit Factor. Em caso de empate na pontuação, prevalece o menor drawdown.</div>
    <div class="official-table-wrap"><table class="official-table annual-matrix-table">
     <thead><tr><th>Teste</th><th>Risco</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th><th class="num">Resultado total</th><th class="num">DD global</th><th class="num">PF</th></tr></thead>
     <tbody id="annualProfileRows"><tr><td colspan="10">Carregando resultados por ativo e perfil…</td></tr></tbody>
@@ -830,7 +831,7 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
       const minDD=[...bestItems].sort((a,b)=>Number(a.ddNum)-Number(b.ddNum))[0];
       const testLabel=p=>(p.name||'Teste')+' · risco '+(p.risk||'Não informado');
       const bestTotal=Number(best.totalNum);
-      html+='<tr class="annual-asset-heading"><td colspan="10"><div class="annual-asset-block"><div class="annual-asset-title"><strong>'+escapeHtml(asset)+'</strong><span>MELHOR EQUILÍBRIO</span></div><div class="annual-asset-best"><div class="annual-asset-best-test"><small>Teste em destaque</small><b>'+escapeHtml(testLabel(best))+'</b><em>Pontuação combinada '+best._score+' · menor é melhor</em></div><div class="annual-asset-best-metric"><small>Lucro líquido</small><strong class="'+(bestTotal>=0?'positive':'negative')+'">'+fmt(bestTotal)+'</strong></div><div class="annual-asset-best-metric"><small>DD global</small><strong>'+fmtPct(best.ddNum)+'</strong></div><div class="annual-asset-best-metric"><small>Profit Factor</small><strong>'+escapeHtml(best.pf)+'</strong></div></div><div class="annual-asset-alternates"><div><b>Maior lucro:</b> '+escapeHtml(testLabel(maxProfit))+' · '+fmt(Number(maxProfit.totalNum))+'</div><div><b>Menor DD:</b> '+escapeHtml(testLabel(minDD))+' · '+fmtPct(minDD.ddNum)+'</div></div></div></td></tr>';
+      html+='<tr class="annual-asset-heading"><td colspan="10"><div class="annual-asset-block"><div class="annual-asset-title"><strong>'+escapeHtml(asset)+'</strong><span>MELHOR EQUILÍBRIO</span></div><div class="annual-asset-best"><div class="annual-asset-best-test"><small>Teste em destaque</small><b>'+escapeHtml(testLabel(best))+'</b><em>Pontuação combinada '+best._score+' · menor é melhor</em></div><div class="annual-asset-best-metric"><small>Lucro líquido</small><strong class="'+(bestTotal>=0?'positive':'negative')+'">'+fmt(bestTotal)+'</strong></div><div class="annual-asset-best-metric"><small>DD global</small><strong>'+fmtPct(best.ddNum)+'</strong></div><div class="annual-asset-best-metric"><small>Profit Factor</small><strong>'+escapeHtml(best.pf)+'</strong></div></div><div class="annual-asset-alternates"><div><b>Maior lucro:</b> '+escapeHtml(testLabel(maxProfit))+' · '+fmt(Number(maxProfit.totalNum))+'</div><div><b>Menor DD:</b> '+escapeHtml(testLabel(minDD))+' · '+fmtPct(minDD.ddNum)+'</div></div><div class="annual-asset-ranking-note">Critério do destaque: pesos iguais para lucro líquido, drawdown e Profit Factor. Empate: menor drawdown.</div></div></td></tr>';
       tests.forEach(p=>{
        const isBest=best&&p.id===best.id;
        const risk=p.risk||'Não informado';
