@@ -5,7 +5,7 @@
   "dataset_status": "awaiting_approved_results",
   "publisher": {
     "name": "Hunter V2 Publisher",
-    "version": "0.1.0"
+    "version": "0.3.0"
   },
   "baseline_contract": {
     "version": "V170-R0143",
