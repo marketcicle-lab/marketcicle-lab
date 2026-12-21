@@ -15,7 +15,11 @@ Dashboard público e estático para consulta dos resultados de backtests aprovad
 - `schema/backtests.schema.json`: contrato legado.
 
 ## Hunter V2
-- `hunter-v2.html`: página de resultados aprovados do Hunter V2.
+- `hunter-v2.html`: página exclusiva de resultados OOS/WALK_FORWARD_OOS aprovados do Hunter V2.
+- `hunter-v2-historico.html`: seção independente de backtests históricos dos 75 candidatos (classificação HISTORICAL_NOT_OOS).
+- `data/hunter-v2/historical-results.json`: manifesto público separado dos resultados históricos; começa vazio e não é consumido pelo Publisher OOS.
+- `schema/hunter-v2-historical.schema.json` e `tools/validate_hunter_v2_historical.py`: contrato e validação do conjunto histórico.
+- `docs/HUNTER_V2_HISTORICAL_RESULTS.md`: regras de classificação, reconciliação e publicação dos resultados históricos.
 - `data/hunter-v2/publication.json`: publicação pública Hunter V2.
 - `schema/hunter-v2-publication.schema.json`: contrato JSON Schema 2020-12.
 - `docs/HUNTER_V2_DATA_CONTRACT.md`: regras de publicação e significado dos campos.

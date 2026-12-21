@@ -6,11 +6,14 @@ on:
     paths:
       - "index.html"
       - "hunter-v2.html"
+      - "hunter-v2-historico.html"
       - "README_PAINEL.md"
       - "docs/**"
       - "data/hunter-v2/**"
       - "schema/hunter-v2-publication.schema.json"
+      - "schema/hunter-v2-historical.schema.json"
       - "tools/validate_hunter_v2_publication.py"
+      - "tools/validate_hunter_v2_historical.py"
       - "tests/**"
       - "requirements-validation.txt"
       - ".github/workflows/validate-hunter-v2-publication.yml"
@@ -50,5 +53,8 @@ jobs:
       - name: Run validator unit tests
         run: python -m unittest discover -s tests -v
 
-      - name: Validate public dataset
+      - name: Validate public OOS dataset
         run: python tools/validate_hunter_v2_publication.py
+
+      - name: Validate historical results dataset
+        run: python tools/validate_hunter_v2_historical.py

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Resultados históricos dos 75 candidatos do Marketcicle Hunter V2, separados das validações OOS aprovadas.">
+<title>Marketcicle Lab — Hunter V2 Histórico</title>
+<style>
+:root{color-scheme:dark;--bg:#06111f;--line:#1d3a59;--txt:#edf5ff;--muted:#8fa8c3;--green:#26d17c;--red:#ff5b68;--amber:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -15%,#11365b 0%,transparent 65%),linear-gradient(145deg,#071322,#040b14 72%);color:var(--txt);font:14px Inter,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:#7ed8ff;text-decoration:none}.wrap{max-width:1500px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0d83e8,#29d4ef);display:grid;place-items:center;color:#00182a;font-size:22px;font-weight:900}
+h1{font-size:24px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:5px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#0b2035;font-size:11px}
+.hero,.card,.panel{background:linear-gradient(155deg,rgba(15,39,64,.97),rgba(8,24,41,.98));border:1px solid var(--line);border-radius:13px}
+.hero{padding:18px;margin-bottom:14px}.hero-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.eyebrow{font-size:10px;color:#28c9f5;text-transform:uppercase;letter-spacing:.12em;font-weight:800}h2{font-size:19px;margin:7px 0}
+.copy{color:var(--muted);font-size:11px;line-height:1.65;max-width:920px}
+.status{display:inline-flex;align-items:center;gap:7px;border:1px solid #80632b;border-radius:99px;padding:7px 10px;color:#ffd47d;background:rgba(105,73,19,.22);font-size:10px;font-weight:800;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.card{padding:14px;min-width:0}.k-label{font-size:10px;color:var(--muted)}.k-value{font-size:22px;font-weight:850;margin-top:7px;font-variant-numeric:tabular-nums}.k-note{font-size:9px;color:#7892ad;margin-top:5px}
+.toolbar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:15px 0}
+.filter{display:grid;gap:5px}.filter label{font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:800}
+select{background:#0c2138;color:var(--txt);border:1px solid #315777;border-radius:8px;padding:9px 10px;min-width:150px}
+.panel{overflow:hidden}.panel-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.panel-head b{font-size:12px}.panel-head span{font-size:9px;color:var(--muted)}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:1180px;font-size:10px}
+th{background:#0a1c30;color:#8fa8c1;text-align:left;text-transform:uppercase;font-size:9px;letter-spacing:.04em;padding:10px 9px;white-space:nowrap}
+td{padding:10px 9px;border-top:1px solid rgba(40,70,99,.55);color:#d8e5f1;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num,th.num{text-align:right}.positive{color:var(--green)}.negative{color:var(--red)}
+.tag{display:inline-block;border:1px solid #725d2b;background:rgba(105,73,19,.18);color:#ffd47d;border-radius:99px;padding:3px 7px;font-size:8px;font-weight:800}
+.integrity-pass{color:#7ee6b2}.integrity-warn{color:#ffd47d}.integrity-fail{color:#ff9aa3}
+.empty{padding:30px 18px;text-align:center}.empty strong{display:block;font-size:14px;margin-bottom:7px}.empty p{font-size:10px;color:var(--muted);line-height:1.6;margin:0 auto;max-width:680px}
+.note{margin-top:14px;padding:12px 14px;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;background:rgba(105,73,19,.13);color:#d7c69e;font-size:10px;line-height:1.65}
+footer{padding:18px 2px;color:#718ba5;font-size:9px;line-height:1.6}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.k-value{font-size:19px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="mark">M</div><div><h1>Marketcicle Lab · Hunter V2</h1><div class="sub">Resultados históricos dos 75 candidatos</div></div></div>
+  <nav><a href="./index.html">← Painel principal</a><a href="./hunter-v2.html">OOS aprovados</a><a href="./README_PAINEL.md">Documentação</a></nav>
+</header>
+<section class="hero">
+  <div class="hero-row">
+    <div><div class="eyebrow">Esteira histórica · independente da publicação OOS</div><h2>Backtests históricos — janela solicitada de cinco anos</h2>
+      <div class="copy">Esta seção apresenta somente resultados de backtests históricos dos candidatos Hunter V2. O período efetivamente coberto, o modelo de execução e a cobertura de ticks são informados por candidato. Resultados históricos podem incluir dados já observados durante desenvolvimento ou seleção e, portanto, <b>não são OOS</b>, não aprovam candidatos e não alimentam o ranking de OOS aprovados.</div>
+    </div>
+    <div id="datasetStatus" class="status"><i class="dot"></i>Aguardando resultados históricos</div>
+  </div>
+</section>
+<section class="grid">
+  <article class="card"><div class="k-label">Candidatos esperados</div><div class="k-value" id="expectedCount">75</div><div class="k-note">Escopo congelado do Hunter V2</div></article>
+  <article class="card"><div class="k-label">Resultados históricos publicados</div><div class="k-value" id="publishedCount">0</div><div class="k-note">Somente relatórios disponíveis nesta seção</div></article>
+  <article class="card"><div class="k-label">Período solicitado</div><div class="k-value" id="requestedPeriod" style="font-size:14px">21/12/2021 — 21/12/2026</div><div class="k-note">A cobertura real será individual por candidato</div></article>
+  <article class="card"><div class="k-label">Classificação</div><div class="k-value" style="font-size:15px">HISTORICAL_NOT_OOS</div><div class="k-note">Não equivale à validação independente</div></article>
+</section>
+<div class="toolbar">
+  <div class="filter"><label for="assetFilter">Ativo</label><select id="assetFilter"><option value="all">Todos</option></select></div>
+  <div class="filter"><label for="timeframeFilter">Timeframe</label><select id="timeframeFilter"><option value="all">Todos</option></select></div>
+  <div class="filter"><label for="integrityFilter">Reconciliação</label><select id="integrityFilter"><option value="all">Todas</option><option value="PASS">PASS</option><option value="PENDING">Pendente</option><option value="FAIL">FAIL</option></select></div>
+</div>
+<section class="panel">
+  <div class="panel-head"><b>Resultados históricos por candidato</b><span id="resultCount">0 de 75 resultados</span></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Candidato</th><th>Ativo</th><th>TF</th><th>Perfil</th><th>Período efetivo</th><th>Modelo</th><th class="num">Ticks %</th><th class="num">Lucro líquido</th><th class="num">PF</th><th class="num">Acerto diário</th><th class="num">DD equity</th><th class="num">Operações</th><th>Reconciliação</th><th>Dados</th></tr></thead>
+    <tbody id="resultRows"><tr><td colspan="14"><div class="empty"><strong>Backtests históricos ainda não publicados</strong><p>O espaço público está preparado para receber os resultados dos 75 candidatos. Nenhuma métrica demonstrativa ou resultado fictício foi inserido. Os números aparecerão quando os relatórios reais forem exportados, reconciliados e publicados nesta esteira histórica.</p></div></td></tr></tbody>
+  </table></div>
+</section>
+<div class="note" id="sourceNote">Separação obrigatória: este conjunto é histórico e não OOS. Não contém aprovações humanas, não satisfaz gates OOS/WF-OOS e não é consumido pelo Publisher de resultados aprovados. A página OOS permanece em <a href="./hunter-v2.html">Hunter V2 — OOS aprovados</a>.</div>
+<footer>Marketcicle Lab · Hunter V2 Histórico · Somente leitura · Nenhuma operação real é executada nesta página.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var URL="./data/hunter-v2/historical-results.json";
+var $=function(id){return document.getElementById(id);};
+var esc=function(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");};
+var money=function(v){var n=Number(v);return (n<0?"−":"+")+"US$ "+Math.abs(n).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});};
+var num=function(v,d){return Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});};
+var pct=function(v){return num(v,2)+"%";};
+var data=[];
+function empty(title,body){$("resultRows").innerHTML='<tr><td colspan="14"><div class="empty"><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p></div></td></tr>';}
+function fill(id,values){var s=$(id);values.sort().forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o);});}
+function render(){
+ var a=$("assetFilter").value,tf=$("timeframeFilter").value,rec=$("integrityFilter").value;
+ var list=data.filter(function(r){return (a==="all"||r.asset===a)&&(tf==="all"||r.timeframe===tf)&&(rec==="all"||r.evidence.reconciliation_status===rec);});
+ $("resultCount").textContent=list.length+" de "+data.length+" resultados";
+ if(!list.length){empty(data.length?"Nenhum resultado corresponde aos filtros.":"Nenhum resultado histórico publicado ainda.","Os resultados serão apresentados aqui após exportação e validação documental.");return;}
+ list.sort(function(x,y){return Number(y.metrics.net_profit_usd)-Number(x.metrics.net_profit_usd);});
+ $("resultRows").innerHTML=list.map(function(r){
+  var m=r.metrics,e=r.execution,p=r.period,integrity=r.evidence.reconciliation_status;
+  var integ=integrity==="PASS"?"integrity-pass":integrity==="FAIL"?"integrity-fail":"integrity-warn";
+  return "<tr><td><b>"+esc(r.candidate_id)+"</b></td><td>"+esc(r.asset)+"</td><td>"+esc(r.timeframe)+"</td><td>"+esc(r.profile)+"</td>"+
+   "<td>"+esc(p.start_date)+" → "+esc(p.end_date)+"<br><small>"+esc(p.coverage_classification)+"</small></td>"+
+   "<td>"+esc(e.execution_model)+"</td><td class=\"num\">"+pct(e.tick_coverage_pct)+"</td>"+
+   "<td class=\"num "+(Number(m.net_profit_usd)>=0?"positive":"negative")+"\">"+money(m.net_profit_usd)+"</td>"+
+   "<td class=\"num\">"+num(m.profit_factor,2)+"</td><td class=\"num\">"+pct(m.daily_win_rate_pct)+"</td>"+
+   "<td class=\"num\">"+pct(m.max_equity_drawdown_pct)+"</td><td class=\"num\">"+num(m.closed_operations,0)+"</td>"+
+   "<td class=\""+integ+"\">"+esc(integrity)+"</td><td><span class=\"tag\">HISTÓRICO · NÃO OOS</span></td></tr>";
+ }).join("");
+}
+fetch(URL+"?v=1",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+.then(function(payload){
+ if(!payload||payload.schema_version!==1||payload.classification!=="HISTORICAL_NOT_OOS"||!Array.isArray(payload.results))throw new Error("Contrato histórico incompatível");
+ if(payload.published_results_count!==payload.results.length)throw new Error("Contagem de resultados inconsistente");
+ data=payload.results;
+ $("expectedCount").textContent=payload.expected_candidates;
+ $("publishedCount").textContent=data.length;
+ $("requestedPeriod").textContent=payload.requested_period.start_date+" — "+payload.requested_period.end_date;
+ var status=$("datasetStatus");
+ if(data.length){status.innerHTML='<i class="dot" style="background:#26d17c"></i>'+data.length+' resultado(s) histórico(s)';status.style.borderColor="#1b8059";status.style.color="#7ee6b2";}
+ else{status.innerHTML='<i class="dot"></i>Aguardando resultados históricos';}
+ fill("assetFilter",[...new Set(data.map(function(r){return r.asset;}))]);
+ fill("timeframeFilter",[...new Set(data.map(function(r){return r.timeframe;}))]);
+ ["assetFilter","timeframeFilter","integrityFilter"].forEach(function(id){$(id).addEventListener("change",render);});
+ if(!data.length)empty("Backtests históricos ainda não publicados","A estrutura está pronta para receber os resultados reais dos 75 candidatos. Esta ausência de dados não significa que os backtests locais não estejam em execução.");
+ else render();
+ $("sourceNote").innerHTML="Classificação: HISTORICAL_NOT_OOS · Manifesto atualizado em "+esc(payload.generated_at)+". Esta seção não alimenta nem altera os resultados OOS aprovados.";
+}).catch(function(err){empty("Não foi possível carregar os resultados históricos","Erro ao carregar "+URL+": "+err.message);console.error("Hunter V2 historical results:",err);});
+})();
+</script>
+</body>
+</html>

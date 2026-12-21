@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "dataset_id": "HV2_HISTORICAL_75",
+  "generated_at": "2026-12-21T18:56:00-03:00",
+  "dataset_status": "awaiting_historical_results",
+  "classification": "HISTORICAL_NOT_OOS",
+  "expected_candidates": 75,
+  "published_results_count": 0,
+  "requested_period": {"start_date": "2021-12-21", "end_date": "2026-12-21"},
+  "results": []
+}
