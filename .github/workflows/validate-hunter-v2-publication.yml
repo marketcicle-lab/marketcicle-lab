@@ -4,6 +4,10 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - "index.html"
+      - "hunter-v2.html"
+      - "README_PAINEL.md"
+      - "docs/**"
       - "data/hunter-v2/**"
       - "schema/hunter-v2-publication.schema.json"
       - "tools/validate_hunter_v2_publication.py"
@@ -14,9 +18,14 @@ on:
     branches:
       - main
     paths:
+      - "index.html"
+      - "hunter-v2.html"
+      - "README_PAINEL.md"
+      - "docs/**"
       - "data/hunter-v2/**"
       - "schema/hunter-v2-publication.schema.json"
       - "tools/validate_hunter_v2_publication.py"
+      - "tests/**"
       - "requirements-validation.txt"
       - ".github/workflows/validate-hunter-v2-publication.yml"
 
