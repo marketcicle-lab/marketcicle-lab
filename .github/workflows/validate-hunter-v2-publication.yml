@@ -1,0 +1,40 @@
+name: Validate Hunter V2 publication
+
+on:
+  pull_request:
+    paths:
+      - "data/hunter-v2/**"
+      - "schema/hunter-v2-publication.schema.json"
+      - "tools/validate_hunter_v2_publication.py"
+      - "requirements-validation.txt"
+      - ".github/workflows/validate-hunter-v2-publication.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "data/hunter-v2/**"
+      - "schema/hunter-v2-publication.schema.json"
+      - "tools/validate_hunter_v2_publication.py"
+      - "requirements-validation.txt"
+      - ".github/workflows/validate-hunter-v2-publication.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install validation dependency
+        run: python -m pip install -r requirements-validation.txt
+
+      - name: Validate public dataset
+        run: python tools/validate_hunter_v2_publication.py
