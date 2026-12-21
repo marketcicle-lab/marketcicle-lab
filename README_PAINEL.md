@@ -24,6 +24,7 @@ Dashboard público e estático para consulta dos resultados de backtests aprovad
 - `docs/HUNTER_V2_RESEARCH_ROADMAP.md`: sequência das esteiras nativas, observacionais e experimentais.
 - `docs/HUNTER_V2_GATES_AND_STATES.md`: pré-flight, equivalência, reconciliação e estados dos candidatos.
 - `tools/validate_hunter_v2_publication.py`: validação local e na CI.
+- `docs/HUNTER_V2_PUBLISHER_LOCAL.md`: fluxo e segurança do Publisher local, que abre PRs com resultados aprovados.
 - `.github/workflows/validate-hunter-v2-publication.yml`: checagem automática em pull requests e alterações na branch principal.
 
 ## Atualização
