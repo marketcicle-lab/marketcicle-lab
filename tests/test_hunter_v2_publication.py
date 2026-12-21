@@ -30,7 +30,7 @@ def valid_payload() -> dict:
         "publication_id": "HV2_TEST_PUBLICATION",
         "generated_at": "2026-12-21T12:00:00Z",
         "dataset_status": "published",
-        "publisher": {"name": "Hunter V2 Publisher", "version": "0.1.0"},
+        "publisher": {"name": "Hunter V2 Publisher", "version": "0.3.0"},
         "baseline_contract": {
             "version": "V170-R0143",
             "source_sha256": BASE_SOURCE,
@@ -57,7 +57,7 @@ def valid_payload() -> dict:
                     "baseline_ex5_sha256": BASE_EX5,
                 },
                 "asset": "XAUUSD",
-                "timeframe": "M15",
+                "timeframe": "M5",
                 "profile": "C1500",
                 "test_period": {
                     "start_date": "2026-01-01",
