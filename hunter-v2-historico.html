@@ -67,8 +67,8 @@ footer{padding:18px 2px;color:#718ba5;font-size:9px;line-height:1.6}
 <section class="panel">
   <div class="panel-head"><b>Resultados históricos por candidato</b><span id="resultCount">0 de 75 resultados</span></div>
   <div class="table-wrap"><table>
-    <thead><tr><th>Candidato</th><th>Ativo</th><th>TF</th><th>Perfil</th><th>Período efetivo</th><th>Modelo</th><th class="num">Ticks %</th><th class="num">Lucro líquido</th><th class="num">PF</th><th class="num">Acerto diário</th><th class="num">DD equity</th><th class="num">Operações</th><th>Reconciliação</th><th>Dados</th></tr></thead>
-    <tbody id="resultRows"><tr><td colspan="14"><div class="empty"><strong>Backtests históricos ainda não publicados</strong><p>O espaço público está preparado para receber os resultados dos 75 candidatos. Nenhuma métrica demonstrativa ou resultado fictício foi inserido. Os números aparecerão quando os relatórios reais forem exportados, reconciliados e publicados nesta esteira histórica.</p></div></td></tr></tbody>
+    <thead><tr><th>Candidato</th><th>Ativo</th><th>TF</th><th>Perfil</th><th>Período efetivo</th><th>Modelo</th><th class="num">Ticks %</th><th class="num">Lucro líquido</th><th class="num">PF</th><th class="num">Recovery Factor</th><th class="num">Acerto diário</th><th class="num">DD diário</th><th class="num">DD equity</th><th class="num">Operações</th><th>Reconciliação</th><th>Dados</th></tr></thead>
+    <tbody id="resultRows"><tr><td colspan="16"><div class="empty"><strong>Backtests históricos ainda não publicados</strong><p>O espaço público está preparado para receber os resultados dos 75 candidatos. Nenhuma métrica demonstrativa ou resultado fictício foi inserido. Os números aparecerão quando os relatórios reais forem exportados, reconciliados e publicados nesta esteira histórica.</p></div></td></tr></tbody>
   </table></div>
 </section>
 <div class="note" id="sourceNote">Separação obrigatória: este conjunto é histórico e não OOS. Não contém aprovações humanas, não satisfaz gates OOS/WF-OOS e não é consumido pelo Publisher de resultados aprovados. A página OOS permanece em <a href="./hunter-v2.html">Hunter V2 — OOS aprovados</a>.</div>
@@ -84,7 +84,7 @@ var money=function(v){var n=Number(v);return (n<0?"−":"+")+"US$ "+Math.abs(n).
 var num=function(v,d){return Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});};
 var pct=function(v){return num(v,2)+"%";};
 var data=[];
-function empty(title,body){$("resultRows").innerHTML='<tr><td colspan="14"><div class="empty"><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p></div></td></tr>';}
+function empty(title,body){$("resultRows").innerHTML='<tr><td colspan="16"><div class="empty"><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p></div></td></tr>';}
 function fill(id,values){var s=$(id);values.sort().forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o);});}
 function render(){
  var a=$("assetFilter").value,tf=$("timeframeFilter").value,rec=$("integrityFilter").value;
@@ -99,8 +99,8 @@ function render(){
    "<td>"+esc(p.start_date)+" → "+esc(p.end_date)+"<br><small>"+esc(p.coverage_classification)+"</small></td>"+
    "<td>"+esc(e.execution_model)+"</td><td class=\"num\">"+pct(e.tick_coverage_pct)+"</td>"+
    "<td class=\"num "+(Number(m.net_profit_usd)>=0?"positive":"negative")+"\">"+money(m.net_profit_usd)+"</td>"+
-   "<td class=\"num\">"+num(m.profit_factor,2)+"</td><td class=\"num\">"+pct(m.daily_win_rate_pct)+"</td>"+
-   "<td class=\"num\">"+pct(m.max_equity_drawdown_pct)+"</td><td class=\"num\">"+num(m.closed_operations,0)+"</td>"+
+   "<td class=\"num\">"+num(m.profit_factor,2)+"</td><td class=\"num\">"+num(m.recovery_factor,2)+"</td><td class=\"num\">"+pct(m.daily_win_rate_pct)+"</td>"+
+   "<td class=\"num\">"+pct(m.max_daily_drawdown_pct)+"</td><td class=\"num\">"+pct(m.max_equity_drawdown_pct)+"</td><td class=\"num\">"+num(m.closed_operations,0)+"</td>"+
    "<td class=\""+integ+"\">"+esc(integrity)+"</td><td><span class=\"tag\">HISTÓRICO · NÃO OOS</span></td></tr>";
  }).join("");
 }
