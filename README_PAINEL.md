@@ -19,6 +19,10 @@ Dashboard público e estático para consulta dos resultados de backtests aprovad
 - `data/hunter-v2/publication.json`: publicação pública Hunter V2.
 - `schema/hunter-v2-publication.schema.json`: contrato JSON Schema 2020-12.
 - `docs/HUNTER_V2_DATA_CONTRACT.md`: regras de publicação e significado dos campos.
+- `docs/HUNTER_V2_SCOPE_LOCK.md`: escopo congelado, baseline e itens que exigem autorização.
+- `docs/HUNTER_V2_ARCHITECTURE.md`: componentes locais, modos do motor e fluxo de dados.
+- `docs/HUNTER_V2_RESEARCH_ROADMAP.md`: sequência das esteiras nativas, observacionais e experimentais.
+- `docs/HUNTER_V2_GATES_AND_STATES.md`: pré-flight, equivalência, reconciliação e estados dos candidatos.
 - `tools/validate_hunter_v2_publication.py`: validação local e na CI.
 - `.github/workflows/validate-hunter-v2-publication.yml`: checagem automática em pull requests e alterações na branch principal.
 
