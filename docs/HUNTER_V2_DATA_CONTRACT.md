@@ -30,7 +30,10 @@ Não publicar resultados de estudo observacional, contrafactuais, candidatos pen
 7. Taxa de acerto diária superior a 50%.
 8. Drawdown diário máximo de até 3%.
 9. Drawdown máximo de equity de até 6%.
-10. Hashes da EA, configuração, relatório e negócios.
+10. Hashes da EA, configuração, relatório, negócios, cobertura de ticks, eventos e reconciliação.
+11. Evidência hash do gate de equivalência da baseline e da neutralidade da instrumentação.
+
+Cada resultado também deve carregar hashes SHA-256 do manifesto/cobertura de ticks, eventos de operações e relatório de reconciliação. O resumo público não carrega os arquivos brutos.
 
 O contrato identifica a baseline operacional V170-R0143 pela fonte SHA-256
 `3c9f7e370cc8e0af66e0e7acd387be59ad81bc0ef234f5fd6c509d9e989d198d`
@@ -43,7 +46,8 @@ e pelo EX5 SHA-256
 - `max_daily_drawdown_pct`: maior drawdown intradiário apurado a partir da série de equity.
 - `max_equity_drawdown_pct`: drawdown máximo da curva de equity.
 - `recovery_factor`: valor obtido do relatório MT5; não estimar quando ausente.
-- `monthly_results`: lucro líquido mensal e dias positivos/operados. O capital não é reiniciado no início do mês.
+- `monthly_results`: lucro líquido mensal e dias positivos/operados. A soma mensal deve reconciliar com o total do período; o capital não é reiniciado no início do mês.
+- `daily_win_rate_pct`: deve reconciliar com `positive_days / traded_days × 100`, usando tolerância de arredondamento.
 
 ## Publicação
 
@@ -66,3 +70,17 @@ O contrato Hunter V2 é separado do legado:
 - A página inicial ganha apenas um link para `hunter-v2.html`.
 
 O JSON inicial contém uma lista vazia intencional. Não há métricas fictícias ou dados de demonstração.
+
+
+## Gates de compatibilidade e integridade
+
+A publicação exige hashes dos relatórios de equivalência V170-R0143 e neutralidade da instrumentação ligada/desligada. Isso demonstra que a cópia instrumentada não alterou o comportamento-base.
+
+O validador confere ainda:
+- data final não anterior à inicial;
+- acerto diário compatível com os dias positivos e operados;
+- ausência de meses duplicados;
+- totais de dias, dias positivos e lucro mensal reconciliados com o período;
+- aprovação humana, partição OOS/WF-OOS, ticks reais e limites de drawdown.
+
+A página pública aplica os mesmos critérios essenciais como filtro adicional de apresentação. A CI valida o contrato e a consistência dos dados, mas não certifica a veracidade dos arquivos de origem.
