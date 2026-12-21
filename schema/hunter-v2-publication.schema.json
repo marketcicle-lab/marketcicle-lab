@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marketcicle-lab.github.io/marketcicle-lab/schema/hunter-v2-publication.schema.json",
+  "title": "Marketcicle Hunter V2 Approved Public Results",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "publication_id",
+    "generated_at",
+    "dataset_status",
+    "publisher",
+    "baseline_contract",
+    "results"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "publication_id": {
+      "type": "string",
+      "pattern": "^HV2_[A-Za-z0-9._-]+$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dataset_status": {
+      "enum": [
+        "awaiting_approved_results",
+        "published"
+      ]
+    },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "Hunter V2 Publisher"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "baseline_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "source_sha256",
+        "ex5_sha256",
+        "hash_algorithm",
+        "tester_model"
+      ],
+      "properties": {
+        "version": {
+          "const": "V170-R0143"
+        },
+        "source_sha256": {
+          "const": "3c9f7e370cc8e0af66e0e7acd387be59ad81bc0ef234f5fd6c509d9e989d198d"
+        },
+        "ex5_sha256": {
+          "const": "c7d08f383125c5b5679d7c74c9e26571056ae39c2b34b962e63eda86811bfbe0"
+        },
+        "hash_algorithm": {
+          "const": "SHA-256"
+        },
+        "tester_model": {
+          "const": "Every tick based on real ticks"
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      },
+      "maxItems": 10000
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "dataset_status": {
+            "const": "published"
+          }
+        },
+        "required": [
+          "dataset_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "results": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataset_status": {
+            "const": "awaiting_approved_results"
+          }
+        },
+        "required": [
+          "dataset_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "results": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "campaign_id",
+        "approval",
+        "engine_mode",
+        "ea_source",
+        "asset",
+        "timeframe",
+        "profile",
+        "test_period",
+        "test_environment",
+        "configuration_summary",
+        "metrics",
+        "monthly_results",
+        "evidence"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "campaign_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "approval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "approval_id",
+            "approved_at",
+            "approval_method"
+          ],
+          "properties": {
+            "status": {
+              "const": "APPROVED"
+            },
+            "approval_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approved_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "approval_method": {
+              "const": "HUMAN"
+            }
+          }
+        },
+        "engine_mode": {
+          "enum": [
+            "V170_COMPAT",
+            "EXPERIMENTAL_APPROVED"
+          ]
+        },
+        "ea_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "source_sha256",
+            "ex5_sha256",
+            "baseline_source_sha256"
+          ],
+          "properties": {
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "ex5_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "baseline_source_sha256": {
+              "const": "3c9f7e370cc8e0af66e0e7acd387be59ad81bc0ef234f5fd6c509d9e989d198d"
+            }
+          }
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "timeframe": {
+          "type": "string",
+          "pattern": "^M[1-9][0-9]?$|^H[1-9][0-9]?$|^D1$|^W1$"
+        },
+        "profile": {
+          "enum": [
+            "C1500",
+            "C2000B25",
+            "A_BODY25",
+            "N4",
+            "EXTRA"
+          ]
+        },
+        "test_period": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start_date",
+            "end_date",
+            "partition"
+          ],
+          "properties": {
+            "start_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "end_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "partition": {
+              "enum": [
+                "OOS",
+                "WALK_FORWARD_OOS"
+              ]
+            }
+          }
+        },
+        "test_environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "broker",
+            "mt5_build",
+            "initial_capital",
+            "currency",
+            "execution_model",
+            "real_tick_coverage_pct"
+          ],
+          "properties": {
+            "broker": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mt5_build": {
+              "type": "string",
+              "minLength": 1
+            },
+            "initial_capital": {
+              "const": 10000
+            },
+            "currency": {
+              "const": "USD"
+            },
+            "execution_model": {
+              "const": "Every tick based on real ticks"
+            },
+            "real_tick_coverage_pct": {
+              "const": 100
+            }
+          }
+        },
+        "configuration_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "risk_mode",
+            "entry_trigger",
+            "target_width_multiple",
+            "stop_offset_points",
+            "session"
+          ],
+          "properties": {
+            "risk_mode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entry_trigger": {
+              "type": "string",
+              "minLength": 1
+            },
+            "target_width_multiple": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "stop_offset_points": {
+              "type": "number",
+              "minimum": 0
+            },
+            "session": {
+              "type": "string",
+              "minLength": 1
+            },
+            "filters": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reversal_mode": {
+              "type": "string"
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "net_profit_usd",
+            "profit_factor",
+            "recovery_factor",
+            "daily_win_rate_pct",
+            "max_daily_drawdown_pct",
+            "max_equity_drawdown_pct",
+            "closed_operations",
+            "traded_days",
+            "positive_days"
+          ],
+          "properties": {
+            "net_profit_usd": {
+              "type": "number"
+            },
+            "profit_factor": {
+              "type": "number",
+              "minimum": 0
+            },
+            "recovery_factor": {
+              "type": "number"
+            },
+            "daily_win_rate_pct": {
+              "type": "number",
+              "exclusiveMinimum": 50,
+              "maximum": 100
+            },
+            "max_daily_drawdown_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "max_equity_drawdown_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "max_balance_drawdown_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "closed_operations": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "traded_days": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "positive_days": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "monthly_results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "year",
+              "month",
+              "net_profit_usd",
+              "traded_days",
+              "positive_days"
+            ],
+            "properties": {
+              "year": {
+                "type": "integer",
+                "minimum": 2000,
+                "maximum": 2200
+              },
+              "month": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "net_profit_usd": {
+                "type": "number"
+              },
+              "traded_days": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "positive_days": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "daily_win_rate_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          },
+          "maxItems": 120
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "configuration_sha256",
+            "tester_report_sha256",
+            "deals_sha256",
+            "reconciliation_status"
+          ],
+          "properties": {
+            "configuration_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "tester_report_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "deals_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "reconciliation_status": {
+              "const": "PASS"
+            }
+          }
+        }
+      }
+    }
+  }
+}
