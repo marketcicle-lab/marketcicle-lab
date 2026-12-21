@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "publication_id": "HV2_AWAITING_FIRST_APPROVED_RESULT",
+  "generated_at": "2026-12-21T17:00:00-03:00",
+  "dataset_status": "awaiting_approved_results",
+  "publisher": {
+    "name": "Hunter V2 Publisher",
+    "version": "0.1.0"
+  },
+  "baseline_contract": {
+    "version": "V170-R0143",
+    "source_sha256": "3c9f7e370cc8e0af66e0e7acd387be59ad81bc0ef234f5fd6c509d9e989d198d",
+    "ex5_sha256": "c7d08f383125c5b5679d7c74c9e26571056ae39c2b34b962e63eda86811bfbe0",
+    "hash_algorithm": "SHA-256",
+    "tester_model": "Every tick based on real ticks"
+  },
+  "results": []
+}
