@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Resultados aprovados de pesquisa do Marketcicle Hunter V2.">
+<title>Marketcicle Lab — Hunter V2</title>
+<style>
+:root{color-scheme:dark;--bg:#06111f;--panel:#0b1c30;--panel2:#0e2239;--line:#1d3a59;--txt:#edf5ff;--muted:#8fa8c3;--cyan:#28c9f5;--green:#26d17c;--red:#ff5b68;--amber:#ffc857}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 80% -15%,#11365b 0%,transparent 65%),linear-gradient(145deg,#071322,#040b14 72%);color:var(--txt);font:14px Inter,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:#7ed8ff;text-decoration:none}.wrap{max-width:1440px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0d83e8,#29d4ef);display:grid;place-items:center;color:#00182a;font-size:22px;font-weight:900}
+h1{font-size:24px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:5px}
+nav{display:flex;gap:10px;flex-wrap:wrap}nav a{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#0b2035;font-size:11px}
+.hero{padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(155deg,rgba(15,39,64,.97),rgba(8,24,41,.98));margin-bottom:14px}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.eyebrow{font-size:10px;color:#69d5f3;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+h2{font-size:18px;margin:7px 0}.copy{color:var(--muted);font-size:11px;line-height:1.6;max-width:780px}
+.status{display:inline-flex;align-items:center;gap:7px;border:1px solid #80632b;border-radius:99px;padding:7px 10px;color:#ffd47d;background:rgba(105,73,19,.22);font-size:10px;font-weight:800}
+.dot{width:7px;height:7px;border-radius:50%;background:#ffc857}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.card{background:linear-gradient(155deg,rgba(15,39,64,.97),rgba(8,24,41,.98));border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.k-label{font-size:10px;color:var(--muted)}.k-value{font-size:22px;font-weight:850;margin-top:7px;font-variant-numeric:tabular-nums}.k-note{font-size:9px;color:#7892ad;margin-top:5px}
+.toolbar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:15px 0}
+.filter{display:grid;gap:5px}.filter label{font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:800}
+select{background:#0c2138;color:var(--txt);border:1px solid #315777;border-radius:8px;padding:9px 10px;min-width:150px}
+.panel{background:linear-gradient(155deg,rgba(15,39,64,.97),rgba(8,24,41,.98));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.panel-head b{font-size:12px}.panel-head span{font-size:9px;color:var(--muted)}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:950px;font-size:10px}
+th{background:#0a1c30;color:#8fa8c1;text-align:left;text-transform:uppercase;font-size:9px;letter-spacing:.04em;padding:10px 9px;white-space:nowrap}
+td{padding:10px 9px;border-top:1px solid rgba(40,70,99,.55);color:#d8e5f1;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num,th.num{text-align:right}.positive{color:var(--green)}.negative{color:var(--red)}
+.empty{padding:26px 18px;text-align:center}.empty strong{display:block;font-size:14px;margin-bottom:7px}.empty p{font-size:10px;color:var(--muted);line-height:1.6;margin:0}
+.note{margin-top:14px;padding:12px 14px;border-left:3px solid #2ca5d2;border-radius:0 8px 8px 0;background:rgba(13,47,70,.42);color:#a9bfd2;font-size:10px;line-height:1.6}
+footer{padding:18px 2px;color:#718ba5;font-size:9px;line-height:1.6}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.k-value{font-size:19px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="mark">M</div><div><h1>Marketcicle Lab · Hunter V2</h1><div class="sub">Resultados aprovados da pesquisa local no MT5</div></div></div>
+  <nav><a href="./index.html">← Painel principal</a><a href="./hunter-v2-historico.html">Resultados históricos</a><a href="./README_PAINEL.md">Documentação</a></nav>
+</header>
+<section class="hero">
+  <div class="hero-row">
+    <div><div class="eyebrow">Hunter V2 · Publicação controlada</div><h2>Ranking de candidatos validados</h2>
+      <div class="copy">Esta página apresenta exclusivamente candidatos aprovados. Backtests são executados localmente no MT5 com ticks reais; o GitHub hospeda apenas o conjunto público de resultados. Estudos observacionais e candidatos pendentes não aparecem aqui.</div>
+    </div>
+    <div id="publicationStatus" class="status"><i class="dot"></i>Aguardando dados aprovados</div>
+  </div>
+</section>
+<section class="grid">
+  <article class="card"><div class="k-label">Candidatos aprovados</div><div class="k-value" id="countResults">0</div><div class="k-note">Resultados públicos Hunter V2</div></article>
+  <article class="card"><div class="k-label">Ativos cobertos</div><div class="k-value" id="countAssets">0</div><div class="k-note">Ativos com resultados aprovados</div></article>
+  <article class="card"><div class="k-label">Melhor Recovery Factor</div><div class="k-value" id="bestRecovery">—</div><div class="k-note">Entre os candidatos publicados</div></article>
+  <article class="card"><div class="k-label">Última publicação</div><div class="k-value" id="publishedAt" style="font-size:14px">—</div><div class="k-note">Horário registrado no manifesto</div></article>
+</section>
+<div class="toolbar">
+  <div class="filter"><label for="assetFilter">Ativo</label><select id="assetFilter"><option value="all">Todos</option></select></div>
+  <div class="filter"><label for="timeframeFilter">Timeframe</label><select id="timeframeFilter"><option value="all">Todos</option></select></div>
+</div>
+<section class="panel">
+  <div class="panel-head"><b>Resultados aprovados</b><span id="resultCount">0 candidatos</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ativo</th><th>TF</th><th>Perfil</th><th>Gatilho</th><th class="num">Lucro líquido</th><th class="num">Acerto diário</th><th class="num">PF</th><th class="num">DD diário</th><th class="num">DD equity</th><th class="num">Recovery Factor</th><th class="num">Operações</th></tr></thead>
+      <tbody id="resultRows"><tr><td colspan="11"><div class="empty"><strong>Aguardando os primeiros resultados aprovados</strong><p>O contrato de dados do Hunter V2 está preparado. Nenhuma métrica de demonstração foi inserida.</p></div></td></tr></tbody>
+    </table>
+  </div>
+</section>
+<div class="note" id="sourceNote">Baseline de referência: V170-R0143. Modelo obrigatório: Every tick based on real ticks. Capital inicial por ativo: US$ 10.000. A publicação exige aprovação humana e reconciliação dos negócios com o relatório do Strategy Tester.</div>
+<footer>Marketcicle Lab · Hunter V2 · Somente leitura · A página não executa operações nem backtests.</footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var DATA_URL = "./data/hunter-v2/publication.json";
+  var money = function(n){return (Number(n)<0?"−":"+")+"US$ "+Math.abs(Number(n)).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});};
+  var number = function(n,d){return Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});};
+  var pct = function(n){return number(n,2)+"%";};
+  var esc = function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
+  var approved = [];
+  function showEmpty(message){
+    document.getElementById("resultRows").innerHTML = '<tr><td colspan="11"><div class="empty"><strong>'+esc(message)+'</strong><p>Somente resultados aprovados e reconciliados serão exibidos nesta página.</p></div></td></tr>';
+  }
+  function fillFilter(select, values){
+    values.sort().forEach(function(value){
+      var option=document.createElement("option");option.value=value;option.textContent=value;select.appendChild(option);
+    });
+  }
+  function render(){
+    var asset=document.getElementById("assetFilter").value;
+    var tf=document.getElementById("timeframeFilter").value;
+    var list=approved.filter(function(r){return (asset==="all"||r.asset===asset)&&(tf==="all"||r.timeframe===tf);});
+    document.getElementById("resultCount").textContent=list.length+" candidatos";
+    if(!list.length){showEmpty("Nenhum candidato aprovado corresponde aos filtros.");return;}
+    list.sort(function(a,b){return Number(b.metrics.recovery_factor)-Number(a.metrics.recovery_factor);});
+    document.getElementById("resultRows").innerHTML=list.map(function(r){
+      var m=r.metrics,c=r.configuration_summary;
+      return '<tr><td><b>'+esc(r.asset)+'</b><br><small>'+esc(r.candidate_id)+'</small></td>'+
+        '<td>'+esc(r.timeframe)+'</td><td>'+esc(r.profile)+'</td><td>'+esc(c.entry_trigger)+'</td>'+
+        '<td class="num '+(m.net_profit_usd>=0?"positive":"negative")+'">'+money(m.net_profit_usd)+'</td>'+
+        '<td class="num">'+pct(m.daily_win_rate_pct)+'</td><td class="num">'+number(m.profit_factor,2)+'</td>'+
+        '<td class="num">'+pct(m.max_daily_drawdown_pct)+'</td><td class="num">'+pct(m.max_equity_drawdown_pct)+'</td>'+
+        '<td class="num">'+number(m.recovery_factor,2)+'</td><td class="num">'+number(m.closed_operations,0)+'</td></tr>';
+    }).join("");
+  }
+  fetch(DATA_URL+"?v=1",{cache:"no-store"}).then(function(response){
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    return response.json();
+  }).then(function(payload){
+    if(!payload||payload.schema_version!==1||!Array.isArray(payload.results))throw new Error("Contrato de publicação incompatível");
+    approved=(payload.dataset_status==="published"?payload.results:[]).filter(function(r){var m=r&&r.metrics;var e=r&&r.test_environment;var a=r&&r.approval;return r&&a&&a.status==="APPROVED"&&a.approval_method==="HUMAN"&&r.test_period&&(r.test_period.partition==="OOS"||r.test_period.partition==="WALK_FORWARD_OOS")&&e&&e.initial_capital===10000&&e.currency==="USD"&&e.execution_model==="Every tick based on real ticks"&&e.real_tick_coverage_pct===100&&m&&m.daily_win_rate_pct>50&&m.max_daily_drawdown_pct<=3&&m.max_equity_drawdown_pct<=6&&r.evidence&&r.evidence.reconciliation_status==="PASS";});
+    document.getElementById("countResults").textContent=approved.length;
+    document.getElementById("countAssets").textContent=[...new Set(approved.map(function(r){return r.asset;}))].length;
+    var best=approved.slice().sort(function(a,b){return Number(b.metrics.recovery_factor)-Number(a.metrics.recovery_factor);})[0];
+    document.getElementById("bestRecovery").textContent=best?number(best.metrics.recovery_factor,2):"—";
+    document.getElementById("publishedAt").textContent=payload.generated_at?new Date(payload.generated_at).toLocaleString("pt-BR"):"—";
+    var status=document.getElementById("publicationStatus");
+    if(approved.length){status.innerHTML='<i class="dot" style="background:#26d17c"></i>'+approved.length+' resultado(s) aprovado(s)';status.style.borderColor="#1b8059";status.style.color="#7ee6b2";}
+    else{status.innerHTML='<i class="dot"></i>Aguardando dados aprovados';}
+    fillFilter(document.getElementById("assetFilter"),[...new Set(approved.map(function(r){return r.asset;}))]);
+    fillFilter(document.getElementById("timeframeFilter"),[...new Set(approved.map(function(r){return r.timeframe;}))]);
+    document.getElementById("assetFilter").addEventListener("change",render);
+    document.getElementById("timeframeFilter").addEventListener("change",render);
+    if(!approved.length)showEmpty("A estrutura está pronta; ainda não há resultados aprovados publicados.");
+    else render();
+    document.getElementById("sourceNote").textContent="Baseline: "+payload.baseline_contract.version+" · SHA-256 "+payload.baseline_contract.source_sha256+" · Modelo: "+payload.baseline_contract.tester_model+". Resultados publicados mediante aprovação humana.";
+  }).catch(function(error){
+    showEmpty("Não foi possível carregar a publicação do Hunter V2.");
+    document.getElementById("sourceNote").textContent="Erro ao carregar "+DATA_URL+": "+error.message;
+    console.error("Hunter V2 publication error:",error);
+  });
+})();
+</script>
+</body>
+</html>

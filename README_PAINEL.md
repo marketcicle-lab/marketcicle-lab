@@ -4,17 +4,38 @@ Dashboard público e estático para consulta dos resultados de backtests aprovad
 
 ## Hospedagem
 - Repositório público: `marketcicle-lab/marketcicle-lab`
-- Branch: `main`
+- Branch de produção: `main`
 - Publicação esperada: GitHub Pages a partir de `/(root)`
-- Sem GitHub Actions, sem workflows, sem banco de dados e sem processamento hospedado.
+- Os backtests e a preparação dos dados são executados localmente; o GitHub Pages apenas hospeda e apresenta JSON estático.
 
-## Arquivos
-- `index.html`: interface do terminal analítico.
-- `data/backtests.json`: resultados públicos aprovados.
-- `schema/backtests.schema.json`: estrutura de dados.
+## Painel legado
+- `index.html`: terminal analítico principal.
+- `data/backtests.json`: conjunto público legado.
+- `data/official_ea_summary.json`: resumo histórico da EA de referência.
+- `schema/backtests.schema.json`: contrato legado.
+
+## Hunter V2
+- `hunter-v2.html`: página exclusiva de resultados OOS/WALK_FORWARD_OOS aprovados do Hunter V2.
+- `hunter-v2-historico.html`: seção independente de backtests históricos dos 75 candidatos (classificação HISTORICAL_NOT_OOS).
+- `data/hunter-v2/historical-results.json`: manifesto público separado dos resultados históricos; começa vazio e não é consumido pelo Publisher OOS.
+- `schema/hunter-v2-historical.schema.json` e `tools/validate_hunter_v2_historical.py`: contrato e validação do conjunto histórico.
+- `docs/HUNTER_V2_HISTORICAL_RESULTS.md`: regras de classificação, reconciliação e publicação dos resultados históricos.
+- `data/hunter-v2/publication.json`: publicação pública Hunter V2.
+- `schema/hunter-v2-publication.schema.json`: contrato JSON Schema 2020-12.
+- `docs/HUNTER_V2_DATA_CONTRACT.md`: regras de publicação e significado dos campos.
+- `docs/HUNTER_V2_SCOPE_LOCK.md`: escopo congelado, baseline e itens que exigem autorização.
+- `docs/HUNTER_V2_ARCHITECTURE.md`: componentes locais, modos do motor e fluxo de dados.
+- `docs/HUNTER_V2_RESEARCH_ROADMAP.md`: sequência das esteiras nativas, observacionais e experimentais.
+- `docs/HUNTER_V2_GATES_AND_STATES.md`: pré-flight, equivalência, reconciliação e estados dos candidatos.
+- `tools/validate_hunter_v2_publication.py`: validação local e na CI.
+- `docs/HUNTER_V2_PUBLISHER_LOCAL.md`: fluxo e segurança do Publisher local, que abre PRs com resultados aprovados.
+- `docs/HUNTER_V2_SQLITE_EXPORT_CONTRACT.md`: contrato da view somente leitura que alimenta o Publisher a partir do SQLite local.
+- `.github/workflows/validate-hunter-v2-publication.yml`: checagem automática em pull requests e alterações na branch principal.
 
 ## Atualização
-A interface carrega `data/backtests.json` em tempo de execução. Para atualizar os resultados, substitua somente o JSON após a análise e aprovação fora do GitHub.
+O Publisher roda no computador local do Hunter. Ele seleciona somente candidatos aprovados, remove dados privados, gera `data/hunter-v2/publication.json`, valida o schema e abre um Pull Request. Resultados só chegam à branch `main` após revisão e merge.
+
+A publicação Hunter V2 é separada do conjunto legado. Não substituir `data/backtests.json` nem `data/official_ea_summary.json` com dados Hunter.
 
 ## Segurança
-Este repositório é público. Nunca enviar para cá fontes MQ5/EX5, presets SET, journals completos, dados de conta, credenciais ou resultados ainda não aprovados.
+Este repositório é público. Nunca enviar fontes MQ5/EX5, presets SET, journals completos, dados de conta, credenciais, caminhos locais ou resultados ainda não aprovados.
