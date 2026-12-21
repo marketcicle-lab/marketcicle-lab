@@ -196,7 +196,8 @@
             "version",
             "source_sha256",
             "ex5_sha256",
-            "baseline_source_sha256"
+            "baseline_source_sha256",
+            "baseline_ex5_sha256"
           ],
           "properties": {
             "version": {
@@ -211,6 +212,9 @@
             },
             "baseline_source_sha256": {
               "const": "3c9f7e370cc8e0af66e0e7acd387be59ad81bc0ef234f5fd6c509d9e989d198d"
+            },
+            "baseline_ex5_sha256": {
+              "const": "c7d08f383125c5b5679d7c74c9e26571056ae39c2b34b962e63eda86811bfbe0"
             }
           }
         },
@@ -433,7 +437,8 @@
               }
             }
           },
-          "maxItems": 120
+          "maxItems": 120,
+          "minItems": 1
         },
         "evidence": {
           "type": "object",
@@ -442,7 +447,12 @@
             "configuration_sha256",
             "tester_report_sha256",
             "deals_sha256",
-            "reconciliation_status"
+            "reconciliation_status",
+            "tick_manifest_sha256",
+            "operation_events_sha256",
+            "reconciliation_report_sha256",
+            "compatibility_report_sha256",
+            "instrumentation_neutrality_report_sha256"
           ],
           "properties": {
             "configuration_sha256": {
@@ -456,6 +466,21 @@
             },
             "reconciliation_status": {
               "const": "PASS"
+            },
+            "tick_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "operation_events_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "reconciliation_report_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "compatibility_report_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "instrumentation_neutrality_report_sha256": {
+              "$ref": "#/$defs/sha256"
             }
           }
         }
