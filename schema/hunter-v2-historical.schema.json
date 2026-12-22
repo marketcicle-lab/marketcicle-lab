@@ -1,1 +1,14 @@
-The requested file reference is not currently visible. Use files.search or files.list to rediscover the file, then retry with a returned ref_id or file_id.
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hunter V2 Historical Results Compressed Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dataset_id", "content_encoding", "generated_at", "payload_base64"],
+  "properties": {
+    "schema_version": {"const": 3},
+    "dataset_id": {"const": "HV2_HISTORICAL_75"},
+    "content_encoding": {"const": "gzip+base64"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "payload_base64": {"type": "string", "contentEncoding": "base64", "minLength": 100}
+  }
+}
