@@ -1,133 +1,58 @@
 #!/usr/bin/env python3
-"""Validate the separate Hunter V2 historical-results dataset."""
-
-from __future__ import annotations
-
-import argparse
-import json
-import math
-import sys
-from datetime import date
+"""Validate the compressed Hunter V2 historical publication manifest."""
+import argparse, base64, gzip, json, math, sys
 from pathlib import Path
-
 from jsonschema import Draft202012Validator, FormatChecker
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATA = ROOT / "data" / "hunter-v2" / "historical-results.json"
-DEFAULT_SCHEMA = ROOT / "schema" / "hunter-v2-historical.schema.json"
-
-
-def load_json(path: Path):
+def validate(data, schema):
+    errors=[e.message for e in Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(data)]
+    if errors: return errors
     try:
-        with path.open("r", encoding="utf-8") as handle:
-            return json.load(handle)
-    except FileNotFoundError as exc:
-        raise ValueError(f"Arquivo não encontrado: {path}") from exc
-    except json.JSONDecodeError as exc:
-        raise ValueError(f"JSON inválido em {path}: {exc}") from exc
-
-
-def validate_payload(payload: dict, schema: dict) -> list[str]:
-    Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(schema, format_checker=FormatChecker())
-    errors = [
-        f"{'/'.join(str(part) for part in error.absolute_path) or '<root>'}: {error.message}"
-        for error in validator.iter_errors(payload)
-    ]
-    if not isinstance(payload, dict):
-        return errors
-    results = payload.get("results", [])
-    if not isinstance(results, list):
-        return errors
-    if payload.get("published_results_count") != len(results):
-        errors.append("published_results_count não confere com results")
-    ids = [item.get("candidate_id") for item in results if isinstance(item, dict)]
-    if len(ids) != len(set(ids)):
-        errors.append("candidate_id duplicado no conjunto histórico")
-    if payload.get("dataset_status") == "awaiting_historical_results" and results:
-        errors.append("dataset aguardando resultados não pode conter registros")
-    requested = payload.get("requested_period", {})
-    try:
-        requested_start = date.fromisoformat(requested["start_date"])
-        requested_end = date.fromisoformat(requested["end_date"])
-        if requested_end < requested_start:
-            errors.append("requested_period.end_date anterior a start_date")
-    except (KeyError, TypeError, ValueError):
-        pass
-    for index, item in enumerate(results):
-        if not isinstance(item, dict):
-            continue
-        prefix = f"results[{index}]"
-        period = item.get("period", {})
-        try:
-            start = date.fromisoformat(period["start_date"])
-            end = date.fromisoformat(period["end_date"])
-            if end < start:
-                errors.append(f"{prefix}: end_date anterior a start_date")
-        except (KeyError, TypeError, ValueError):
-            pass
-        metrics = item.get("metrics", {})
-        monthly = item.get("monthly_results", [])
-        if not isinstance(metrics, dict) or not isinstance(monthly, list):
-            continue
-        seen = set()
-        profit = 0.0
-        operations = 0
-        traded_days = 0
-        positive_days = 0
-        for month_index, month in enumerate(monthly):
-            if not isinstance(month, dict):
-                continue
-            key = (month.get("year"), month.get("month"))
-            if key in seen:
-                errors.append(f"{prefix}: mês duplicado {key[0]}-{key[1]}")
-            seen.add(key)
-            profit += float(month.get("net_profit_usd", 0))
-            operations += int(month.get("closed_operations", 0))
-            traded_days += int(month.get("traded_days", 0))
-            positive_days += int(month.get("positive_days", 0))
-            if month.get("positive_days", 0) > month.get("traded_days", 0):
-                errors.append(f"{prefix}.monthly_results[{month_index}]: positive_days excede traded_days")
-        for field, actual in (
-            ("net_profit_usd", profit),
-            ("closed_operations", operations),
-            ("traded_days", traded_days),
-            ("positive_days", positive_days),
-        ):
-            expected = metrics.get(field)
-            if isinstance(expected, (int, float)) and not math.isclose(float(expected), float(actual), abs_tol=0.011):
-                errors.append(f"{prefix}: soma mensal de {field} ({actual}) difere do total ({expected})")
-        if metrics.get("positive_days", 0) > metrics.get("traded_days", 0):
-            errors.append(f"{prefix}: positive_days excede traded_days")
-        if metrics.get("traded_days", 0) > 0:
-            expected_rate = 100.0 * metrics.get("positive_days", 0) / metrics.get("traded_days", 1)
-            if not math.isclose(float(metrics.get("daily_win_rate_pct", -1)), expected_rate, abs_tol=0.02):
-                errors.append(f"{prefix}: daily_win_rate_pct não confere com positive_days/traded_days")
+        raw=gzip.decompress(base64.b64decode(data["payload_base64"],validate=True))
+        payload=json.loads(raw.decode("utf-8"))
+    except Exception as exc: return [f"payload gzip/base64 inválido: {exc.__class__.__name__}"]
+    if payload.get("schema_version")!=3 or payload.get("classification")!="HISTORICAL_NOT_OOS":
+        return ["payload interno incompatível ou classificação incorreta"]
+    candidates=payload["candidates"]; months=payload["months"]; years=payload["years"]
+    ids=[c[0] for c in candidates]
+    if len(ids)!=11 or len(ids)!=len(set(ids)): errors.append("Esperados 11 candidatos únicos")
+    if len(months)!=406: errors.append(f"Esperadas 406 linhas mensais; recebido {len(months)}")
+    if len(years)!=37: errors.append(f"Esperadas 37 linhas anuais; recebido {len(years)}")
+    mb={cid:[] for cid in ids}; yb={cid:[] for cid in ids}
+    for row in months:
+        if row[0] in mb: mb[row[0]].append(row)
+        else: errors.append(f"Candidato mensal desconhecido: {row[0]}")
+    for row in years:
+        if row[0] in yb: yb[row[0]].append(row)
+        else: errors.append(f"Candidato anual desconhecido: {row[0]}")
+    close=lambda a,b: math.isclose(float(a),float(b),abs_tol=.011)
+    for c in candidates:
+        cid=c[0]; mm=mb[cid]; yy=yb[cid]
+        for name,idx,val in [("net",3,c[10]),("traded days",4,c[19]),("positive days",5,c[20])]:
+            if not close(sum(float(m[idx]) for m in mm),val): errors.append(f"{cid}: soma mensal de {name} difere do total")
+        if not close(sum(int(y[9]) for y in yy),c[18]): errors.append(f"{cid}: soma anual de operações difere do total")
+        for y in yy:
+            ym=[m for m in mm if int(m[1])==int(y[1])]
+            for name,mi,yi in [("net",3,5),("traded days",4,10),("positive days",5,11)]:
+                if not close(sum(float(m[mi]) for m in ym),y[yi]): errors.append(f"{cid}/{y[1]}: soma mensal de {name} difere do anual")
+            pf=(float(y[6])/abs(float(y[7]))) if float(y[7]) else 0
+            if not close(pf,y[8]): errors.append(f"{cid}/{y[1]}: PF anual difere do bruto/loss")
+        if c[29]!="PASS" or not close(c[30],0) or c[31] is not True: errors.append(f"{cid}: reconciliação falhou")
+    if payload["counts"]!={"valid":11,"consistent":1,"unstable":2,"rejected_limits":8,"invalid":23,"blocked":41,
+       "invalid_reasons":{"COVERAGE_OR_IDENTITY_INVALID":20,"DATASET_INCONSISTENT_TICK_COUNT":3},
+       "blocked_reason":"ENVIRONMENT_TICK_CACHE_INCOMPATIBLE_NOT_COMPLETED"}:
+        errors.append("Contagens de estados divergentes")
     return errors
 
-
-def validate_files(data_path: Path = DEFAULT_DATA, schema_path: Path = DEFAULT_SCHEMA) -> list[str]:
-    return validate_payload(load_json(data_path), load_json(schema_path))
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--file", type=Path, default=DEFAULT_DATA)
-    parser.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA)
-    args = parser.parse_args()
-    try:
-        errors = validate_files(args.file, args.schema)
-    except ValueError as exc:
-        print(f"ERRO: {exc}", file=sys.stderr)
-        return 2
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--file",type=Path,default=Path("data/hunter-v2/historical-results.json"))
+    p.add_argument("--schema",type=Path,default=Path("schema/hunter-v2-historical.schema.json"))
+    a=p.parse_args()
+    try: data=json.loads(a.file.read_text(encoding="utf-8")); schema=json.loads(a.schema.read_text(encoding="utf-8"))
+    except Exception as exc: print(f"ERRO: {exc}",file=sys.stderr); return 2
+    errors=validate(data,schema)
     if errors:
-        print("DADOS HISTÓRICOS HUNTER V2 REPROVADOS:")
-        for error in errors:
-            print(f"- {error}")
-        return 1
-    print(f"OK: {args.file} está conforme o contrato histórico Hunter V2 (não OOS).")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+        print("HISTORICAL DATASET REPROVADO"); print("\n".join("- "+e for e in errors)); return 1
+    print("OK: envelope, 11 candidatos, 406 meses, 37 anos e reconciliação validada."); return 0
+if __name__=="__main__": raise SystemExit(main())

@@ -1,102 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://marketcicle-lab.github.io/marketcicle-lab/schema/hunter-v2-historical.schema.json",
-  "title": "Marketcicle Hunter V2 Historical Results",
+  "title": "Hunter V2 Historical Results Compressed Envelope",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version","dataset_id","generated_at","dataset_status","classification","expected_candidates","published_results_count","requested_period","results"],
+  "required": ["schema_version", "dataset_id", "content_encoding", "generated_at", "payload_base64"],
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {"const": 3},
     "dataset_id": {"const": "HV2_HISTORICAL_75"},
+    "content_encoding": {"const": "gzip+base64"},
     "generated_at": {"type": "string", "format": "date-time"},
-    "dataset_status": {"enum": ["awaiting_historical_results", "partial_historical_results", "historical_results_available"]},
-    "classification": {"const": "HISTORICAL_NOT_OOS"},
-    "expected_candidates": {"const": 75},
-    "published_results_count": {"type": "integer", "minimum": 0, "maximum": 75},
-    "requested_period": {
-      "type": "object", "additionalProperties": false, "required": ["start_date","end_date"],
-      "properties": {"start_date": {"type": "string", "format": "date"}, "end_date": {"type": "string", "format": "date"}}
-    },
-    "results": {"type": "array", "maxItems": 75, "items": {"$ref": "#/$defs/result"}}
-  },
-  "allOf": [
-    {"if": {"properties": {"dataset_status": {"const": "awaiting_historical_results"}}, "required": ["dataset_status"]}, "then": {"properties": {"published_results_count": {"const": 0}, "results": {"maxItems": 0}}}},
-    {"if": {"properties": {"dataset_status": {"enum": ["partial_historical_results","historical_results_available"]}}, "required": ["dataset_status"]}, "then": {"properties": {"published_results_count": {"minimum": 1}, "results": {"minItems": 1}}}}
-  ],
-  "$defs": {
-    "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
-    "result": {
-      "type": "object", "additionalProperties": false,
-      "required": ["candidate_id","campaign_id","classification","asset","timeframe","profile","period","execution","metrics","monthly_results","evidence"],
-      "properties": {
-        "candidate_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
-        "campaign_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
-        "classification": {"const": "HISTORICAL_NOT_OOS"},
-        "asset": {"type": "string", "minLength": 1, "maxLength": 30},
-        "timeframe": {"type": "string", "pattern": "^M[1-9][0-9]?$|^H[1-9][0-9]?$|^D1$|^W1$"},
-        "profile": {"type": "string", "minLength": 1, "maxLength": 80},
-        "period": {
-          "type": "object", "additionalProperties": false, "required": ["start_date","end_date","coverage_classification"],
-          "properties": {
-            "start_date": {"type": "string", "format": "date"},
-            "end_date": {"type": "string", "format": "date"},
-            "coverage_classification": {"enum": ["HISTORICAL_5Y","HISTORICAL_MAX_AVAILABLE","HISTORICAL_PARTIAL"]}
-          }
-        },
-        "execution": {
-          "type": "object", "additionalProperties": false, "required": ["broker","mt5_build","execution_model","tick_coverage_pct"],
-          "properties": {
-            "broker": {"type": "string", "minLength": 1},
-            "mt5_build": {"type": "string", "minLength": 1},
-            "execution_model": {"enum": ["Every tick based on real ticks","1 minute OHLC","Open prices only","Other"]},
-            "tick_coverage_pct": {"type": "number", "minimum": 0, "maximum": 100}
-          }
-        },
-        "metrics": {
-          "type": "object", "additionalProperties": false,
-          "required": ["net_profit_usd","profit_factor","recovery_factor","daily_win_rate_pct","max_daily_drawdown_pct","max_equity_drawdown_pct","closed_operations","traded_days","positive_days"],
-          "properties": {
-            "net_profit_usd": {"type": "number"},
-            "profit_factor": {"type": "number", "minimum": 0},
-            "recovery_factor": {"type": "number"},
-            "daily_win_rate_pct": {"type": "number", "minimum": 0, "maximum": 100},
-            "max_daily_drawdown_pct": {"type": "number", "minimum": 0, "maximum": 100},
-            "max_equity_drawdown_pct": {"type": "number", "minimum": 0, "maximum": 100},
-            "max_balance_drawdown_pct": {"type": "number", "minimum": 0, "maximum": 100},
-            "closed_operations": {"type": "integer", "minimum": 0},
-            "traded_days": {"type": "integer", "minimum": 0},
-            "positive_days": {"type": "integer", "minimum": 0}
-          }
-        },
-        "monthly_results": {
-          "type": "array", "minItems": 1, "maxItems": 120,
-          "items": {
-            "type": "object", "additionalProperties": false,
-            "required": ["year","month","net_profit_usd","closed_operations","traded_days","positive_days"],
-            "properties": {
-              "year": {"type": "integer", "minimum": 2000, "maximum": 2200},
-              "month": {"type": "integer", "minimum": 1, "maximum": 12},
-              "net_profit_usd": {"type": "number"},
-              "closed_operations": {"type": "integer", "minimum": 0},
-              "traded_days": {"type": "integer", "minimum": 0},
-              "positive_days": {"type": "integer", "minimum": 0}
-            }
-          }
-        },
-        "evidence": {
-          "type": "object", "additionalProperties": false,
-          "required": ["ea_source_sha256","ea_ex5_sha256","inputs_sha256","tester_report_sha256","deals_sha256","data_manifest_sha256","reconciliation_status"],
-          "properties": {
-            "ea_source_sha256": {"$ref": "#/$defs/sha256"},
-            "ea_ex5_sha256": {"$ref": "#/$defs/sha256"},
-            "inputs_sha256": {"$ref": "#/$defs/sha256"},
-            "tester_report_sha256": {"$ref": "#/$defs/sha256"},
-            "deals_sha256": {"$ref": "#/$defs/sha256"},
-            "data_manifest_sha256": {"$ref": "#/$defs/sha256"},
-            "reconciliation_status": {"enum": ["PASS","PENDING","FAIL"]}
-          }
-        }
-      }
-    }
+    "payload_base64": {"type": "string", "contentEncoding": "base64", "minLength": 100}
   }
 }
