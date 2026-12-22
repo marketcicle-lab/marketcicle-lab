@@ -3,37 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Resultados históricos dos 75 candidatos do Marketcicle Hunter V2, separados das validações OOS aprovadas.">
+<meta name="description" content="Resultados mensais e anuais dos 11 backtests históricos tecnicamente válidos do Hunter V2, separados da esteira OOS.">
 <title>Marketcicle Lab — Hunter V2 Histórico</title>
 <style>
-:root{color-scheme:dark;--bg:#06111f;--line:#1d3a59;--txt:#edf5ff;--muted:#8fa8c3;--green:#26d17c;--red:#ff5b68;--amber:#ffc857}
+:root{color-scheme:dark;--bg:#06111f;--line:#1d3a59;--txt:#edf5ff;--muted:#8fa8c3;--green:#26d17c;--red:#ff6b78;--amber:#ffc857;--blue:#42bff5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -15%,#11365b 0%,transparent 65%),linear-gradient(145deg,#071322,#040b14 72%);color:var(--txt);font:14px Inter,"Segoe UI",Roboto,Arial,sans-serif}
-a{color:#7ed8ff;text-decoration:none}.wrap{max-width:1500px;margin:auto;padding:24px}
+a{color:#7ed8ff;text-decoration:none}.wrap{max-width:1600px;margin:auto;padding:24px}
 header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0d83e8,#29d4ef);display:grid;place-items:center;color:#00182a;font-size:22px;font-weight:900}
 h1{font-size:24px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:5px}
 nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#0b2035;font-size:11px}
 .hero,.card,.panel{background:linear-gradient(155deg,rgba(15,39,64,.97),rgba(8,24,41,.98));border:1px solid var(--line);border-radius:13px}
 .hero{padding:18px;margin-bottom:14px}.hero-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.eyebrow{font-size:10px;color:#28c9f5;text-transform:uppercase;letter-spacing:.12em;font-weight:800}h2{font-size:19px;margin:7px 0}
-.copy{color:var(--muted);font-size:11px;line-height:1.65;max-width:920px}
+.eyebrow{font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:.12em;font-weight:800}h2{font-size:19px;margin:7px 0}
+.copy{color:var(--muted);font-size:11px;line-height:1.7;max-width:1050px}
 .status{display:inline-flex;align-items:center;gap:7px;border:1px solid #80632b;border-radius:99px;padding:7px 10px;color:#ffd47d;background:rgba(105,73,19,.22);font-size:10px;font-weight:800;white-space:nowrap}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .card{padding:14px;min-width:0}.k-label{font-size:10px;color:var(--muted)}.k-value{font-size:22px;font-weight:850;margin-top:7px;font-variant-numeric:tabular-nums}.k-note{font-size:9px;color:#7892ad;margin-top:5px}
 .toolbar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:15px 0}
 .filter{display:grid;gap:5px}.filter label{font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:800}
-select{background:#0c2138;color:var(--txt);border:1px solid #315777;border-radius:8px;padding:9px 10px;min-width:150px}
-.panel{overflow:hidden}.panel-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+select{background:#0c2138;color:var(--txt);border:1px solid #315777;border-radius:8px;padding:9px 10px;min-width:170px}
+.panel{overflow:hidden;margin:14px 0}.panel-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .panel-head b{font-size:12px}.panel-head span{font-size:9px;color:var(--muted)}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:1180px;font-size:10px}
-th{background:#0a1c30;color:#8fa8c1;text-align:left;text-transform:uppercase;font-size:9px;letter-spacing:.04em;padding:10px 9px;white-space:nowrap}
+.table-wrap{overflow:auto;max-height:620px}table{width:100%;border-collapse:collapse;min-width:1050px;font-size:10px}
+th{position:sticky;top:0;z-index:1;background:#0a1c30;color:#8fa8c1;text-align:left;text-transform:uppercase;font-size:9px;letter-spacing:.04em;padding:10px 9px;white-space:nowrap}
 td{padding:10px 9px;border-top:1px solid rgba(40,70,99,.55);color:#d8e5f1;white-space:nowrap;font-variant-numeric:tabular-nums}
 td.num,th.num{text-align:right}.positive{color:var(--green)}.negative{color:var(--red)}
 .tag{display:inline-block;border:1px solid #725d2b;background:rgba(105,73,19,.18);color:#ffd47d;border-radius:99px;padding:3px 7px;font-size:8px;font-weight:800}
+.tag.consistent{border-color:#1b8059;background:rgba(24,120,79,.17);color:#7ee6b2}
+.tag.unstable{border-color:#82632e;color:#ffd47d}
+.tag.rejected{border-color:#85434a;color:#ff9ba4}
 .integrity-pass{color:#7ee6b2}.integrity-warn{color:#ffd47d}.integrity-fail{color:#ff9aa3}
+.note{margin-top:14px;padding:12px 14px;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;background:rgba(105,73,19,.13);color:#d7c69e;font-size:10px;line-height:1.7}
+.section-copy{font-size:10px;color:var(--muted);line-height:1.6;padding:0 15px 12px}
 .empty{padding:30px 18px;text-align:center}.empty strong{display:block;font-size:14px;margin-bottom:7px}.empty p{font-size:10px;color:var(--muted);line-height:1.6;margin:0 auto;max-width:680px}
-.note{margin-top:14px;padding:12px 14px;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;background:rgba(105,73,19,.13);color:#d7c69e;font-size:10px;line-height:1.65}
 footer{padding:18px 2px;color:#718ba5;font-size:9px;line-height:1.6}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.wrap{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.k-value{font-size:19px}h1{font-size:20px}}
@@ -42,38 +46,79 @@ footer{padding:18px 2px;color:#718ba5;font-size:9px;line-height:1.6}
 <body>
 <div class="wrap">
 <header>
-  <div class="brand"><div class="mark">M</div><div><h1>Marketcicle Lab · Hunter V2</h1><div class="sub">Resultados históricos dos 75 candidatos</div></div></div>
+  <div class="brand"><div class="mark">M</div><div><h1>Marketcicle Lab · Hunter V2</h1><div class="sub">Resultados históricos parciais · 75 candidatos pesquisados</div></div></div>
   <nav><a href="./index.html">← Painel principal</a><a href="./hunter-v2.html">OOS aprovados</a><a href="./README_PAINEL.md">Documentação</a></nav>
 </header>
+
 <section class="hero">
   <div class="hero-row">
-    <div><div class="eyebrow">Esteira histórica · independente da publicação OOS</div><h2>Backtests históricos — janela solicitada de cinco anos</h2>
-      <div class="copy">Esta seção apresenta somente resultados de backtests históricos dos candidatos Hunter V2. O período efetivamente coberto, o modelo de execução e a cobertura de ticks são informados por candidato. Resultados históricos podem incluir dados já observados durante desenvolvimento ou seleção e, portanto, <b>não são OOS</b>, não aprovam candidatos e não alimentam o ranking de OOS aprovados.</div>
+    <div>
+      <div class="eyebrow">Esteira histórica · separada da publicação OOS</div>
+      <h2>Resultados mensais e anuais dos backtests históricos</h2>
+      <div class="copy">
+        Foram executados 75 testes: <b>11 resultados tecnicamente válidos</b>, 23 tentativas tecnicamente inválidas e 41 não concluídas por bloqueio do ambiente MT5. Entre os 11 válidos, 1 foi classificado como desempenho histórico consistente, 2 como instáveis e 8 reprovados pelos limites atuais.
+        <br><b>Período efetivo:</b> 01/02/2022 a 18/12/2026 (59 meses disponíveis). Não são cinco anos completos: faltam 21/12/2021 a 31/01/2022; o dia parcial 21/12/2026 foi excluído.
+        <br>Os 11 relatórios válidos registram 99% de qualidade de ticks reais Hantec. Resultados históricos podem conter dados observados durante desenvolvimento/seleção e <b>não são OOS</b>, não representam aprovação operacional e não entram na página de OOS aprovados.
+      </div>
     </div>
-    <div id="datasetStatus" class="status"><i class="dot"></i>Aguardando resultados históricos</div>
+    <div id="datasetStatus" class="status"><i class="dot"></i>Carregando dados históricos</div>
   </div>
 </section>
+
 <section class="grid">
-  <article class="card"><div class="k-label">Candidatos esperados</div><div class="k-value" id="expectedCount">75</div><div class="k-note">Escopo congelado do Hunter V2</div></article>
-  <article class="card"><div class="k-label">Resultados históricos publicados</div><div class="k-value" id="publishedCount">0</div><div class="k-note">Somente relatórios disponíveis nesta seção</div></article>
-  <article class="card"><div class="k-label">Período solicitado</div><div class="k-value" id="requestedPeriod" style="font-size:14px">21/12/2021 — 21/12/2026</div><div class="k-note">A cobertura real será individual por candidato</div></article>
-  <article class="card"><div class="k-label">Classificação</div><div class="k-value" style="font-size:15px">HISTORICAL_NOT_OOS</div><div class="k-note">Não equivale à validação independente</div></article>
+  <article class="card"><div class="k-label">Candidatos pesquisados</div><div class="k-value" id="expectedCount">75</div><div class="k-note">Escopo congelado da campanha</div></article>
+  <article class="card"><div class="k-label">Resultados tecnicamente válidos</div><div class="k-value" id="publishedCount">11</div><div class="k-note">Relatórios MT5 com 99% de ticks reais</div></article>
+  <article class="card"><div class="k-label">Consistentes / instáveis</div><div class="k-value" id="consistentCount">1 / 2</div><div class="k-note">Classificação histórica, não OOS</div></article>
+  <article class="card"><div class="k-label">Reprovados / inválidos / bloqueados</div><div class="k-value" id="otherCounts">8 / 23 / 41</div><div class="k-note">Não misturados aos resultados válidos</div></article>
 </section>
-<div class="toolbar">
-  <div class="filter"><label for="assetFilter">Ativo</label><select id="assetFilter"><option value="all">Todos</option></select></div>
-  <div class="filter"><label for="timeframeFilter">Timeframe</label><select id="timeframeFilter"><option value="all">Todos</option></select></div>
-  <div class="filter"><label for="integrityFilter">Reconciliação</label><select id="integrityFilter"><option value="all">Todas</option><option value="PASS">PASS</option><option value="PENDING">Pendente</option><option value="FAIL">FAIL</option></select></div>
-</div>
+
 <section class="panel">
-  <div class="panel-head"><b>Resultados históricos por candidato</b><span id="resultCount">0 de 75 resultados</span></div>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Candidato</th><th>Ativo</th><th>TF</th><th>Perfil</th><th>Período efetivo</th><th>Modelo</th><th class="num">Ticks %</th><th class="num">Lucro líquido</th><th class="num">PF</th><th class="num">Recovery Factor</th><th class="num">Acerto diário</th><th class="num">DD diário</th><th class="num">DD equity</th><th class="num">Operações</th><th>Reconciliação</th><th>Dados</th></tr></thead>
-    <tbody id="resultRows"><tr><td colspan="16"><div class="empty"><strong>Backtests históricos ainda não publicados</strong><p>O espaço público está preparado para receber os resultados dos 75 candidatos. Nenhuma métrica demonstrativa ou resultado fictício foi inserido. Os números aparecerão quando os relatórios reais forem exportados, reconciliados e publicados nesta esteira histórica.</p></div></td></tr></tbody>
-  </table></div>
+  <div class="panel-head"><b>Resumo por candidato</b><span id="candidateCount">11 resultados</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Candidato</th><th>Classificação histórica</th><th>Ativo / TF</th><th class="num">Lucro líquido</th><th class="num">PF</th><th class="num">Recovery</th><th class="num">Acerto diário</th><th class="num">DD diário máx.</th><th class="num">DD equity máx.</th><th class="num">Operações</th><th class="num">Dias positivos / operados</th><th class="num">Ticks reais</th><th>Reconciliação</th>
+      </tr></thead>
+      <tbody id="candidateRows"><tr><td colspan="13"><div class="empty"><strong>Carregando registros</strong><p>Os resultados serão carregados do manifesto histórico.</p></div></td></tr></tbody>
+    </table>
+  </div>
 </section>
-<div class="note" id="sourceNote">Separação obrigatória: este conjunto é histórico e não OOS. Não contém aprovações humanas, não satisfaz gates OOS/WF-OOS e não é consumido pelo Publisher de resultados aprovados. A página OOS permanece em <a href="./hunter-v2.html">Hunter V2 — OOS aprovados</a>.</div>
+
+<div class="toolbar">
+  <div class="filter"><label for="candidateFilter">Candidato</label><select id="candidateFilter"><option value="all">Todos os candidatos</option></select></div>
+  <div class="filter"><label for="yearFilter">Ano</label><select id="yearFilter"><option value="all">Todos os anos</option></select></div>
+  <div class="filter"><label for="monthFilter">Mês</label><select id="monthFilter"><option value="all">Todos os meses</option></select></div>
+</div>
+
+<section class="panel">
+  <div class="panel-head"><b>Resultados anuais</b><span id="yearlyCount">37 linhas disponíveis</span></div>
+  <div class="section-copy">O lucro, lucro/perda brutos e Profit Factor anuais vêm dos resumos anuais exportados. Dias positivos e acerto diário são somados/recalculados a partir dos resumos mensais. 2022 e 2026 são anos parciais na janela efetiva. Não foram criados valores zero para anos sem operações.</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Candidato</th><th>Ano</th><th>Período do ano</th><th class="num">Lucro líquido</th><th class="num">Lucro bruto</th><th class="num">Perda bruta</th><th class="num">PF</th><th class="num">Operações</th><th class="num">Dias positivos / operados</th><th class="num">Acerto diário</th></tr></thead>
+      <tbody id="yearRows"><tr><td colspan="10"><div class="empty"><strong>Carregando resultados anuais</strong></div></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><b>Resultados mensais</b><span id="monthlyCount">406 linhas disponíveis</span></div>
+  <div class="section-copy">A tabela mostra apenas os meses com linhas de atividade nos CSVs mensais. A ausência de um mês não deve ser interpretada como lucro ou prejuízo zero; não foi criada linha para período sem registro.</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Candidato</th><th>Ano</th><th>Mês</th><th class="num">Lucro líquido</th><th class="num">Dias operados</th><th class="num">Dias positivos</th><th class="num">Acerto diário</th></tr></thead>
+      <tbody id="monthRows"><tr><td colspan="7"><div class="empty"><strong>Carregando resultados mensais</strong></div></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<div class="note" id="sourceNote">
+  Classificação obrigatória: HISTORICAL_NOT_OOS. A reconciliação PASS é a registrada no banco da campanha (diferença líquida zero e contagem de operações correspondente); deals e ticks brutos permanecem privados e não são publicados. Os hashes de fonte MQ5 e EX5 não constam no pacote de revisão e são exibidos como indisponíveis, sem substituir pelos hashes da baseline.
+  Esta página não contém aprovações humanas, não satisfaz gates OOS/WF-OOS e não alimenta o Publisher da página <a href="./hunter-v2.html">Hunter V2 — OOS aprovados</a>.
+</div>
 <footer>Marketcicle Lab · Hunter V2 Histórico · Somente leitura · Nenhuma operação real é executada nesta página.</footer>
 </div>
+
 <script>
 (function(){
 "use strict";
@@ -83,45 +128,92 @@ var esc=function(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/<
 var money=function(v){var n=Number(v);return (n<0?"−":"+")+"US$ "+Math.abs(n).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});};
 var num=function(v,d){return Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});};
 var pct=function(v){return num(v,2)+"%";};
-var data=[];
-function empty(title,body){$("resultRows").innerHTML='<tr><td colspan="16"><div class="empty"><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p></div></td></tr>';}
-function fill(id,values){var s=$(id);values.sort().forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o);});}
-function render(){
- var a=$("assetFilter").value,tf=$("timeframeFilter").value,rec=$("integrityFilter").value;
- var list=data.filter(function(r){return (a==="all"||r.asset===a)&&(tf==="all"||r.timeframe===tf)&&(rec==="all"||r.evidence.reconciliation_status===rec);});
- $("resultCount").textContent=list.length+" de "+data.length+" resultados";
- if(!list.length){empty(data.length?"Nenhum resultado corresponde aos filtros.":"Nenhum resultado histórico publicado ainda.","Os resultados serão apresentados aqui após exportação e validação documental.");return;}
- list.sort(function(x,y){return Number(y.metrics.net_profit_usd)-Number(x.metrics.net_profit_usd);});
- $("resultRows").innerHTML=list.map(function(r){
-  var m=r.metrics,e=r.execution,p=r.period,integrity=r.evidence.reconciliation_status;
-  var integ=integrity==="PASS"?"integrity-pass":integrity==="FAIL"?"integrity-fail":"integrity-warn";
-  return "<tr><td><b>"+esc(r.candidate_id)+"</b></td><td>"+esc(r.asset)+"</td><td>"+esc(r.timeframe)+"</td><td>"+esc(r.profile)+"</td>"+
-   "<td>"+esc(p.start_date)+" → "+esc(p.end_date)+"<br><small>"+esc(p.coverage_classification)+"</small></td>"+
-   "<td>"+esc(e.execution_model)+"</td><td class=\"num\">"+pct(e.tick_coverage_pct)+"</td>"+
-   "<td class=\"num "+(Number(m.net_profit_usd)>=0?"positive":"negative")+"\">"+money(m.net_profit_usd)+"</td>"+
-   "<td class=\"num\">"+num(m.profit_factor,2)+"</td><td class=\"num\">"+num(m.recovery_factor,2)+"</td><td class=\"num\">"+pct(m.daily_win_rate_pct)+"</td>"+
-   "<td class=\"num\">"+pct(m.max_daily_drawdown_pct)+"</td><td class=\"num\">"+pct(m.max_equity_drawdown_pct)+"</td><td class=\"num\">"+num(m.closed_operations,0)+"</td>"+
-   "<td class=\""+integ+"\">"+esc(integrity)+"</td><td><span class=\"tag\">HISTÓRICO · NÃO OOS</span></td></tr>";
- }).join("");
+var monthName=function(m){return ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"][Number(m)-1]||String(m);};
+var dataset=null, candidates=[];
+function statusLabel(code){
+ if(code==="DESEMPENHO_HISTORICO_CONSISTENTE") return '<span class="tag consistent">Consistente · histórico</span>';
+ if(code==="DESEMPENHO_HISTORICO_INSTAVEL") return '<span class="tag unstable">Instável · histórico</span>';
+ return '<span class="tag rejected">Reprovado pelos limites atuais</span>';
 }
-fetch(URL+"?v=1",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+function fillSelect(id, values, labelFn){
+ var s=$(id), first=s.options[0];
+ s.innerHTML="";s.appendChild(first);
+ values.forEach(function(v){var o=document.createElement("option");o.value=String(v);o.textContent=labelFn?labelFn(v):String(v);s.appendChild(o);});
+}
+function renderCandidates(){
+ var list=candidates.slice().sort(function(a,b){return Number(b.metrics.net_profit_usd)-Number(a.metrics.net_profit_usd);});
+ $("candidateRows").innerHTML=list.map(function(r){
+  var m=r.metrics,e=r.execution;
+  var rec=r.evidence.reconciliation_status;
+  return "<tr><td><b>"+esc(r.candidate_id)+"</b></td><td>"+statusLabel(r.historical_assessment)+"</td>"+
+   "<td>"+esc(r.asset)+" / "+esc(r.timeframe)+"</td>"+
+   "<td class=\"num "+(m.net_profit_usd>=0?"positive":"negative")+"\">"+money(m.net_profit_usd)+"</td>"+
+   "<td class=\"num\">"+num(m.profit_factor,2)+"</td><td class=\"num\">"+num(m.recovery_factor,2)+"</td>"+
+   "<td class=\"num\">"+pct(m.daily_win_rate_pct)+"</td><td class=\"num\">"+pct(m.max_daily_drawdown_pct)+"</td>"+
+   "<td class=\"num\">"+pct(m.max_equity_drawdown_pct)+"</td><td class=\"num\">"+num(m.closed_operations,0)+"</td>"+
+   "<td class=\"num\">"+num(m.positive_days,0)+" / "+num(m.traded_days,0)+"</td><td class=\"num\">"+pct(e.tick_coverage_pct)+"</td>"+
+   "<td class=\""+(rec==="PASS"?"integrity-pass":"integrity-warn")+"\">"+esc(rec)+"</td></tr>";
+ }).join("");
+ $("candidateCount").textContent=list.length+" de "+dataset.expected_candidates+" candidatos";
+}
+function renderBreakdowns(){
+ var candidate=$("candidateFilter").value,year=$("yearFilter").value,month=$("monthFilter").value;
+ var years=[];
+ candidates.forEach(function(c){c.yearly_results.forEach(function(y){years.push(y);});});
+ var months=[];
+ candidates.forEach(function(c){c.monthly_results.forEach(function(m){months.push(m);});});
+ var yearlyRows=[];
+ candidates.forEach(function(c){c.yearly_results.forEach(function(y){
+  if((candidate==="all"||c.candidate_id===candidate)&&(year==="all"||String(y.year)===year)) yearlyRows.push({c:c,y:y});
+ });});
+ yearlyRows.sort(function(a,b){return a.y.year-b.y.year||a.c.candidate_id.localeCompare(b.c.candidate_id);});
+ $("yearRows").innerHTML=yearlyRows.map(function(x){
+  var y=x.y, partial=y.period_completeness==="PARTIAL_YEAR"?" · parcial":"";
+  return "<tr><td>"+esc(x.c.candidate_id)+"</td><td>"+y.year+"</td><td>"+esc(y.period_start_date)+" → "+esc(y.period_end_date)+partial+"</td>"+
+   "<td class=\"num "+(y.net_profit_usd>=0?"positive":"negative")+"\">"+money(y.net_profit_usd)+"</td>"+
+   "<td class=\"num\">"+money(y.gross_profit_usd)+"</td><td class=\"num negative\">"+money(y.gross_loss_usd)+"</td>"+
+   "<td class=\"num\">"+num(y.profit_factor,2)+"</td><td class=\"num\">"+num(y.closed_operations,0)+"</td>"+
+   "<td class=\"num\">"+num(y.positive_days,0)+" / "+num(y.traded_days,0)+"</td><td class=\"num\">"+pct(y.daily_win_rate_pct)+"</td></tr>";
+ }).join("")||'<tr><td colspan="10"><div class="empty"><strong>Nenhum resultado anual para os filtros.</strong></div></td></tr>';
+ $("yearlyCount").textContent=yearlyRows.length+" linhas anuais";
+ var monthlyRows=[];
+ candidates.forEach(function(c){c.monthly_results.forEach(function(m){
+  if((candidate==="all"||c.candidate_id===candidate)&&(year==="all"||String(m.year)===year)&&(month==="all"||String(m.month)===month)) monthlyRows.push({c:c,m:m});
+ });});
+ monthlyRows.sort(function(a,b){return a.m.year-b.m.year||a.m.month-b.m.month||a.c.candidate_id.localeCompare(b.c.candidate_id);});
+ $("monthRows").innerHTML=monthlyRows.map(function(x){
+  var m=x.m;
+  return "<tr><td>"+esc(x.c.candidate_id)+"</td><td>"+m.year+"</td><td>"+monthName(m.month)+"</td>"+
+   "<td class=\"num "+(m.net_profit_usd>=0?"positive":"negative")+"\">"+money(m.net_profit_usd)+"</td>"+
+   "<td class=\"num\">"+num(m.traded_days,0)+"</td><td class=\"num\">"+num(m.positive_days,0)+"</td><td class=\"num\">"+pct(m.daily_win_rate_pct)+"</td></tr>";
+ }).join("")||'<tr><td colspan="7"><div class="empty"><strong>Nenhum resultado mensal para os filtros.</strong></div></td></tr>';
+ $("monthlyCount").textContent=monthlyRows.length+" linhas mensais";
+}
+fetch(URL+"?v=2",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
 .then(function(payload){
- if(!payload||payload.schema_version!==1||payload.classification!=="HISTORICAL_NOT_OOS"||!Array.isArray(payload.results))throw new Error("Contrato histórico incompatível");
- if(payload.published_results_count!==payload.results.length)throw new Error("Contagem de resultados inconsistente");
- data=payload.results;
+ if(!payload||payload.schema_version!==2||payload.classification!=="HISTORICAL_NOT_OOS"||!Array.isArray(payload.results)) throw new Error("Contrato histórico incompatível");
+ if(payload.published_results_count!==payload.results.length) throw new Error("Contagem de resultados inconsistente");
+ dataset=payload;candidates=payload.results;
  $("expectedCount").textContent=payload.expected_candidates;
- $("publishedCount").textContent=data.length;
- $("requestedPeriod").textContent=payload.requested_period.start_date+" — "+payload.requested_period.end_date;
+ $("publishedCount").textContent=candidates.length;
+ var counts=payload.execution_summary.valid_assessment_counts;
+ $("consistentCount").textContent=counts.DESEMPENHO_HISTORICO_CONSISTENTE+" / "+counts.DESEMPENHO_HISTORICO_INSTAVEL;
+ $("otherCounts").textContent=counts.REPROVACAO_PELOS_LIMITES_ATUAIS+" / "+payload.execution_summary.technically_invalid+" / "+payload.execution_summary.environment_blocked_not_completed;
  var status=$("datasetStatus");
- if(data.length){status.innerHTML='<i class="dot" style="background:#26d17c"></i>'+data.length+' resultado(s) histórico(s)';status.style.borderColor="#1b8059";status.style.color="#7ee6b2";}
- else{status.innerHTML='<i class="dot"></i>Aguardando resultados históricos';}
- fill("assetFilter",[...new Set(data.map(function(r){return r.asset;}))]);
- fill("timeframeFilter",[...new Set(data.map(function(r){return r.timeframe;}))]);
- ["assetFilter","timeframeFilter","integrityFilter"].forEach(function(id){$(id).addEventListener("change",render);});
- if(!data.length)empty("Backtests históricos ainda não publicados","A estrutura está pronta para receber os resultados reais dos 75 candidatos. Esta ausência de dados não significa que os backtests locais não estejam em execução.");
- else render();
- $("sourceNote").innerHTML="Classificação: HISTORICAL_NOT_OOS · Manifesto atualizado em "+esc(payload.generated_at)+". Esta seção não alimenta nem altera os resultados OOS aprovados.";
-}).catch(function(err){empty("Não foi possível carregar os resultados históricos","Erro ao carregar "+URL+": "+err.message);console.error("Hunter V2 historical results:",err);});
+ status.innerHTML='<i class="dot" style="background:#26d17c"></i>'+candidates.length+' resultados históricos · não OOS';
+ status.style.borderColor="#1b8059";status.style.color="#7ee6b2";
+ $("sourceNote").innerHTML="Manifesto atualizado em "+esc(payload.generated_at)+". Cobertura real: "+payload.data_coverage.months_present+" meses · "+pct(payload.data_coverage.real_tick_coverage_pct)+" ticks reais · "+esc(payload.effective_period.start_date)+" a "+esc(payload.effective_period.end_date)+". Deals/ticks brutos permanecem privados; hashes MQ5/EX5 não constam no pacote de revisão. Esta página não alimenta OOS. Consulte <a href=\"./hunter-v2.html\">Hunter V2 — OOS aprovados</a>.";
+ fillSelect("candidateFilter",candidates.map(function(c){return c.candidate_id;}).sort());
+ fillSelect("yearFilter",[2022,2023,2024,2025,2026]);
+ fillSelect("monthFilter",[1,2,3,4,5,6,7,8,9,10,11,12],monthName);
+ ["candidateFilter","yearFilter","monthFilter"].forEach(function(id){$(id).addEventListener("change",renderBreakdowns);});
+ renderCandidates();renderBreakdowns();
+}).catch(function(err){
+ $("datasetStatus").textContent="Erro ao carregar o manifesto";
+ $("candidateRows").innerHTML='<tr><td colspan="13"><div class="empty"><strong>Não foi possível carregar resultados históricos</strong><p>'+esc(err.message)+'</p></div></td></tr>';
+ $("yearRows").innerHTML="";$("monthRows").innerHTML="";
+ console.error("Hunter V2 historical results:",err);
+});
 })();
 </script>
 </body>
