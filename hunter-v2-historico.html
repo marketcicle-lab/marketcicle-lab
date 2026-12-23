@@ -12,7 +12,7 @@
  <div class="panel-head"><b>Arquivo completo de pesquisa — todos os backtests M5</b><span class="muted" id="archiveStatus">Carregando arquivo de pesquisa…</span></div>
  <div class="cards">
   <article class="card"><div class="label">Runs recebidos</div><div class="value" id="archiveTotal">0</div></article>
-  <article class="card"><div class="label">Tecnicamente validados</div><div class="value" id="archiveValidated">0</div></article>
+  <article class="card"><div class="label">Com integridade técnica completa</div><div class="value" id="archiveValidated">0</div></article>
   <article class="card"><div class="label">Elegíveis à shortlist OOS</div><div class="value" id="archiveEligible">0</div></article>
   <article class="card"><div class="label">Inválidos / falhas / interrompidos</div><div class="value" id="archiveOther">0 / 0 / 0</div></article>
  </div>
@@ -23,7 +23,7 @@
   <label>Bloqueio global DD <select id="archiveDdMode"><option value="all">Todos</option><option value="DISABLED_MONITOR_ONLY">Desativado (pesquisa)</option><option value="ENABLED">Ativo</option><option value="UNKNOWN">Desconhecido</option></select></label>
   <button type="button" id="exportOosShortlist" disabled>Baixar shortlist para OOS (0)</button>
  </div>
- <div class="scroll"><table><thead><tr><th>Selecionar</th><th>Run / candidato</th><th>Campanha</th><th>Status técnico</th><th>Ativo / TF</th><th>Período</th><th class="num">Líquido</th><th class="num">PF</th><th class="num">DD equity</th><th class="num">Operações</th><th>Bloqueio global DD</th><th>Reconciliação</th></tr></thead><tbody id="researchRunRows"><tr><td colspan="12">Aguardando primeira exportação do painel local.</td></tr></tbody></table></div>
+ <div class="scroll"><table><thead><tr><th>Selecionar</th><th>Run / candidato</th><th>Campanha</th><th>Status técnico</th><th>Ativo / TF</th><th>Período</th><th class="num">Líquido</th><th class="num">PF</th><th class="num">Acerto diário</th><th class="num">DD saldo</th><th class="num">DD equity</th><th class="num">Operações</th><th>Bloqueio global DD</th><th>Reconciliação</th><th>Detalhes anuais/mensais</th></tr></thead><tbody id="researchRunRows"><tr><td colspan="13">Aguardando primeira exportação do painel local.</td></tr></tbody></table></div>
  <div class="note">Este arquivo recebe todas as execuções reais, inclusive prejuízos, PF abaixo de 1 e drawdowns elevados. Não há corte financeiro nem corte de DD na ingestão. A elegibilidade para shortlist considera somente integridade técnica, M5, Model 4, 100% de ticks reais, reconciliação e execução sem bloqueio global de DD. O bloqueio global é desativado somente na variante de pesquisa; SL/TP, stops individuais e limites diários continuam preservados. A seleção baixa um JSON para o painel local iniciar um novo teste OOS.</div>
  <div class="muted" id="archiveUpdatedAt">O arquivo será atualizado pelo exportador local após cada run finalizado.</div>
 </section>
@@ -89,9 +89,9 @@ fill("candidate",C.map(c=>c[0]).sort());fill("year",[...new Set(Y.map(y=>y[1]))]
  "use strict";
  const $=id=>document.getElementById(id);
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const number=(v,d=2)=>Number.isFinite(Number(v))?Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
- const money=v=>Number.isFinite(Number(v))?((Number(v)<0?"−":"+")+"US$ "+Math.abs(Number(v)).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})):"—";
- const pct=v=>Number.isFinite(Number(v))?number(v,2)+"%":"—";
+ const number=(v,d=2)=>(v===null||v===undefined||v==="")?"—":(Number.isFinite(Number(v))?Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}):"—");
+ const money=v=>(v===null||v===undefined||v==="")?"—":(Number.isFinite(Number(v))?((Number(v)<0?"−":"+")+"US$ "+Math.abs(Number(v)).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})):"—");
+ const pct=v=>(v===null||v===undefined||v==="")?"—":(Number.isFinite(Number(v))?number(v,2)+"%":"—");
  let runs=[];
  function labelStatus(s){return ({VALIDATED:"VALIDADO",COMPLETED:"CONCLUÍDO",INVALID:"INVÁLIDO",FAILED:"FALHA",INTERRUPTED:"INTERROMPIDO",PARTIAL:"PARCIAL",BLOCKED:"BLOQUEADO",RUNNING:"EM EXECUÇÃO"})[s]||s||"—";}
  function addOptions(id,values){const sel=$(id),old=sel.value;for(const v of values.filter(Boolean).sort()){const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o);}if([...sel.options].some(o=>o.value===old))sel.value=old;}
@@ -104,20 +104,25 @@ fill("candidate",C.map(c=>c[0]).sort());fill("year",[...new Set(Y.map(y=>y[1]))]
    const selected=list.filter(r=>r.research_eligible===true);
    $("exportOosShortlist").disabled=selected.length===0;
    $("exportOosShortlist").textContent="Baixar shortlist para OOS ("+selected.length+")";
-   if(!list.length){body.innerHTML='<tr><td colspan="12">Nenhum run corresponde aos filtros. Runs negativos ou com DD alto não são removidos do arquivo.</td></tr>';return;}
+   if(!list.length){body.innerHTML='<tr><td colspan="13">Nenhum run corresponde aos filtros. Runs negativos ou com DD alto não são removidos do arquivo.</td></tr>';return;}
    body.innerHTML=list.map(r=>{
      const eligible=r.research_eligible===true;
      const m=r.metrics||{},risk=r.risk_controls||{},ev=r.evidence||{};
      const period=(r.period_start||"—")+" → "+(r.period_end_exclusive||"—");
+     const annual=(r.annual_results||[]).map(a=>'<tr><td>'+esc(a.year)+'</td><td>'+money(a.net_profit_usd)+'</td><td>'+number(a.profit_factor,2)+'</td><td>'+number(a.closed_operations,0)+'</td></tr>').join("");
+     const monthly=(r.monthly_results||[]).map(a=>'<tr><td>'+esc(a.year)+'/'+esc(a.month)+'</td><td>'+money(a.net_profit_usd)+'</td><td>'+number(a.closed_operations,0)+'</td><td>'+pct(a.daily_win_rate_pct)+'</td></tr>').join("");
+     const marks=(r.drawdown_marks||[]).map(a=>'<tr><td>'+pct(a.threshold_pct)+'</td><td>'+esc(a.first_reached_at||"—")+'</td><td>'+pct(a.peak_drawdown_pct)+'</td><td>'+number(a.operations_after_threshold,0)+'</td><td>'+money(a.result_after_threshold_usd)+'</td></tr>').join("");
      return '<tr>'+
        '<td><input type="checkbox" class="oos-run-check" data-run-id="'+esc(r.run_id)+'" '+(eligible?'':'disabled title="Não atende à integridade técnica/protocolo M5 sem DD global"')+'></td>'+
        '<td><b>'+esc(r.run_id)+'</b><br><small>'+esc(r.candidate_id)+'</small></td>'+
        '<td>'+esc(r.campaign_id)+'</td><td>'+labelStatus(r.execution_status)+(eligible?' · shortlist':'')+'</td>'+
        '<td>'+esc(r.asset)+' / '+esc(r.timeframe)+'</td><td>'+esc(period)+'</td>'+
-       '<td class="num '+(Number(m.net_profit_usd)>=0?'positive':'negative')+'">'+money(m.net_profit_usd)+'</td>'+
-       '<td class="num">'+number(m.profit_factor,2)+'</td><td class="num">'+pct(m.max_equity_drawdown_pct)+'</td>'+
+       '<td class="num '+(m.net_profit_usd!==null&&Number(m.net_profit_usd)>=0?'positive':(m.net_profit_usd===null?'':'negative'))+'">'+money(m.net_profit_usd)+'</td>'+
+       '<td class="num">'+number(m.profit_factor,2)+'</td><td class="num">'+pct(m.daily_win_rate_pct)+'</td>'+
+       '<td class="num">'+pct(m.max_balance_drawdown_pct)+'</td><td class="num">'+pct(m.max_equity_drawdown_pct)+'</td>'+
        '<td class="num">'+number(m.closed_operations,0)+'</td><td>'+esc(risk.global_dd_mode||"UNKNOWN")+'</td>'+
-       '<td>'+esc(ev.reconciliation_status||"—")+'</td></tr>';
+       '<td>'+esc(ev.reconciliation_status||"—")+'</td>'+
+       '<td><details><summary>Ver</summary><b>Anual</b><table><tr><th>Ano</th><th>Líquido</th><th>PF</th><th>Operações</th></tr>'+annual+'</table><b>Mensal</b><table><tr><th>Período</th><th>Líquido</th><th>Operações</th><th>Acerto diário</th></tr>'+monthly+'</table><b>Marcos de DD (observação)</b><table><tr><th>Limite</th><th>Primeiro alcance</th><th>Pico</th><th>Ops após</th><th>Resultado após</th></tr>'+marks+'</table></details></td></tr>';
    }).join("");
    body.querySelectorAll(".oos-run-check").forEach(c=>c.addEventListener("change",()=>{
      const chosen=body.querySelectorAll(".oos-run-check:checked").length;
