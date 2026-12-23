@@ -27,7 +27,7 @@ Não há corte de desempenho no arquivo: lucro negativo, PF inferior a 1, baixo 
 
 ## O que é armazenado
 
-Cada run registra: ID do run/campanha/candidato, ativo, timeframe efetivo, timeframe de origem, corretora/servidor, MT5 build, modelo 4, datas, identidade EA/EX5, hash da configuração, perfil/risco, modo de DD global, controles diários/individuais, cobertura/quantidade de ticks, métricas consolidadas, marcos de DD, resultados anuais e mensais, status de reconciliação e hashes dos artefatos.
+Cada run registra: ID do run/campanha, alias público do candidato M5, ativo, timeframe efetivo M5, corretora/servidor, MT5 build, modelo 4, datas, identidade EA/EX5, hash da configuração, perfil/risco, modo de DD global, controles diários/individuais, cobertura/quantidade de ticks, métricas consolidadas, marcos de DD, resultados anuais e mensais, status de reconciliação e hashes dos artefatos.
 
 O arquivo público contém apenas metadados e métricas sanitizadas. Não publicar conta, credenciais, caminhos de PC, arquivo SET, fonte MQ5/EX5, negócios brutos, ticks brutos, Journal completo ou logs privados. Os arquivos completos permanecem no armazenamento local/privado e seus SHA-256 são publicados para rastreabilidade.
 
@@ -43,7 +43,7 @@ O painel/orquestrador local deve exportar um JSON por campanha ou lote:
 - Uma linha por run; novos runs com o mesmo candidato não sobrescrevem execuções anteriores.
 - O schema completo dos campos de cada run está em `schema/hunter-v2-research-archive.schema.json`.
 
-O importador `tools/import_hunter_v2_research_archive.py` mescla os registros sem duplicar IDs, bloqueia colisões com conteúdo diferente, calcula elegibilidade técnica e atualiza os contadores. Ele não promove resultados e não ranqueia.
+O importador `tools/import_hunter_v2_research_archive.py` mescla os registros sem duplicar IDs, bloqueia colisões com conteúdo diferente e publica somente um alias M5 para cada candidato. O ID interno do executor não é exposto; na passagem para OOS, o painel local resolve a configuração original pelos `source_run_ids` e confirma os hashes. O importador calcula elegibilidade técnica e atualiza os contadores; não promove resultados nem ranqueia.
 
 Comandos:
 ```powershell
@@ -62,11 +62,11 @@ Um run pode ser selecionado se:
 - hashes da EA fonte/EX5, configuração, relatório, deals, Journal, eventos, ticks e reconciliação conferidos;
 - `global_dd_mode=DISABLED_MONITOR_ONLY`.
 
-A elegibilidade não olha lucro, PF, win rate, balance DD ou equity DD. Esses valores são critérios de análise humana, não cortes de ingestão. A página histórica exporta a shortlist com IDs, hashes e runs de origem no contrato `schema/hunter-v2-oos-shortlist.schema.json`. A execução OOS ocorre novamente no painel local em novo período.
+A elegibilidade não olha lucro, PF, win rate, balance DD ou equity DD. Esses valores são critérios de análise humana, não cortes de ingestão. A página histórica exporta a shortlist com alias M5, hashes e runs de origem no contrato `schema/hunter-v2-oos-shortlist.schema.json`. A execução OOS ocorre novamente no painel local em novo período.
 
 ## Separação de páginas
 
 - `hunter-v2-historico.html`: entrada de pesquisa completa, histórico de todos os runs e exportação de shortlist.
 - `hunter-v2.html`: resultados OOS/WF-OOS aprovados.
 - `index.html`: ranking principal exclusivamente com os resultados OOS aprovados. Nunca somar resultados históricos ou IS à curva OOS.
-- O dataset legado M15 (`historical-results.json`) permanece intacto, com aviso explícito de que não valida M5.
+- O arquivo público e as páginas apresentam somente dados M5; resultados sem timeframe M5 confirmado não são exibidos.
