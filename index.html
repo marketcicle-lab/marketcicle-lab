@@ -608,7 +608,7 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
  .mc-monthly-table{min-width:0}
 }
 </style>
-</head>
+<script>window.__HV2_RANKING_FINAL_MODE=true;</script>\n</head>
 <body>
 <div class="app">
  <aside class="sidebar">
@@ -653,7 +653,7 @@ body{padding:0!important}.wrap{max-width:none!important;margin:0!important}
    <div class="official-chart-wrap mc-chart-wrap"><svg id="officialBalanceChart" viewBox="0 0 900 210" role="img" aria-label="Evolução anual do saldo da conta"></svg></div>
   </section>
   <section class="official-panel mc-best-panel" id="bestOverallSummary">
-   <div class="mc-best-heading"><span class="mc-trophy">★</span><div><b>Resumo do melhor teste (geral)</b><small>Comparação independente dos testes publicados</small></div></div>
+   <div class="mc-best-heading"><span class="mc-trophy">★</span><div><b>Ranking final — OOS aprovados</b><small>Somente configurações aprovadas após validação fora da amostra</small></div></div>
    <div class="mc-best-loading">Calculando o melhor equilíbrio entre lucro, drawdown e Profit Factor…</div>
   </section>
  </div>
@@ -1051,6 +1051,34 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
  .then(r=>{if(!r.ok)throw new Error('Falha ao carregar relatório oficial');return r.json();})
  .then(render)
  .catch(err=>{const node=document.getElementById('officialSourceNote');if(node)node.textContent='Não foi possível carregar o resumo oficial de backtest. '+err.message;});
+})();
+</script>
+
+<script>
+(function(){
+ "use strict";
+ const node=document.getElementById("bestOverallSummary"); if(!node)return;
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const money=v=>(Number(v)<0?"−":"+")+"US$ "+Math.abs(Number(v)).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+ const num=(v,d=2)=>Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+ const approved=r=>{const m=r&&r.metrics,e=r&&r.test_environment,a=r&&r.approval,t=r&&r.test_period,v=r&&r.evidence;
+  return !!(r&&a&&a.status==="APPROVED"&&a.approval_method==="HUMAN"&&t&&(t.partition==="OOS"||t.partition==="WALK_FORWARD_OOS")&&
+   e&&e.initial_capital===10000&&e.currency==="USD"&&e.timeframe==="M5"&&e.execution_model==="Every tick based on real ticks"&&e.real_tick_coverage_pct===100&&
+   m&&m.daily_win_rate_pct>50&&m.max_daily_drawdown_pct<=3&&m.max_equity_drawdown_pct<=6&&v&&v.reconciliation_status==="PASS");
+ };
+ fetch("./data/hunter-v2/publication.json?v=1",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(p=>{
+  const list=(p.dataset_status==="published"&&Array.isArray(p.results)?p.results:[]).filter(approved).sort((a,b)=>Number(b.metrics.recovery_factor)-Number(a.metrics.recovery_factor));
+  const heading='<div class="mc-best-heading"><span class="mc-trophy">★</span><div><b>Ranking final — OOS aprovados</b><small>Ordenado por Recovery Factor · histórico/IS não participa</small></div></div>';
+  if(!list.length){node.innerHTML=heading+'<div class="mc-best-loading">Aguardando os primeiros candidatos OOS aprovados. Os resultados da pesquisa permanecem no arquivo histórico e não entram neste ranking.</div>';return;}
+  const best=list[0],m=best.metrics;
+  node.innerHTML=heading+'<div class="mc-best-identity">Ativo: <strong>'+esc(best.asset)+'</strong> · '+esc(best.timeframe)+' · '+esc(best.profile||"Perfil não informado")+' <span class="mc-best-pill">OOS APROVADO</span></div>'+
+   '<div class="mc-best-metrics"><div class="mc-best-metric"><span>Lucro líquido</span><strong class="'+(m.net_profit_usd>=0?"positive":"negative")+'">'+money(m.net_profit_usd)+'</strong></div>'+
+   '<div class="mc-best-metric"><span>Recovery Factor</span><strong>'+num(m.recovery_factor,2)+'</strong></div><div class="mc-best-metric"><span>Profit Factor</span><strong>'+num(m.profit_factor,2)+'</strong></div>'+
+   '<div class="mc-best-metric"><span>DD equity</span><strong>'+num(m.max_equity_drawdown_pct,2)+'%</strong></div><div class="mc-best-metric"><span>Acerto diário</span><strong>'+num(m.daily_win_rate_pct,2)+'%</strong></div>'+
+   '<div class="mc-best-metric"><span>Operações</span><strong>'+num(m.closed_operations,0)+'</strong></div></div>'+
+   '<div class="mc-best-alternates">'+list.slice(0,5).map((r,i)=>'<div class="mc-best-alternate"><span>'+(i+1)+'.</span><span><b>'+esc(r.asset)+' · '+esc(r.profile||r.candidate_id)+'</b> — RF '+num(r.metrics.recovery_factor,2)+' · PF '+num(r.metrics.profit_factor,2)+' · '+money(r.metrics.net_profit_usd)+'</span></div>').join("")+'</div>'+
+   '<div class="mc-data-note">'+list.length+' candidato(s) OOS aprovados. <a href="./hunter-v2.html">Ver todos os resultados OOS</a>.</div>';
+ }).catch(err=>{node.innerHTML='<div class="mc-best-heading"><span class="mc-trophy">★</span><div><b>Ranking final — OOS aprovados</b><small>Fonte: publicação Hunter V2</small></div></div><div class="mc-best-loading">Não foi possível carregar a publicação: '+esc(err.message)+'</div>';});
 })();
 </script>
 </body>
