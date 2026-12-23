@@ -224,8 +224,7 @@
           "maxLength": 30
         },
         "timeframe": {
-          "type": "string",
-          "pattern": "^M[1-9][0-9]?$|^H[1-9][0-9]?$|^D1$|^W1$"
+          "const": "M5"
         },
         "profile": {
           "enum": [
