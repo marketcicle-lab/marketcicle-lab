@@ -17,7 +17,7 @@ Dashboard público e estático para consulta dos resultados de backtests aprovad
 ## Hunter V2
 - `hunter-v2.html`: página exclusiva de resultados OOS/WALK_FORWARD_OOS aprovados do Hunter V2.
 - `hunter-v2-historico.html`: área de entrada de pesquisa completa M5 (todos os runs reais, sem corte por lucro/PF/acerto/DD), além do arquivo legado M15 separado.
-- `data/hunter-v2/historical-results.json`: manifesto público separado dos resultados históricos; começa vazio e não é consumido pelo Publisher OOS.
+- `data/hunter-v2/historical-results.json`: resultados legados históricos M15 (11 registros), preservados separadamente e sem validação M5; não são consumidos pelo Publisher OOS.
 - `schema/hunter-v2-historical.schema.json` e `tools/validate_hunter_v2_historical.py`: contrato e validação do conjunto histórico.
 - `docs/HUNTER_V2_HISTORICAL_RESULTS.md`: regras do legado histórico M15.
 - `data/hunter-v2/research-archive.json`: arquivo público de pesquisa completa M5, incluindo resultados negativos e falhas técnicas.
