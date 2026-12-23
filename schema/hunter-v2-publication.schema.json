@@ -151,7 +151,8 @@
       "properties": {
         "candidate_id": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9._-]+$"
+          "pattern": "^M5[A-Za-z0-9._-]*$",
+          "description": "Alias público do candidato M5; o ID interno do executor não é publicado."
         },
         "campaign_id": {
           "type": "string",
