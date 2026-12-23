@@ -5,7 +5,7 @@ No profit, PF, win-rate or drawdown threshold is used to accept an archive row.
 Only fixture records are excluded. Technical eligibility is calculated separately.
 """
 from __future__ import annotations
-import argparse, copy, json, re, sys
+import argparse, copy, hashlib, json, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -42,10 +42,19 @@ def clean_run(r):
     # The public contract is an explicit allowlist; local paths, raw logs, accounts,
     # secrets, complete .set contents and raw deals/ticks are never copied.
     keys=("run_id","campaign_id","candidate_id","candidate_label","execution_status",
-          "data_class","is_fixture","asset","origin_timeframe","timeframe","broker","server",
+          "data_class","is_fixture","asset","timeframe","broker","server",
           "mt5_build","tester_model","period_start","period_end_exclusive","ea","configuration",
           "risk_controls","ticks","metrics","drawdown_marks","annual_results","monthly_results","evidence")
     out={k:copy.deepcopy(r.get(k)) for k in keys}
+    # Expose only an M5 label. The original local candidate ID is resolved by
+    # source_run_ids during OOS handoff and is never copied to the public archive.
+    source_id = str(r.get("candidate_id") or r.get("run_id") or "unknown")
+    public_label = str(r.get("candidate_label") or "")
+    if not public_label.startswith("M5"):
+        public_label = "M5_" + hashlib.sha256(source_id.encode("utf-8")).hexdigest()[:12]
+    out["candidate_id"] = public_label
+    out["candidate_label"] = public_label
+    out.pop("origin_timeframe", None)
     out["technical_eligible"]=technical_eligible(out)
     out["research_eligible"]=research_eligible(out)
     out["selection_status"]="UNREVIEWED"
