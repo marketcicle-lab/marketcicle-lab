@@ -18,19 +18,19 @@ Colunas obrigatórias:
 Coluna opcional:
 - `experiment_authorization_json`: aprovação humana específica para regras experimentais.
 
-Uma linha por candidato. A view deve sintetizar os dados de campaigns, candidates, runs, tester reports, deals, artifacts, approvals e relatórios de gates, segundo o schema real que for auditado no Hunter.
+Uma linha por candidato. A view é uma interface interna local e pode conservar os identificadores técnicos originais para localizar artefatos; esses identificadores nunca são publicados diretamente. A view deve sintetizar os dados de campaigns, candidates, runs, tester reports, deals, artifacts, approvals e relatórios de gates, segundo o schema real que for auditado no Hunter.
 
 ## Regras do exportador
 
 1. Abre SQLite por URI `mode=ro`, ativa `PRAGMA query_only=ON` e estabelece snapshot de leitura.
 2. Executa `PRAGMA quick_check(1)`.
 3. Inspeciona metadados da view e exige `contract_version=1`.
-4. Lê o conteúdo somente de linhas `APPROVED`; estados diferentes são contados, mas seus JSONs não são carregados.
+4. Lê o conteúdo somente de linhas `APPROVED`; estados diferentes são contados, mas seus JSONs não são carregados. O timeframe efetivo obrigatório é `M5` e o modelo do Tester é `4`.
 5. Exige JSON válido, candidate_id único e correspondência entre o ID da view e o ID do registro.
 6. Exige os dez artefatos locais e caminhos relativos que permaneçam dentro da raiz de evidências.
 7. Reutiliza a validação completa do Publisher: aprovação humana, OOS/WF-OOS, ticks reais 100%, capital USD 10.000, métricas, hashes, reconciliação, compatibilidade e neutralidade da instrumentação.
 8. Se qualquer linha `APPROVED` falhar, não gera fila parcial.
-9. Escreve somente `candidates[]` em `publisher_queue.json`; auditoria técnica permanece local.
+9. Escreve somente `candidates[]` em `publisher_queue.json`; auditoria técnica permanece local. Na passagem da shortlist OOS, resolve o candidato real pelo `source_run_ids`, sem expor o ID interno no arquivo público.
 
 ## Limite de implementação
 
