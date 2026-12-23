@@ -5,62 +5,102 @@
 :root{color-scheme:dark;--bg:#06111f;--panel:#0d2239;--line:#234765;--txt:#edf5ff;--muted:#93abc3;--green:#52dda1;--red:#ff7982;--amber:#ffce70}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071322,#040b14);color:var(--txt);font:13px Inter,"Segoe UI",Arial,sans-serif}.wrap{max-width:1500px;margin:auto;padding:22px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:23px;margin:0}h2{font-size:16px;margin:0}a{color:#7ed8ff;text-decoration:none}.nav a,button,select{padding:8px 11px;border:1px solid var(--line);background:#0b2035;color:var(--txt);border-radius:7px;margin:3px}.hero,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px}.hero{padding:17px;margin:18px 0}.muted{color:var(--muted);font-size:11px;line-height:1.6}.badge{padding:6px 10px;border:1px solid #80632b;color:var(--amber);border-radius:20px;font-size:10px;font-weight:700}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.card{padding:12px}.label{font-size:10px;color:var(--muted)}.value{font-size:21px;font-weight:800;margin-top:6px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.panel{margin:12px 0;overflow:hidden}.panel-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:900px;font-size:10px}th,td{padding:8px;border-bottom:1px solid #213b54;white-space:nowrap;text-align:left}th{color:#9ab1c8;background:#091b2d;font-size:9px;text-transform:uppercase}td.num,th.num{text-align:right}.positive{color:var(--green)}.negative{color:var(--red)}.consistent{color:var(--green)}.unstable{color:var(--amber)}.rejected{color:var(--red)}.note{border-left:3px solid var(--amber);padding:11px 13px;background:#302719;color:#dfd0ad;font-size:10px;line-height:1.6;margin:14px 0}.critical{border:1px solid #a94750;border-left:5px solid #ff6875;padding:15px 16px;background:#351820;color:#ffe1e3;border-radius:10px;font-size:12px;line-height:1.65;margin:14px 0}.critical strong{color:#fff;font-size:13px}footer{color:#7892aa;font-size:9px;margin:16px 0}@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}}
 .toolbar{min-width:0}.toolbar label{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;flex-wrap:wrap}.toolbar select{max-width:100%;min-width:0}</style></head><body><div class="wrap">
-<header><div><h1>Marketcicle Lab · Hunter V2 Histórico</h1><div class="muted">Registro histórico experimental M15 · não valida o operacional M5</div></div><div class="nav"><a href="./index.html">Painel principal</a> · <a href="./hunter-v2.html">OOS aprovados</a></div></header>
-<section class="hero"><div class="row"><div><div class="muted">HISTORICAL_NOT_OOS · REGISTRO DE BACKTESTS EXECUTADOS EM M15</div><h2>Janela efetiva dos testes M15: 01/02/2022 — 18/12/2026</h2><p class="muted">Classificação da cobertura: HISTORICAL_MAX_AVAILABLE. Não são cinco anos completos: faltam dados de 21/12/2021 a 31/01/2022; o dia parcial de 21/12/2026 foi excluído. Estes dados são exclusivamente do timeframe M15.</p></div><span class="badge" id="status">Carregando manifesto…</span></div></section>
-<div class="critical"><strong>ATENÇÃO — ESTES 11 BACKTESTS FORAM EXECUTADOS EM M15, NÃO EM M5.</strong><br>O operacional Marketcicle que deve ser avaliado foi desenvolvido para operar em <strong>M5</strong>. Os resultados exibidos nesta página pertencem a testes em <strong>XAUUSD/M15</strong> e <strong>não validam, não representam e não medem o desempenho do operacional M5</strong>. Não use lucro, Profit Factor, taxa de acerto, drawdown ou classificação desta página como evidência de desempenho em M5. Os dados M15 estão preservados apenas como registro histórico de experimentos; a validação do operacional exige uma nova campanha executada em M5.</div>
-<section class="cards">
-<article class="card"><div class="label">Candidatos no escopo</div><div class="value" id="expected">75</div></article>
-<article class="card"><div class="label">Backtests históricos M15 exibidos</div><div class="value" id="valid">11</div></article>
-<article class="card"><div class="label">Classificação no teste M15</div><div class="value" id="consistent">1 / 2</div></article>
-<article class="card"><div class="label">Reprovados nos limites M15 / Inválidos / Bloqueados</div><div class="value" id="other">8 / 23 / 41</div></article>
+<header><div><h1>Marketcicle Lab · Hunter V2 Histórico</h1><div class="muted">Arquivo completo de pesquisa M5 · resultados reais enviados pelo executor local</div></div><div class="nav"><a href="./index.html">Painel principal</a> · <a href="./hunter-v2.html">OOS aprovados</a></div></header>
+<section class="panel" id="research-archive">
+ <div class="panel-head"><b>Arquivo completo de pesquisa — todos os backtests M5</b><span class="muted" id="archiveStatus">Carregando arquivo de pesquisa…</span></div>
+ <div class="cards">
+  <article class="card"><div class="label">Runs recebidos</div><div class="value" id="archiveTotal">0</div></article>
+  <article class="card"><div class="label">Com integridade técnica completa</div><div class="value" id="archiveValidated">0</div></article>
+  <article class="card"><div class="label">Elegíveis à shortlist OOS</div><div class="value" id="archiveEligible">0</div></article>
+  <article class="card"><div class="label">Inválidos / falhas / interrompidos</div><div class="value" id="archiveOther">0 / 0 / 0</div></article>
+ </div>
+ <div class="toolbar">
+  <label>Campanha <select id="archiveCampaign"><option value="all">Todas</option></select></label>
+  <label>Candidato <select id="archiveCandidate"><option value="all">Todos</option></select></label>
+  <label>Status <select id="archiveExecution"><option value="all">Todos</option></select></label>
+  <label>Bloqueio global DD <select id="archiveDdMode"><option value="all">Todos</option><option value="DISABLED_MONITOR_ONLY">Desativado (pesquisa)</option><option value="ENABLED">Ativo</option><option value="UNKNOWN">Desconhecido</option></select></label>
+  <button type="button" id="exportOosShortlist" disabled>Baixar shortlist para OOS (0)</button>
+ </div>
+ <div class="scroll"><table><thead><tr><th>Selecionar</th><th>Run / candidato</th><th>Campanha</th><th>Status técnico</th><th>Ativo / TF</th><th>Período</th><th class="num">Líquido</th><th class="num">PF</th><th class="num">Acerto diário</th><th class="num">DD saldo</th><th class="num">DD equity</th><th class="num">Operações</th><th>Bloqueio global DD</th><th>Reconciliação</th><th>Detalhes anuais/mensais</th></tr></thead><tbody id="researchRunRows"><tr><td colspan="15">Aguardando primeira exportação do painel local.</td></tr></tbody></table></div>
+ <div class="note">Este arquivo recebe todas as execuções reais, inclusive prejuízos, PF abaixo de 1 e drawdowns elevados. Não há corte financeiro nem corte de DD na ingestão. A elegibilidade para shortlist considera somente integridade técnica, M5, Model 4, 100% de ticks reais, reconciliação e execução sem bloqueio global de DD. O bloqueio global é desativado somente na variante de pesquisa; SL/TP, stops individuais e limites diários continuam preservados. A seleção baixa um JSON para o painel local iniciar um novo teste OOS.</div>
+ <div class="muted" id="archiveUpdatedAt">O arquivo será atualizado pelo exportador local após cada run finalizado.</div>
 </section>
-<p class="muted" id="coverage">Cobertura Hantec — 59 meses · 291.043.041 ticks · 115.470 barras · 99% de cobertura nos 11 runs válidos.</p>
-<div class="toolbar">
-<label>Candidato <select id="candidate"><option value="all">Todos</option></select></label>
-<label>Ano <select id="year"><option value="all">Todos</option></select></label>
-<label>Mês <select id="month"><option value="all">Todos</option></select></label>
-</div>
-<section class="panel"><div class="panel-head"><b>Resultados por candidato — testes M15</b><span class="muted" id="candidateCount">11 candidatos</span></div><div class="scroll"><table><thead><tr><th>Candidato</th><th>Classificação</th><th>Ativo/TF executado</th><th class="num">Lucro</th><th class="num">PF</th><th class="num">Recovery</th><th class="num">Acerto diário</th><th class="num">DD diário</th><th class="num">DD equity</th><th class="num">Operações</th><th class="num">Dias + / dias</th><th class="num">Ticks %</th><th>Reconciliação</th></tr></thead><tbody id="candidateRows"></tbody></table></div></section>
-<section class="panel"><div class="panel-head"><b>Resultados anuais — testes M15</b><span class="muted" id="yearCount">37 linhas</span></div><div class="scroll"><table><thead><tr><th>Candidato</th><th>Ano</th><th>Período</th><th class="num">Líquido</th><th class="num">Bruto +</th><th class="num">Bruto −</th><th class="num">PF</th><th class="num">Operações</th><th class="num">Dias + / dias</th><th class="num">Acerto diário</th></tr></thead><tbody id="yearRows"></tbody></table></div></section>
-<section class="panel"><div class="panel-head"><b>Resultados mensais — testes M15</b><span class="muted" id="monthCount">406 linhas</span></div><div class="scroll"><table><thead><tr><th>Candidato</th><th>Ano</th><th>Mês</th><th class="num">Líquido</th><th class="num">Dias operados</th><th class="num">Dias positivos</th><th class="num">Acerto diário</th></tr></thead><tbody id="monthRows"></tbody></table></div></section>
-<div class="note">Na campanha executada em M15: 11 resultados tecnicamente válidos no escopo daquela execução — 1 classificado consistente em M15, 2 instáveis e 8 reprovados pelos limites M15. Isso não equivale à validação do operacional M5. Além desses, houve 23 tentativas tecnicamente inválidas (20 por cobertura/identidade e 3 por divergência de contagem de ticks) e 41 runs não concluídos por incompatibilidade do cache de ticks MT5 build 6410. Os 64 não concluídos/inválidos não fazem parte das métricas dos 11 testes M15.</div>
-<div class="note">Integridade do pacote: ZIP e banco SQLite verificados; 56 hashes de origem e 65 entradas do índice sem divergências. Hashes MQ5/EX5 não estavam no pacote; não foram inferidos. Deals e ticks brutos permanecem privados. A reconciliação apresentada é a conferência histórica dos relatórios e totais, não aprovação para execução.</div>
-<footer>Arquivo histórico de testes XAUUSD/M15. Não valida o operacional M5, não modifica a baseline V170-R0143 nem altera a página ou o manifesto OOS.</footer></div>
 <script>
 (function(){
-"use strict";const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=v=>(v<0?"−":"+")+"US$ "+Math.abs(Number(v)).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const n=(v,d=0)=>Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}),pct=v=>n(v,2)+"%";
-const monthName=m=>["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"][m-1]||m;
-let D,C,M,Y;
-const ci={id:0,assessment:3,asset:4,tf:5,profile:6,start:7,end:8,ticks:9,net:10,gp:11,gl:12,pf:13,rf:14,daily:15,dd:16,eq:17,ops:18,days:19,pos:20,recon:29};
-function label(a){return a==="DESEMPENHO_HISTORICO_CONSISTENTE"?"CONSISTENTE (M15)":a==="DESEMPENHO_HISTORICO_INSTAVEL"?"INSTÁVEL (M15)":"REPROVADO PELOS LIMITES M15";}
-function fill(id,vals,fmt=x=>x){vals.forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=fmt(v);$(id).appendChild(o);});}
-function render(){
-let id=$("candidate").value,yr=$("year").value,mo=$("month").value;
-let cs=C.filter(c=>id==="all"||c[ci.id]===id);
-$("candidateRows").innerHTML=cs.map(c=>`<tr><td>${esc(c[ci.id])}</td><td class="${c[ci.assessment].includes("CONSISTENTE")?"consistent":c[ci.assessment].includes("INSTAVEL")?"unstable":"rejected"}">${label(c[ci.assessment])}</td><td>${esc(c[ci.asset])}/${esc(c[ci.tf])}</td><td class="num ${c[ci.net]>=0?"positive":"negative"}">${money(c[ci.net])}</td><td class="num">${n(c[ci.pf],2)}</td><td class="num">${n(c[ci.rf],2)}</td><td class="num">${pct(c[ci.daily])}</td><td class="num">${pct(c[ci.dd])}</td><td class="num">${pct(c[ci.eq])}</td><td class="num">${n(c[ci.ops])}</td><td class="num">${c[ci.pos]}/${c[ci.days]}</td><td class="num">${pct(c[ci.ticks])}</td><td>${esc(c[ci.recon])}</td></tr>`).join("");
-let years=Y.filter(y=>(id==="all"||y[0]===id)&&(yr==="all"||String(y[1])===yr));
-$("yearRows").innerHTML=years.map(y=>`<tr><td>${esc(y[0])}</td><td>${y[1]}</td><td>${y[2]} → ${y[3]} · ${y[4]==="PARTIAL_YEAR"?"Parcial":"Completo"}</td><td class="num ${y[5]>=0?"positive":"negative"}">${money(y[5])}</td><td class="num">${money(y[6])}</td><td class="num">${money(y[7])}</td><td class="num">${n(y[8],2)}</td><td class="num">${n(y[9])}</td><td class="num">${y[11]}/${y[10]}</td><td class="num">${pct(y[12])}</td></tr>`).join("");
-let months=M.filter(m=>(id==="all"||m[0]===id)&&(yr==="all"||String(m[1])===yr)&&(mo==="all"||String(m[2])===mo));
-$("monthRows").innerHTML=months.map(m=>`<tr><td>${esc(m[0])}</td><td>${m[1]}</td><td>${monthName(m[2])}</td><td class="num ${m[3]>=0?"positive":"negative"}">${money(m[3])}</td><td class="num">${n(m[4])}</td><td class="num">${n(m[5])}</td><td class="num">${pct(m[6])}</td></tr>`).join("");
-$("candidateCount").textContent=cs.length+" candidatos";$("yearCount").textContent=years.length+" linhas anuais";$("monthCount").textContent=months.length+" linhas mensais";
-}
-fetch("./data/hunter-v2/historical-results.json?v=3",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(async envelope=>{
-if(envelope.schema_version!==3||envelope.dataset_id!=="HV2_HISTORICAL_75"||envelope.content_encoding!=="gzip+base64")throw Error("Envelope do manifesto inválido");
-if(typeof DecompressionStream==="undefined")throw Error("Este navegador não oferece descompressão gzip nativa");
-const binary=atob(envelope.payload_base64), bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
-const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-const d=await new Response(stream).json();
-if(d.schema_version!==3||d.classification!=="HISTORICAL_NOT_OOS"||d.published_results_count!==11)throw Error("Contrato ou contagem inválida");
-return d;
-}).then(d=>{
-D=d;C=d.candidates;M=d.months;Y=d.years;
-$("expected").textContent=d.expected_candidates;$("valid").textContent=d.counts.valid;$("consistent").textContent=d.counts.consistent+" / "+d.counts.unstable;$("other").textContent=d.counts.rejected_limits+" / "+d.counts.invalid+" / "+d.counts.blocked;
-$("status").textContent="11 resultados M15 · NÃO VALIDAM M5";
-$("coverage").textContent=`Cobertura ${d.coverage.broker} — ${d.coverage.months} meses (${d.coverage.month_first}–${d.coverage.month_last}) · ${n(d.coverage.ticks)} ticks · ${n(d.coverage.bars)} barras · ${pct(d.coverage.tick_coverage_pct)}.`;
-fill("candidate",C.map(c=>c[0]).sort());fill("year",[...new Set(Y.map(y=>y[1]))].sort());fill("month",[1,2,3,4,5,6,7,8,9,10,11,12],monthName);
-["candidate","year","month"].forEach(x=>$(x).addEventListener("change",render));render();
-}).catch(e=>{$("status").textContent="Erro no manifesto: "+e.message;console.error(e);});
+ "use strict";
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const number=(v,d=2)=>(v===null||v===undefined||v==="")?"—":(Number.isFinite(Number(v))?Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}):"—");
+ const money=v=>(v===null||v===undefined||v==="")?"—":(Number.isFinite(Number(v))?((Number(v)<0?"−":"+")+"US$ "+Math.abs(Number(v)).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})):"—");
+ const pct=v=>(v===null||v===undefined||v==="")?"—":(Number.isFinite(Number(v))?number(v,2)+"%":"—");
+ let runs=[];
+ function labelStatus(s){return ({VALIDATED:"VALIDADO",COMPLETED:"CONCLUÍDO",INVALID:"INVÁLIDO",FAILED:"FALHA",INTERRUPTED:"INTERROMPIDO",PARTIAL:"PARCIAL",BLOCKED:"BLOQUEADO",RUNNING:"EM EXECUÇÃO"})[s]||s||"—";}
+ function addOptions(id,values){const sel=$(id),old=sel.value;for(const v of values.filter(Boolean).sort()){const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o);}if([...sel.options].some(o=>o.value===old))sel.value=old;}
+ function filtered(){
+   const campaign=$("archiveCampaign").value,candidate=$("archiveCandidate").value,status=$("archiveExecution").value,dd=$("archiveDdMode").value;
+   return runs.filter(r=>(campaign==="all"||r.campaign_id===campaign)&&(candidate==="all"||(r.candidate_label||r.candidate_id)===candidate)&&(status==="all"||r.execution_status===status)&&(dd==="all"||(r.risk_controls||{}).global_dd_mode===dd));
+ }
+ function render(){
+   const list=filtered(),body=$("researchRunRows");
+   const selected=list.filter(r=>r.research_eligible===true);
+   $("exportOosShortlist").disabled=selected.length===0;
+   $("exportOosShortlist").textContent="Baixar shortlist para OOS ("+selected.length+")";
+   if(!list.length){body.innerHTML='<tr><td colspan="15">Nenhum run corresponde aos filtros. Runs negativos ou com DD alto não são removidos do arquivo.</td></tr>';return;}
+   body.innerHTML=list.map(r=>{
+     const eligible=r.research_eligible===true;
+     const m=r.metrics||{},risk=r.risk_controls||{},ev=r.evidence||{};
+     const period=(r.period_start||"—")+" → "+(r.period_end_exclusive||"—");
+     const annual=(r.annual_results||[]).map(a=>'<tr><td>'+esc(a.year)+'</td><td>'+money(a.net_profit_usd)+'</td><td>'+number(a.profit_factor,2)+'</td><td>'+number(a.closed_operations,0)+'</td></tr>').join("");
+     const monthly=(r.monthly_results||[]).map(a=>'<tr><td>'+esc(a.year)+'/'+esc(a.month)+'</td><td>'+money(a.net_profit_usd)+'</td><td>'+number(a.closed_operations,0)+'</td><td>'+pct(a.daily_win_rate_pct)+'</td></tr>').join("");
+     const marks=(r.drawdown_marks||[]).map(a=>'<tr><td>'+pct(a.threshold_pct)+'</td><td>'+esc(a.first_reached_at||"—")+'</td><td>'+pct(a.peak_drawdown_pct)+'</td><td>'+number(a.operations_after_threshold,0)+'</td><td>'+money(a.result_after_threshold_usd)+'</td></tr>').join("");
+     return '<tr>'+
+       '<td><input type="checkbox" class="oos-run-check" data-run-id="'+esc(r.run_id)+'" '+(eligible?'':'disabled title="Não atende à integridade técnica/protocolo M5 sem DD global"')+'></td>'+
+       '<td><b>'+esc(r.run_id)+'</b><br><small>'+esc(r.candidate_label||r.candidate_id)+'</small></td>'+
+       '<td>'+esc(r.campaign_id)+'</td><td>'+labelStatus(r.execution_status)+(eligible?' · shortlist':'')+'</td>'+
+       '<td>'+esc(r.asset)+' / '+esc(r.timeframe)+'</td><td>'+esc(period)+'</td>'+
+       '<td class="num '+(m.net_profit_usd!==null&&Number(m.net_profit_usd)>=0?'positive':(m.net_profit_usd===null?'':'negative'))+'">'+money(m.net_profit_usd)+'</td>'+
+       '<td class="num">'+number(m.profit_factor,2)+'</td><td class="num">'+pct(m.daily_win_rate_pct)+'</td>'+
+       '<td class="num">'+pct(m.max_balance_drawdown_pct)+'</td><td class="num">'+pct(m.max_equity_drawdown_pct)+'</td>'+
+       '<td class="num">'+number(m.closed_operations,0)+'</td><td>'+esc(risk.global_dd_mode||"UNKNOWN")+'</td>'+
+       '<td>'+esc(ev.reconciliation_status||"—")+'</td>'+
+       '<td><details><summary>Ver</summary><b>Anual</b><table><tr><th>Ano</th><th>Líquido</th><th>PF</th><th>Operações</th></tr>'+annual+'</table><b>Mensal</b><table><tr><th>Período</th><th>Líquido</th><th>Operações</th><th>Acerto diário</th></tr>'+monthly+'</table><b>Marcos de DD (observação)</b><table><tr><th>Limite</th><th>Primeiro alcance</th><th>Pico</th><th>Ops após</th><th>Resultado após</th></tr>'+marks+'</table></details></td></tr>';
+   }).join("");
+   body.querySelectorAll(".oos-run-check").forEach(c=>c.addEventListener("change",()=>{
+     const chosen=body.querySelectorAll(".oos-run-check:checked").length;
+     $("exportOosShortlist").textContent="Baixar shortlist para OOS ("+chosen+")";
+     $("exportOosShortlist").disabled=chosen===0;
+   }));
+ }
+ function exportShortlist(){
+   const checked=[...document.querySelectorAll(".oos-run-check:checked")];
+   const selected=checked.map(c=>runs.find(r=>r.run_id===c.dataset.runId)).filter(Boolean);
+   if(!selected.length)return;
+   const grouped=new Map();
+   for(const r of selected){
+     const key=[r.candidate_id,r.configuration?.config_sha256,r.ea?.ex5_sha256].join("|");
+     if(!grouped.has(key))grouped.set(key,{candidate_ref:r.candidate_id,campaign_id:r.campaign_id,candidate_label:r.candidate_label,asset:r.asset,timeframe:r.timeframe,profile:r.configuration?.profile||null,risk_pct:r.configuration?.risk_pct??null,config_sha256:r.configuration?.config_sha256||null,ea_version:r.ea?.version||null,source_sha256:r.ea?.source_sha256||null,ex5_sha256:r.ea?.ex5_sha256||null,global_dd_behavior_proof_sha256:r.risk_controls?.global_dd_behavior_proof_sha256||null,source_periods:[],source_run_ids:[]});
+     const item=grouped.get(key);item.source_run_ids.push(r.run_id);item.source_periods.push({start:r.period_start,end_exclusive:r.period_end_exclusive});
+   }
+   const payload={schema_version:1,selection_type:"HV2_OOS_SHORTLIST",created_at:new Date().toISOString(),source_dataset_id:"HV2_FULL_RESEARCH_ARCHIVE",selection_rule:"technical_integrity_and_no_global_dd_block_only; no profit/PF/win-rate/DD cutoff",selected_candidates:[...grouped.values()]};
+   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="hunter-v2-oos-shortlist.json";a.click();URL.revokeObjectURL(url);
+ }
+ $("exportOosShortlist").addEventListener("click",exportShortlist);
+ ["archiveCampaign","archiveCandidate","archiveExecution","archiveDdMode"].forEach(id=>$(id).addEventListener("change",render));
+ fetch("./data/hunter-v2/research-archive.json?v=1",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(data=>{
+   if(data.schema_version!==1||data.dataset_id!=="HV2_FULL_RESEARCH_ARCHIVE"||!Array.isArray(data.runs))throw Error("Contrato do arquivo de pesquisa incompatível");
+   runs=data.runs;
+   $("archiveTotal").textContent=number(runs.length,0);
+   $("archiveValidated").textContent=number(runs.filter(r=>r.technical_eligible===true).length,0);
+   $("archiveEligible").textContent=number(runs.filter(r=>r.research_eligible===true).length,0);
+   const c=data.counts||{};$("archiveOther").textContent=[c.invalid_runs||0,c.failed_runs||0,c.interrupted_runs||0].join(" / ");
+   $("archiveStatus").textContent=runs.length+" runs recebidos · "+(data.fixtures_excluded||0)+" fixtures ignorados";
+   $("archiveUpdatedAt").textContent="Última atualização do arquivo: "+new Date(data.generated_at).toLocaleString("pt-BR");
+   addOptions("archiveCampaign",[...new Set(runs.map(r=>r.campaign_id))]);
+   addOptions("archiveCandidate",[...new Set(runs.map(r=>r.candidate_label||r.candidate_id))]);
+   addOptions("archiveExecution",[...new Set(runs.map(r=>r.execution_status))]);
+   render();
+ }).catch(e=>{$("archiveStatus").textContent="Arquivo ainda não carregado: "+e.message;console.error("Research archive:",e);});
 })();
-</script></body></html>
+</script>
+</body></html>

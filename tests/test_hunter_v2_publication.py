@@ -40,7 +40,7 @@ def valid_payload() -> dict:
         },
         "results": [
             {
-                "candidate_id": "HV2_TEST_001",
+                "candidate_id": "M5_TEST_001",
                 "campaign_id": "CAMPAIGN_TEST_001",
                 "approval": {
                     "status": "APPROVED",

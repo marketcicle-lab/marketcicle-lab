@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Esta pasta é o ponto público de recepção dos resultados **aprovados** do Hunter V2. O MT5 e o Hunter executam localmente; o GitHub Pages apenas apresenta o JSON publicado.
+Esta pasta é o ponto público de recepção dos resultados **OOS aprovados em M5** do Hunter V2. O MT5 e o Hunter executam localmente; o GitHub Pages apenas apresenta o JSON publicado. O contrato e a página recusam qualquer timeframe diferente de M5.
 
 ## Arquivos
 
@@ -23,7 +23,7 @@ Não publicar resultados de estudo observacional, contrafactuais, candidatos pen
 
 1. Aprovação humana identificada.
 2. Partição temporal OOS ou Walk-forward OOS.
-3. MT5 Strategy Tester com `Every tick based on real ticks`.
+3. Timeframe efetivo `M5` e MT5 Strategy Tester com `Every tick based on real ticks`.
 4. Cobertura de ticks reais de 100%.
 5. Capital inicial de US$ 10.000 e moeda USD.
 6. Reconciliação aprovada entre relatório do Tester e negócios.
@@ -63,11 +63,7 @@ O fluxo não publica automaticamente a partir de um backtest concluído. O workf
 
 ## Compatibilidade com o painel existente
 
-O contrato Hunter V2 é separado do legado:
-- Não substituir `data/backtests.json`.
-- Não substituir `data/official_ea_summary.json`.
-- Não alterar os schemas legados.
-- A página inicial ganha apenas um link para `hunter-v2.html`.
+A publicação OOS é independente do arquivo completo de pesquisa M5. A pesquisa não é promovida automaticamente; apenas resultados OOS aprovados em M5 alimentam `hunter-v2.html` e o ranking principal. O resumo de referência `data/official_ea_summary.json` também declara XAUUSD/M5.
 
 O JSON inicial contém uma lista vazia intencional. Não há métricas fictícias ou dados de demonstração.
 
@@ -83,4 +79,4 @@ O validador confere ainda:
 - totais de dias, dias positivos e lucro mensal reconciliados com o período;
 - aprovação humana, partição OOS/WF-OOS, ticks reais e limites de drawdown.
 
-A página pública aplica os mesmos critérios essenciais como filtro adicional de apresentação. A CI valida o contrato e a consistência dos dados, mas não certifica a veracidade dos arquivos de origem.
+A página pública aplica os mesmos critérios essenciais como filtro adicional de apresentação, incluindo `timeframe === M5`. A CI valida o contrato e a consistência dos dados, mas não certifica a veracidade dos arquivos de origem.
