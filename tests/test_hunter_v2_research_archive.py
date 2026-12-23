@@ -7,7 +7,7 @@ def sample_run():
     return {
       "run_id":"RUN-001","campaign_id":"CAMP-001","candidate_id":"CAND-001","candidate_label":"P1",
       "execution_status":"VALIDATED","data_class":"REAL","is_fixture":False,
-      "asset":"XAUUSD","origin_timeframe":"M15","timeframe":"M5","broker":"Hantec","server":"Hantec demo",
+      "asset":"XAUUSD","timeframe":"M5","broker":"Hantec","server":"Hantec demo",
       "mt5_build":6410,"tester_model":4,"period_start":"2022-02-15","period_end_exclusive":"2026-12-19",
       "ea":{"version":"V170-R0143","source_sha256":H,"ex5_sha256":H},
       "configuration":{"profile":"P1","risk_pct":0.5,"config_sha256":H},
@@ -44,6 +44,8 @@ class ResearchArchiveTests(unittest.TestCase):
         a=clean_run(sample_run())
         self.assertEqual(counts([a])["research_eligible_runs"],1)
         self.assertEqual(a["metrics"]["net_profit_usd"],-10000.0)
+        self.assertTrue(a["candidate_id"].startswith("M5"))
+        self.assertNotIn("origin_timeframe",a)
 
 if __name__=="__main__":
     unittest.main()
