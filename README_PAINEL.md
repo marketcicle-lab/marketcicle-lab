@@ -16,10 +16,10 @@ Dashboard público e estático para consulta dos resultados de backtests aprovad
 
 ## Hunter V2
 - `hunter-v2.html`: página exclusiva de resultados OOS/WALK_FORWARD_OOS aprovados do Hunter V2.
-- `hunter-v2-historico.html`: seção independente de backtests históricos dos 75 candidatos (classificação HISTORICAL_NOT_OOS).
+- `hunter-v2-historico.html`: área de entrada de pesquisa completa M5 (todos os runs reais, sem corte por lucro/PF/acerto/DD), além do arquivo legado M15 separado.
 - `data/hunter-v2/historical-results.json`: manifesto público separado dos resultados históricos; começa vazio e não é consumido pelo Publisher OOS.
 - `schema/hunter-v2-historical.schema.json` e `tools/validate_hunter_v2_historical.py`: contrato e validação do conjunto histórico.
-- `docs/HUNTER_V2_HISTORICAL_RESULTS.md`: regras de classificação, reconciliação e publicação dos resultados históricos.
+- `docs/HUNTER_V2_HISTORICAL_RESULTS.md`: regras do legado histórico M15.\n- `data/hunter-v2/research-archive.json`: arquivo público de pesquisa completa M5, incluindo resultados negativos e falhas técnicas.\n- `schema/hunter-v2-research-archive.schema.json`, `tools/import_hunter_v2_research_archive.py` e `tools/validate_hunter_v2_research_archive.py`: contrato, importação e validação do arquivo completo.\n- `docs/HUNTER_V2_RESEARCH_ARCHIVE.md`: fluxo Pesquisa → shortlist → novo OOS → ranking principal.
 - `data/hunter-v2/publication.json`: publicação pública Hunter V2.
 - `schema/hunter-v2-publication.schema.json`: contrato JSON Schema 2020-12.
 - `docs/HUNTER_V2_DATA_CONTRACT.md`: regras de publicação e significado dos campos.
@@ -33,7 +33,7 @@ Dashboard público e estático para consulta dos resultados de backtests aprovad
 - `.github/workflows/validate-hunter-v2-publication.yml`: checagem automática em pull requests e alterações na branch principal.
 
 ## Atualização
-O Publisher roda no computador local do Hunter. Ele seleciona somente candidatos aprovados, remove dados privados, gera `data/hunter-v2/publication.json`, valida o schema e abre um Pull Request. Resultados só chegam à branch `main` após revisão e merge.
+O importador da pesquisa roda no computador local e acrescenta todos os runs reais finalizados a `data/hunter-v2/research-archive.json`, sem corte por desempenho ou drawdown. A página histórica permite baixar uma shortlist de configurações para novos testes OOS. O Publisher OOS continua separado: só resultados OOS aprovados chegam a `publication.json`, e só esses entram no ranking final.
 
 A publicação Hunter V2 é separada do conjunto legado. Não substituir `data/backtests.json` nem `data/official_ea_summary.json` com dados Hunter.
 

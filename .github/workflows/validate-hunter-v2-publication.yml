@@ -12,8 +12,11 @@ on:
       - "data/hunter-v2/**"
       - "schema/hunter-v2-publication.schema.json"
       - "schema/hunter-v2-historical.schema.json"
+      - "schema/hunter-v2-research-archive.schema.json"
       - "tools/validate_hunter_v2_publication.py"
       - "tools/validate_hunter_v2_historical.py"
+      - "tools/validate_hunter_v2_research_archive.py"
+      - "tools/import_hunter_v2_research_archive.py"
       - "tests/**"
       - "requirements-validation.txt"
       - ".github/workflows/validate-hunter-v2-publication.yml"
@@ -29,8 +32,11 @@ on:
       - "data/hunter-v2/**"
       - "schema/hunter-v2-publication.schema.json"
       - "schema/hunter-v2-historical.schema.json"
+      - "schema/hunter-v2-research-archive.schema.json"
       - "tools/validate_hunter_v2_publication.py"
       - "tools/validate_hunter_v2_historical.py"
+      - "tools/validate_hunter_v2_research_archive.py"
+      - "tools/import_hunter_v2_research_archive.py"
       - "tests/**"
       - "requirements-validation.txt"
       - ".github/workflows/validate-hunter-v2-publication.yml"
@@ -61,3 +67,6 @@ jobs:
 
       - name: Validate historical results dataset
         run: python tools/validate_hunter_v2_historical.py
+
+      - name: Validate full research archive
+        run: python tools/validate_hunter_v2_research_archive.py

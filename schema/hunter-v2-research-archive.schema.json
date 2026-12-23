@@ -1,0 +1,542 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hunter V2 Full Research Archive",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "generated_at",
+    "policy",
+    "counts",
+    "campaigns",
+    "runs",
+    "fixtures_excluded"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "dataset_id": {
+      "const": "HV2_FULL_RESEARCH_ARCHIVE"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timeframe",
+        "tester_model",
+        "global_dd_mode_for_new_runs",
+        "drawdown_handling",
+        "intake_filter",
+        "oos_promotion",
+        "ranking_source"
+      ],
+      "properties": {
+        "timeframe": {
+          "const": "M5"
+        },
+        "tester_model": {
+          "const": 4
+        },
+        "global_dd_mode_for_new_runs": {
+          "const": "DISABLED_MONITOR_ONLY"
+        },
+        "drawdown_handling": {
+          "const": "OBSERVE_AND_RECORD_NO_GLOBAL_ENTRY_BLOCK_OR_EMERGENCY_CLOSE"
+        },
+        "intake_filter": {
+          "const": "ALL_REAL_RUN_STATUSES_NO_PERFORMANCE_CUTOFF"
+        },
+        "oos_promotion": {
+          "const": "FRESH_OOS_RUN_REQUIRED"
+        },
+        "ranking_source": {
+          "const": "OOS_APPROVED_PUBLICATION_ONLY"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_runs",
+        "validated_runs",
+        "invalid_runs",
+        "failed_runs",
+        "interrupted_runs",
+        "research_eligible_runs"
+      ],
+      "properties": {
+        "total_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "validated_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "invalid_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interrupted_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "research_eligible_runs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "campaigns": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/run"
+      }
+    },
+    "fixtures_excluded": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "nullableNumber": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "campaign_id",
+        "candidate_id",
+        "candidate_label",
+        "execution_status",
+        "data_class",
+        "is_fixture",
+        "asset",
+        "origin_timeframe",
+        "timeframe",
+        "broker",
+        "server",
+        "mt5_build",
+        "tester_model",
+        "period_start",
+        "period_end_exclusive",
+        "ea",
+        "configuration",
+        "risk_controls",
+        "ticks",
+        "metrics",
+        "drawdown_marks",
+        "annual_results",
+        "monthly_results",
+        "evidence",
+        "technical_eligible",
+        "research_eligible"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "campaign_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_label": {
+          "type": "string"
+        },
+        "execution_status": {
+          "enum": [
+            "RUNNING",
+            "COMPLETED",
+            "VALIDATED",
+            "INVALID",
+            "FAILED",
+            "INTERRUPTED",
+            "PARTIAL",
+            "BLOCKED"
+          ]
+        },
+        "data_class": {
+          "const": "REAL"
+        },
+        "is_fixture": {
+          "const": false
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin_timeframe": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timeframe": {
+          "const": "M5"
+        },
+        "broker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "server": {
+          "type": "string"
+        },
+        "mt5_build": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tester_model": {
+          "const": 4
+        },
+        "period_start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "period_end_exclusive": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ea": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "source_sha256",
+            "ex5_sha256"
+          ],
+          "properties": {
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source_sha256": {
+              "$ref": "#/$defs/hash"
+            },
+            "ex5_sha256": {
+              "$ref": "#/$defs/hash"
+            }
+          }
+        },
+        "configuration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profile",
+            "risk_pct",
+            "config_sha256"
+          ],
+          "properties": {
+            "profile": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "risk_pct": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "config_sha256": {
+              "$ref": "#/$defs/hash"
+            }
+          }
+        },
+        "risk_controls": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "global_dd_mode",
+            "global_dd_alert_pct",
+            "global_dd_block_pct",
+            "global_dd_emergency_pct",
+            "daily_loss_limit_pct",
+            "max_consecutive_stops",
+            "individual_stops_active"
+          ],
+          "properties": {
+            "global_dd_mode": {
+              "enum": [
+                "DISABLED_MONITOR_ONLY",
+                "ENABLED",
+                "UNKNOWN"
+              ]
+            },
+            "global_dd_alert_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "global_dd_block_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "global_dd_emergency_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "daily_loss_limit_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "max_consecutive_stops": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "individual_stops_active": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "ticks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "real_tick_coverage_pct",
+            "count",
+            "manifest_sha256"
+          ],
+          "properties": {
+            "real_tick_coverage_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "count": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "manifest_sha256": {
+              "$ref": "#/$defs/hash"
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "net_profit_usd",
+            "gross_profit_usd",
+            "gross_loss_usd",
+            "profit_factor",
+            "closed_operations",
+            "winning_operations",
+            "losing_operations",
+            "operation_win_rate_pct",
+            "daily_win_rate_pct",
+            "traded_days",
+            "positive_days",
+            "negative_days",
+            "max_balance_drawdown_pct",
+            "max_equity_drawdown_pct",
+            "max_balance_drawdown_usd",
+            "max_equity_drawdown_usd",
+            "recovery_factor"
+          ],
+          "properties": {
+            "net_profit_usd": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "gross_profit_usd": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "gross_loss_usd": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "profit_factor": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "closed_operations": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "winning_operations": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "losing_operations": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "operation_win_rate_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "daily_win_rate_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "traded_days": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "positive_days": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "negative_days": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "max_balance_drawdown_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "max_equity_drawdown_pct": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "max_balance_drawdown_usd": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "max_equity_drawdown_usd": {
+              "$ref": "#/$defs/nullableNumber"
+            },
+            "recovery_factor": {
+              "$ref": "#/$defs/nullableNumber"
+            }
+          }
+        },
+        "drawdown_marks": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "annual_results": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "monthly_results": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reconciliation_status",
+            "hashes"
+          ],
+          "properties": {
+            "reconciliation_status": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "PENDING",
+                "NOT_RUN"
+              ]
+            },
+            "hashes": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tester_report_sha256",
+                "deals_sha256",
+                "journal_sha256",
+                "events_sha256",
+                "reconciliation_sha256",
+                "set_sha256",
+                "config_sha256"
+              ],
+              "properties": {
+                "tester_report_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "deals_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "journal_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "events_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "reconciliation_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "set_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "config_sha256": {
+                  "$ref": "#/$defs/hash"
+                }
+              }
+            }
+          }
+        },
+        "technical_eligible": {
+          "type": "boolean"
+        },
+        "research_eligible": {
+          "type": "boolean"
+        },
+        "selection_status": {
+          "enum": [
+            "UNREVIEWED",
+            "SELECTED_FOR_OOS",
+            "NOT_SELECTED",
+            "OOS_RUNNING",
+            "OOS_PASSED",
+            "OOS_FAILED"
+          ]
+        }
+      }
+    }
+  }
+}

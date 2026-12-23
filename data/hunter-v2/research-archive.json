@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "dataset_id": "HV2_FULL_RESEARCH_ARCHIVE",
+  "generated_at": "2026-12-23T00:00:00Z",
+  "policy": {
+    "timeframe": "M5",
+    "tester_model": 4,
+    "global_dd_mode_for_new_runs": "DISABLED_MONITOR_ONLY",
+    "drawdown_handling": "OBSERVE_AND_RECORD_NO_GLOBAL_ENTRY_BLOCK_OR_EMERGENCY_CLOSE",
+    "intake_filter": "ALL_REAL_RUN_STATUSES_NO_PERFORMANCE_CUTOFF",
+    "oos_promotion": "FRESH_OOS_RUN_REQUIRED",
+    "ranking_source": "OOS_APPROVED_PUBLICATION_ONLY"
+  },
+  "counts": {
+    "total_runs": 0,
+    "validated_runs": 0,
+    "invalid_runs": 0,
+    "failed_runs": 0,
+    "interrupted_runs": 0,
+    "research_eligible_runs": 0
+  },
+  "campaigns": [],
+  "runs": [],
+  "fixtures_excluded": 0
+}
