@@ -141,7 +141,6 @@
         "data_class",
         "is_fixture",
         "asset",
-        "origin_timeframe",
         "timeframe",
         "broker",
         "server",
@@ -172,7 +171,9 @@
         },
         "candidate_id": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "^M5[A-Za-z0-9_-]*$",
+          "description": "Identificador público M5 normalizado; não expõe o identificador interno do executor."
         },
         "candidate_label": {
           "type": "string"
@@ -198,12 +199,6 @@
         "asset": {
           "type": "string",
           "minLength": 1
-        },
-        "origin_timeframe": {
-          "type": [
-            "string",
-            "null"
-          ]
         },
         "timeframe": {
           "const": "M5"
