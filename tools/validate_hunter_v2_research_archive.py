@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 HEX64 = re.compile(r"^[a-fA-F0-9]{64}$")
 HASH_KEYS = ("tester_report_sha256","deals_sha256","journal_sha256","events_sha256",
-             "reconciliation_sha256","set_sha256","config_sha256")
+             "reconciliation_sha256","set_sha256","config_sha256","tick_manifest_sha256","global_dd_behavior_proof_sha256")
 
 def hash_ok(value):
     return isinstance(value, str) and bool(HEX64.fullmatch(value))
@@ -26,7 +26,11 @@ def technical_eligible(run):
         run.get("timeframe") == "M5",
         run.get("tester_model") == 4,
         ticks.get("real_tick_coverage_pct") == 100,
+        hash_ok(ticks.get("manifest_sha256")),
         evidence.get("reconciliation_status") == "PASS",
+        (run.get("risk_controls") or {}).get("individual_stops_active") is True,
+        (run.get("risk_controls") or {}).get("daily_loss_limit_pct") is not None,
+        (run.get("risk_controls") or {}).get("max_consecutive_stops") is not None,
         hash_ok(ea.get("source_sha256")),
         hash_ok(ea.get("ex5_sha256")),
         hash_ok(cfg.get("config_sha256")),
