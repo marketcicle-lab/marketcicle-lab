@@ -993,7 +993,7 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
      const globalMinDD=[...profiles].sort((a,b)=>Number(a.ddNum)-Number(b.ddNum))[0];
      const summary=document.getElementById('bestOverallSummary');
      const testLabel=p=>(p.name||'Teste')+' · risco '+(p.risk||'Não informado');
-     if(summary){
+     if(summary && !window.__HV2_RANKING_FINAL_MODE){
       summary.innerHTML='<div class="mc-best-heading"><span class="mc-trophy">★</span><div><b>Resumo do melhor teste (geral)</b><small>Melhor equilíbrio entre lucro, drawdown e Profit Factor</small></div></div>'+
        '<div class="mc-best-identity">Ativo: <strong>'+esc(globalBest.asset)+'</strong> · '+esc(testLabel(globalBest))+' <span class="mc-best-pill">MELHOR EQUILÍBRIO</span></div>'+
        '<div class="mc-best-metrics"><div class="mc-best-metric"><span>Lucro líquido</span><strong class="'+(Number(globalBest.totalNum)>=0?'positive':'negative')+'">'+fmt(globalBest.totalNum)+'</strong></div><div class="mc-best-metric"><span>Drawdown global</span><strong>'+esc(globalBest.dd)+'</strong></div><div class="mc-best-metric"><span>Profit Factor</span><strong>'+esc(globalBest.pf)+'</strong></div></div>'+
@@ -1063,7 +1063,7 @@ fetch('./data/backtests.json?v=1', {cache:'no-store'})
  const num=(v,d=2)=>Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
  const approved=r=>{const m=r&&r.metrics,e=r&&r.test_environment,a=r&&r.approval,t=r&&r.test_period,v=r&&r.evidence;
   return !!(r&&a&&a.status==="APPROVED"&&a.approval_method==="HUMAN"&&t&&(t.partition==="OOS"||t.partition==="WALK_FORWARD_OOS")&&
-   e&&e.initial_capital===10000&&e.currency==="USD"&&e.timeframe==="M5"&&e.execution_model==="Every tick based on real ticks"&&e.real_tick_coverage_pct===100&&
+   e&&e.initial_capital===10000&&e.currency==="USD"&&r.timeframe==="M5"&&e.execution_model==="Every tick based on real ticks"&&e.real_tick_coverage_pct===100&&
    m&&m.daily_win_rate_pct>50&&m.max_daily_drawdown_pct<=3&&m.max_equity_drawdown_pct<=6&&v&&v.reconciliation_status==="PASS");
  };
  fetch("./data/hunter-v2/publication.json?v=1",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(p=>{
