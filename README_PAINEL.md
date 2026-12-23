@@ -19,8 +19,11 @@ Dashboard público e estático para consulta dos resultados de backtests aprovad
 - `hunter-v2-historico.html`: área de entrada de pesquisa completa M5 (todos os runs reais, sem corte por lucro/PF/acerto/DD), além do arquivo legado M15 separado.
 - `data/hunter-v2/historical-results.json`: manifesto público separado dos resultados históricos; começa vazio e não é consumido pelo Publisher OOS.
 - `schema/hunter-v2-historical.schema.json` e `tools/validate_hunter_v2_historical.py`: contrato e validação do conjunto histórico.
-- `docs/HUNTER_V2_HISTORICAL_RESULTS.md`: regras do legado histórico M15.\n- `data/hunter-v2/research-archive.json`: arquivo público de pesquisa completa M5, incluindo resultados negativos e falhas técnicas.\n- `schema/hunter-v2-research-archive.schema.json`, `tools/import_hunter_v2_research_archive.py` e `tools/validate_hunter_v2_research_archive.py`: contrato, importação e validação do arquivo completo.
-- `schema/hunter-v2-oos-shortlist.schema.json`: contrato da seleção exportada da pesquisa para nova campanha OOS.\n- `docs/HUNTER_V2_RESEARCH_ARCHIVE.md`: fluxo Pesquisa → shortlist → novo OOS → ranking principal.
+- `docs/HUNTER_V2_HISTORICAL_RESULTS.md`: regras do legado histórico M15.
+- `data/hunter-v2/research-archive.json`: arquivo público de pesquisa completa M5, incluindo resultados negativos e falhas técnicas.
+- `schema/hunter-v2-research-archive.schema.json`, `tools/import_hunter_v2_research_archive.py` e `tools/validate_hunter_v2_research_archive.py`: contrato, importação e validação do arquivo completo.
+- `schema/hunter-v2-oos-shortlist.schema.json`: contrato da seleção exportada da pesquisa para nova campanha OOS.
+- `docs/HUNTER_V2_RESEARCH_ARCHIVE.md`: fluxo Pesquisa → shortlist → novo OOS → ranking principal.
 - `data/hunter-v2/publication.json`: publicação pública Hunter V2.
 - `schema/hunter-v2-publication.schema.json`: contrato JSON Schema 2020-12.
 - `docs/HUNTER_V2_DATA_CONTRACT.md`: regras de publicação e significado dos campos.
