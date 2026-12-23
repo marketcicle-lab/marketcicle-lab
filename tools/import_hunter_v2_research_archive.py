@@ -31,6 +31,8 @@ def technical_eligible(r):
         valid_hash(ea.get("source_sha256")), valid_hash(ea.get("ex5_sha256")),
         valid_hash(cfg.get("config_sha256")),
         all(valid_hash(h.get(k)) for k in HASH_KEYS),
+        valid_hash((r.get("risk_controls") or {}).get("global_dd_behavior_proof_sha256")),
+        (r.get("risk_controls") or {}).get("global_dd_behavior_proof_sha256") == h.get("global_dd_behavior_proof_sha256"),
     ])
 
 def research_eligible(r):
