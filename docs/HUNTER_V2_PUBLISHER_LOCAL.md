@@ -10,10 +10,11 @@ O código do utilitário é distribuído como pacote local separado. Ele não é
 
 1. Ler uma fila JSON exportada pelo Hunter/Reconciliador.
 2. Ignorar registros que não estejam em `APPROVED`.
-3. Para cada registro aprovado, exigir aprovação humana, OOS/WF-OOS, capital USD 10.000, modelo de ticks reais com cobertura 100% e limites mínimos do contrato.
+3. Para cada registro aprovado, exigir timeframe efetivo M5, aprovação humana, OOS/WF-OOS, capital USD 10.000, modelo de ticks reais com cobertura 100% e limites mínimos do contrato.
 4. Recalcular SHA-256 da fonte/EX5 da variante, configuração, relatório do Tester, deals, manifesto de ticks, eventos, reconciliação, compatibilidade e neutralidade da instrumentação.
 5. Validar os relatórios JSON padronizados e reconciliar as métricas reportadas com a reconciliação.
-6. Reconstruir o resultado por uma allowlist de campos públicos. Campos desconhecidos são removidos; caminhos locais, contas, credenciais, logs e evidências brutas nunca são copiados.
+6. Resolver o candidato interno pela shortlist `source_run_ids`, validar configuração/EA contra os hashes e publicar apenas o alias M5 em `candidate_id`. Nunca publicar o identificador interno do candidato.
+7. Reconstruir o resultado por uma allowlist de campos públicos. Campos desconhecidos são removidos; caminhos locais, contas, credenciais, logs e evidências brutas nunca são copiados.
 7. Validar o JSON contra `schema/hunter-v2-publication.schema.json`.
 8. Ler o manifesto atual da `main`, preservar resultados publicados e bloquear IDs duplicados com conteúdo diferente.
 9. Criar uma branch `hunter-v2/publish-*`, alterar somente `data/hunter-v2/publication.json` e abrir um Pull Request em rascunho.
@@ -29,6 +30,7 @@ A auditoria `publisher-audit.local.json` contém somente IDs/reason codes e camp
 ## Critérios obrigatórios
 
 - Estado local `APPROVED` e `approval_method=HUMAN`.
+- `timeframe=M5` (qualquer outro timeframe é rejeitado).
 - Partição `OOS` ou `WALK_FORWARD_OOS`.
 - Depósito de 10.000 USD.
 - `Every tick based on real ticks` e cobertura real de 100%.
