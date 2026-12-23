@@ -23,7 +23,7 @@
   <label>Bloqueio global DD <select id="archiveDdMode"><option value="all">Todos</option><option value="DISABLED_MONITOR_ONLY">Desativado (pesquisa)</option><option value="ENABLED">Ativo</option><option value="UNKNOWN">Desconhecido</option></select></label>
   <button type="button" id="exportOosShortlist" disabled>Baixar shortlist para OOS (0)</button>
  </div>
- <div class="scroll"><table><thead><tr><th>Selecionar</th><th>Run / candidato</th><th>Campanha</th><th>Status técnico</th><th>Ativo / TF</th><th>Período</th><th class="num">Líquido</th><th class="num">PF</th><th class="num">Acerto diário</th><th class="num">DD saldo</th><th class="num">DD equity</th><th class="num">Operações</th><th>Bloqueio global DD</th><th>Reconciliação</th><th>Detalhes anuais/mensais</th></tr></thead><tbody id="researchRunRows"><tr><td colspan="13">Aguardando primeira exportação do painel local.</td></tr></tbody></table></div>
+ <div class="scroll"><table><thead><tr><th>Selecionar</th><th>Run / candidato</th><th>Campanha</th><th>Status técnico</th><th>Ativo / TF</th><th>Período</th><th class="num">Líquido</th><th class="num">PF</th><th class="num">Acerto diário</th><th class="num">DD saldo</th><th class="num">DD equity</th><th class="num">Operações</th><th>Bloqueio global DD</th><th>Reconciliação</th><th>Detalhes anuais/mensais</th></tr></thead><tbody id="researchRunRows"><tr><td colspan="15">Aguardando primeira exportação do painel local.</td></tr></tbody></table></div>
  <div class="note">Este arquivo recebe todas as execuções reais, inclusive prejuízos, PF abaixo de 1 e drawdowns elevados. Não há corte financeiro nem corte de DD na ingestão. A elegibilidade para shortlist considera somente integridade técnica, M5, Model 4, 100% de ticks reais, reconciliação e execução sem bloqueio global de DD. O bloqueio global é desativado somente na variante de pesquisa; SL/TP, stops individuais e limites diários continuam preservados. A seleção baixa um JSON para o painel local iniciar um novo teste OOS.</div>
  <div class="muted" id="archiveUpdatedAt">O arquivo será atualizado pelo exportador local após cada run finalizado.</div>
 </section>
@@ -104,7 +104,7 @@ fill("candidate",C.map(c=>c[0]).sort());fill("year",[...new Set(Y.map(y=>y[1]))]
    const selected=list.filter(r=>r.research_eligible===true);
    $("exportOosShortlist").disabled=selected.length===0;
    $("exportOosShortlist").textContent="Baixar shortlist para OOS ("+selected.length+")";
-   if(!list.length){body.innerHTML='<tr><td colspan="13">Nenhum run corresponde aos filtros. Runs negativos ou com DD alto não são removidos do arquivo.</td></tr>';return;}
+   if(!list.length){body.innerHTML='<tr><td colspan="15">Nenhum run corresponde aos filtros. Runs negativos ou com DD alto não são removidos do arquivo.</td></tr>';return;}
    body.innerHTML=list.map(r=>{
      const eligible=r.research_eligible===true;
      const m=r.metrics||{},risk=r.risk_controls||{},ev=r.evidence||{};
@@ -137,7 +137,7 @@ fill("candidate",C.map(c=>c[0]).sort());fill("year",[...new Set(Y.map(y=>y[1]))]
    const grouped=new Map();
    for(const r of selected){
      const key=[r.candidate_id,r.configuration?.config_sha256,r.ea?.ex5_sha256].join("|");
-     if(!grouped.has(key))grouped.set(key,{candidate_id:r.candidate_id,candidate_label:r.candidate_label,asset:r.asset,timeframe:r.timeframe,profile:r.configuration?.profile||null,risk_pct:r.configuration?.risk_pct??null,config_sha256:r.configuration?.config_sha256||null,ea_version:r.ea?.version||null,source_sha256:r.ea?.source_sha256||null,ex5_sha256:r.ea?.ex5_sha256||null,source_periods:[],source_run_ids:[]});
+     if(!grouped.has(key))grouped.set(key,{candidate_id:r.candidate_id,candidate_label:r.candidate_label,asset:r.asset,timeframe:r.timeframe,profile:r.configuration?.profile||null,risk_pct:r.configuration?.risk_pct??null,config_sha256:r.configuration?.config_sha256||null,ea_version:r.ea?.version||null,source_sha256:r.ea?.source_sha256||null,ex5_sha256:r.ea?.ex5_sha256||null,global_dd_behavior_proof_sha256:r.risk_controls?.global_dd_behavior_proof_sha256||null,source_periods:[],source_run_ids:[]});
      const item=grouped.get(key);item.source_run_ids.push(r.run_id);item.source_periods.push({start:r.period_start,end_exclusive:r.period_end_exclusive});
    }
    const payload={schema_version:1,selection_type:"HV2_OOS_SHORTLIST",created_at:new Date().toISOString(),source_dataset_id:"HV2_FULL_RESEARCH_ARCHIVE",selection_rule:"technical_integrity_and_no_global_dd_block_only; no profit/PF/win-rate/DD cutoff",selected_candidates:[...grouped.values()]};
