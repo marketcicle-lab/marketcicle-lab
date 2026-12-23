@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HASH_KEYS = ("tester_report_sha256","deals_sha256","journal_sha256","events_sha256",
-             "reconciliation_sha256","set_sha256","config_sha256")
+             "reconciliation_sha256","set_sha256","config_sha256","tick_manifest_sha256","global_dd_behavior_proof_sha256")
 HEX64 = re.compile(r"^[a-fA-F0-9]{64}$")
 
 def valid_hash(v):
@@ -23,8 +23,11 @@ def technical_eligible(r):
         r.get("execution_status") in ("COMPLETED","VALIDATED"),
         r.get("data_class")=="REAL", r.get("is_fixture") is False,
         r.get("timeframe")=="M5", r.get("tester_model")==4,
-        ticks.get("real_tick_coverage_pct")==100,
+        ticks.get("real_tick_coverage_pct")==100, valid_hash(ticks.get("manifest_sha256")),
         e.get("reconciliation_status")=="PASS",
+        (r.get("risk_controls") or {}).get("individual_stops_active") is True,
+        (r.get("risk_controls") or {}).get("daily_loss_limit_pct") is not None,
+        (r.get("risk_controls") or {}).get("max_consecutive_stops") is not None,
         valid_hash(ea.get("source_sha256")), valid_hash(ea.get("ex5_sha256")),
         valid_hash(cfg.get("config_sha256")),
         all(valid_hash(h.get(k)) for k in HASH_KEYS),
