@@ -16,7 +16,7 @@ Para novas campanhas de pesquisa, desativar somente as ações de bloqueio/fecha
 - conservar stops individuais, SL/TP, sizing, risco por operação, limite diário de perda e máximo de stops consecutivos conforme os valores congelados do candidato;
 - manter os limiares de DD como observação: registrar primeiro alcance de 4%, 5%, 6% (ou os thresholds declarados no run), horário, pico, duração, operações posteriores e resultado após cada marco.
 
-Esta política é aplicada somente à variante/campanha de pesquisa, em cópia identificada com hashes próprios. Não alterar baseline, EX5 original, pacotes congelados, nem campanhas já em andamento. Um piloto deve provar que o tester continua abrindo operações depois de cruzar o antigo limite global e que os stops individuais e limites diários continuam funcionando.
+A elegibilidade da shortlist também exige `global_dd_behavior_proof_sha256`, que referencia o piloto/hashado que comprovou a desativação do bloqueio global e a continuidade dos stops individuais/limites diários. Esta política é aplicada somente à variante/campanha de pesquisa, em cópia identificada com hashes próprios. Não alterar baseline, EX5 original, pacotes congelados, nem campanhas já em andamento. Um piloto deve provar que o tester continua abrindo operações depois de cruzar o antigo limite global e que os stops individuais e limites diários continuam funcionando.
 
 Cada run informa `risk_controls.global_dd_mode`:
 - `DISABLED_MONITOR_ONLY`: elegível ao filtro de pesquisa sem bloqueio global, se os demais gates técnicos passarem;
@@ -62,7 +62,7 @@ Um run pode ser selecionado se:
 - hashes da EA fonte/EX5, configuração, relatório, deals, Journal, eventos, ticks e reconciliação conferidos;
 - `global_dd_mode=DISABLED_MONITOR_ONLY`.
 
-A elegibilidade não olha lucro, PF, win rate, balance DD ou equity DD. Esses valores são critérios de análise humana, não cortes de ingestão. A página histórica exporta a shortlist com IDs, hashes e runs de origem. A execução OOS ocorre novamente no painel local em novo período.
+A elegibilidade não olha lucro, PF, win rate, balance DD ou equity DD. Esses valores são critérios de análise humana, não cortes de ingestão. A página histórica exporta a shortlist com IDs, hashes e runs de origem no contrato `schema/hunter-v2-oos-shortlist.schema.json`. A execução OOS ocorre novamente no painel local em novo período.
 
 ## Separação de páginas
 
