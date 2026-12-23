@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "dataset_id": "HV2_FULL_RESEARCH_ARCHIVE",
-  "generated_at": "2026-12-23T00:00:00Z",
+  "generated_at": "2026-12-22T00:00:00Z",
   "policy": {
     "timeframe": "M5",
     "tester_model": 4,
