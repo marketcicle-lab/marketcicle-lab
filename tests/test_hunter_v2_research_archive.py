@@ -47,5 +47,16 @@ class ResearchArchiveTests(unittest.TestCase):
         self.assertTrue(a["candidate_id"].startswith("M5"))
         self.assertNotIn("origin_timeframe",a)
 
+    def test_failure_reason_and_record_hash_are_optional_and_preserved(self):
+        r=sample_run()
+        a=clean_run(r)
+        self.assertNotIn("failure_reason",a)
+        self.assertNotIn("record_sha256",a)
+        r["failure_reason"]="tick sync interrupted"
+        r["record_sha256"]=H
+        a=clean_run(r)
+        self.assertEqual(a["failure_reason"],"tick sync interrupted")
+        self.assertEqual(a["record_sha256"],H)
+
 if __name__=="__main__":
     unittest.main()

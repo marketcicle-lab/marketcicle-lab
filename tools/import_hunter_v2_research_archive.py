@@ -46,6 +46,9 @@ def clean_run(r):
           "mt5_build","tester_model","period_start","period_end_exclusive","ea","configuration",
           "risk_controls","ticks","metrics","drawdown_marks","annual_results","monthly_results","evidence")
     out={k:copy.deepcopy(r.get(k)) for k in keys}
+    for optional in ("failure_reason","record_sha256"):
+        if optional in r:
+            out[optional]=copy.deepcopy(r.get(optional))
     # Expose only an M5 label. The original local candidate ID is resolved by
     # source_run_ids during OOS handoff and is never copied to the public archive.
     source_id = str(r.get("candidate_id") or r.get("run_id") or "unknown")

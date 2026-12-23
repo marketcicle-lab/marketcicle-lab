@@ -542,6 +542,15 @@
             "OOS_PASSED",
             "OOS_FAILED"
           ]
+        },
+        "failure_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record_sha256": {
+          "$ref": "#/$defs/hash"
         }
       }
     }
