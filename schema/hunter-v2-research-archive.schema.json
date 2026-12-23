@@ -295,7 +295,8 @@
             "global_dd_emergency_pct",
             "daily_loss_limit_pct",
             "max_consecutive_stops",
-            "individual_stops_active"
+            "individual_stops_active",
+            "global_dd_behavior_proof_sha256"
           ],
           "properties": {
             "global_dd_mode": {
@@ -328,6 +329,9 @@
                 "boolean",
                 "null"
               ]
+            },
+            "global_dd_behavior_proof_sha256": {
+              "$ref": "#/$defs/hash"
             }
           }
         },
@@ -492,7 +496,9 @@
                 "events_sha256",
                 "reconciliation_sha256",
                 "set_sha256",
-                "config_sha256"
+                "config_sha256",
+                "tick_manifest_sha256",
+                "global_dd_behavior_proof_sha256"
               ],
               "properties": {
                 "tester_report_sha256": {
@@ -514,6 +520,12 @@
                   "$ref": "#/$defs/hash"
                 },
                 "config_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "tick_manifest_sha256": {
+                  "$ref": "#/$defs/hash"
+                },
+                "global_dd_behavior_proof_sha256": {
                   "$ref": "#/$defs/hash"
                 }
               }
