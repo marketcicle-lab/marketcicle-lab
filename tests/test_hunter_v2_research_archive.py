@@ -12,7 +12,7 @@ def sample_run():
       "ea":{"version":"V170-R0143","source_sha256":H,"ex5_sha256":H},
       "configuration":{"profile":"P1","risk_pct":0.5,"config_sha256":H},
       "risk_controls":{"global_dd_mode":"DISABLED_MONITOR_ONLY","global_dd_alert_pct":4.0,"global_dd_block_pct":None,
-        "global_dd_emergency_pct":None,"daily_loss_limit_pct":2.0,"max_consecutive_stops":3,"individual_stops_active":True},
+        "global_dd_emergency_pct":None,"daily_loss_limit_pct":2.0,"max_consecutive_stops":3,"individual_stops_active":True,"global_dd_behavior_proof_sha256":H},
       "ticks":{"real_tick_coverage_pct":100,"count":1000,"manifest_sha256":H},
       "metrics":{"net_profit_usd":-10000.0,"gross_profit_usd":4000.0,"gross_loss_usd":-14000.0,"profit_factor":0.28,
         "closed_operations":500,"winning_operations":100,"losing_operations":400,"operation_win_rate_pct":20.0,
@@ -21,7 +21,7 @@ def sample_run():
         "max_equity_drawdown_usd":8500.0,"recovery_factor":-1.0},
       "drawdown_marks":[],"annual_results":[],"monthly_results":[],
       "evidence":{"reconciliation_status":"PASS","hashes":{k:H for k in
-        ("tester_report_sha256","deals_sha256","journal_sha256","events_sha256","reconciliation_sha256","set_sha256","config_sha256")}}
+        ("tester_report_sha256","deals_sha256","journal_sha256","events_sha256","reconciliation_sha256","set_sha256","config_sha256","tick_manifest_sha256","global_dd_behavior_proof_sha256")}}
     }
 
 class ResearchArchiveTests(unittest.TestCase):
