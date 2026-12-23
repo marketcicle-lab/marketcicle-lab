@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "dataset_id": "HV2_FULL_RESEARCH_ARCHIVE",
-  "generated_at": "2026-12-22T00:00:00Z",
+  "generated_at": "2026-12-23T03:32:51.314935Z",
   "policy": {
     "timeframe": "M5",
     "tester_model": 4,
@@ -12,14 +12,5363 @@
     "ranking_source": "OOS_APPROVED_PUBLICATION_ONLY"
   },
   "counts": {
-    "total_runs": 0,
-    "validated_runs": 0,
+    "total_runs": 24,
+    "validated_runs": 24,
     "invalid_runs": 0,
     "failed_runs": 0,
     "interrupted_runs": 0,
     "research_eligible_runs": 0
   },
-  "campaigns": [],
-  "runs": [],
+  "campaigns": [
+    {
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_ANNUAL_3Y_2026_2025_2024_20261223",
+      "name": "Campanha Anual 2026→2025→2024 — M5H5Y_20",
+      "timeframe": "M5",
+      "tester_model": 4,
+      "asset": "XAUUSD",
+      "broker": "Hantec Markets Ltd",
+      "source": "LOCAL_MARKETCICLE_LAB_AUTO_EXPORT"
+    },
+    {
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "name": "Campanha MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "timeframe": "M5",
+      "tester_model": 4,
+      "asset": "XAUUSD",
+      "broker": "Hantec Markets Ltd",
+      "source": "LOCAL_MARKETCICLE_LAB_AUTO_EXPORT"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "M5H5Y_20_ANNUAL_2024_20261223T010747Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_ANNUAL_3Y_2026_2025_2024_20261223",
+      "candidate_id": "M5H5Y_20",
+      "candidate_label": "M5H5Y_20",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2024-01-01",
+      "period_end_exclusive": "2025-01-01",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_20",
+        "risk_pct": 0.1,
+        "config_sha256": "249545452342ca9a372a2e7d47850bd93d18859005420c9af5c7b34ace580976"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "1e357207edb845c4f6b726f7034d2d344731798f7b03a4811272deee711028b6"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 65988936,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -92.86,
+        "gross_profit_usd": 2354.92,
+        "gross_loss_usd": -2447.78,
+        "profit_factor": 0.9621,
+        "closed_operations": 589,
+        "winning_operations": 291,
+        "losing_operations": 298,
+        "operation_win_rate_pct": 49.4058,
+        "daily_win_rate_pct": 45.8167,
+        "traded_days": 251,
+        "positive_days": 115,
+        "negative_days": 136,
+        "max_balance_drawdown_pct": 3.42,
+        "max_equity_drawdown_pct": 3.49,
+        "max_balance_drawdown_usd": 343.59,
+        "max_equity_drawdown_usd": 349.71,
+        "recovery_factor": -0.27
+      },
+      "drawdown_marks": [],
+      "annual_results": [
+        {
+          "year": "2024",
+          "net_profit": -92.86
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2024-01",
+          "net_profit": -59.38,
+          "trades": 52,
+          "wins": 23,
+          "losses": 29,
+          "active_days": 22,
+          "positive_days": 8,
+          "negative_days": 14,
+          "daily_win_rate": 36.3636
+        },
+        {
+          "month": "2024-02",
+          "net_profit": -132.97,
+          "trades": 45,
+          "wins": 15,
+          "losses": 30,
+          "active_days": 19,
+          "positive_days": 6,
+          "negative_days": 13,
+          "daily_win_rate": 31.5789
+        },
+        {
+          "month": "2024-03",
+          "net_profit": -67.12,
+          "trades": 50,
+          "wins": 21,
+          "losses": 29,
+          "active_days": 20,
+          "positive_days": 8,
+          "negative_days": 12,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2024-04",
+          "net_profit": 49.48,
+          "trades": 54,
+          "wins": 30,
+          "losses": 24,
+          "active_days": 22,
+          "positive_days": 11,
+          "negative_days": 11,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2024-05",
+          "net_profit": 20.96,
+          "trades": 53,
+          "wins": 28,
+          "losses": 25,
+          "active_days": 23,
+          "positive_days": 11,
+          "negative_days": 12,
+          "daily_win_rate": 47.8261
+        },
+        {
+          "month": "2024-06",
+          "net_profit": -62.31,
+          "trades": 50,
+          "wins": 21,
+          "losses": 29,
+          "active_days": 19,
+          "positive_days": 5,
+          "negative_days": 14,
+          "daily_win_rate": 26.3158
+        },
+        {
+          "month": "2024-07",
+          "net_profit": -23.09,
+          "trades": 51,
+          "wins": 24,
+          "losses": 27,
+          "active_days": 22,
+          "positive_days": 9,
+          "negative_days": 13,
+          "daily_win_rate": 40.9091
+        },
+        {
+          "month": "2024-08",
+          "net_profit": 57.94,
+          "trades": 44,
+          "wins": 26,
+          "losses": 18,
+          "active_days": 20,
+          "positive_days": 11,
+          "negative_days": 9,
+          "daily_win_rate": 55.0
+        },
+        {
+          "month": "2024-09",
+          "net_profit": -30.15,
+          "trades": 43,
+          "wins": 20,
+          "losses": 23,
+          "active_days": 21,
+          "positive_days": 10,
+          "negative_days": 11,
+          "daily_win_rate": 47.619
+        },
+        {
+          "month": "2024-10",
+          "net_profit": 99.17,
+          "trades": 53,
+          "wins": 33,
+          "losses": 20,
+          "active_days": 22,
+          "positive_days": 14,
+          "negative_days": 8,
+          "daily_win_rate": 63.6364
+        },
+        {
+          "month": "2024-11",
+          "net_profit": 30.0,
+          "trades": 45,
+          "wins": 24,
+          "losses": 21,
+          "active_days": 20,
+          "positive_days": 10,
+          "negative_days": 10,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2024-12",
+          "net_profit": 24.61,
+          "trades": 49,
+          "wins": 26,
+          "losses": 23,
+          "active_days": 21,
+          "positive_days": 12,
+          "negative_days": 9,
+          "daily_win_rate": 57.1429
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "e33e1d12ba87ced4f20c7ff85eb6d212bc837274ad27346e949a4ec01ce55c9f",
+          "deals_sha256": "c5e6a8a914c32e66a27d08fe01f142cf4dc910b7ba4c8bdd864daca966029899",
+          "journal_sha256": "426dc32de977c897b20047efe802a72e1c89b6a837adc35afbb55500b4386c34",
+          "events_sha256": "cfe389b21bb415a52ee52e354c9806bc383ec3eca8334c8852bff164bc36c4b8",
+          "reconciliation_sha256": "f6551088d87e8eba7f697b6c8efea5f0a86e6c573e9f7b8730aceb54a9ace3bc",
+          "set_sha256": "397275ede8b5276157aa166c4504bf00d538f9db599e1a0cae8936b6d83f920a",
+          "config_sha256": "249545452342ca9a372a2e7d47850bd93d18859005420c9af5c7b34ace580976",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "1e357207edb845c4f6b726f7034d2d344731798f7b03a4811272deee711028b6"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "aeee521605a601630694a47bc613fc0db7b4c07693909866a7fc122dcee4e4b5",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_20_ANNUAL_2025_20261223T010747Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_ANNUAL_3Y_2026_2025_2024_20261223",
+      "candidate_id": "M5H5Y_20",
+      "candidate_label": "M5H5Y_20",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2025-01-01",
+      "period_end_exclusive": "2026-01-01",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_20",
+        "risk_pct": 0.1,
+        "config_sha256": "6b8b657a123391b3a7142db1739db4e14697abf16a4c8707a5657bac23a1aafc"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "9b1e1c58eed0594f9e7a78c3c5592c9614c64a2d2f70d7405dabc16df97d9691"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 57529795,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -477.11,
+        "gross_profit_usd": 1993.37,
+        "gross_loss_usd": -2470.48,
+        "profit_factor": 0.8069,
+        "closed_operations": 560,
+        "winning_operations": 255,
+        "losing_operations": 305,
+        "operation_win_rate_pct": 45.5357,
+        "daily_win_rate_pct": 43.4599,
+        "traded_days": 237,
+        "positive_days": 103,
+        "negative_days": 134,
+        "max_balance_drawdown_pct": 5.04,
+        "max_equity_drawdown_pct": 5.04,
+        "max_balance_drawdown_usd": 505.24,
+        "max_equity_drawdown_usd": 505.24,
+        "recovery_factor": -0.94
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2025-08-26T16:42:33",
+          "peak_drawdown_pct": 5.038,
+          "operations_after_threshold": 162,
+          "result_after_threshold_usd": -105.35
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2025-12-30T19:53:38",
+          "peak_drawdown_pct": 5.038,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -7.52
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2025",
+          "net_profit": -477.11
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2025-01",
+          "net_profit": -90.04,
+          "trades": 57,
+          "wins": 24,
+          "losses": 33,
+          "active_days": 22,
+          "positive_days": 11,
+          "negative_days": 11,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2025-02",
+          "net_profit": -9.17,
+          "trades": 44,
+          "wins": 21,
+          "losses": 23,
+          "active_days": 19,
+          "positive_days": 9,
+          "negative_days": 10,
+          "daily_win_rate": 47.3684
+        },
+        {
+          "month": "2025-03",
+          "net_profit": -69.07,
+          "trades": 49,
+          "wins": 20,
+          "losses": 29,
+          "active_days": 20,
+          "positive_days": 8,
+          "negative_days": 12,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2025-04",
+          "net_profit": -19.84,
+          "trades": 37,
+          "wins": 17,
+          "losses": 20,
+          "active_days": 17,
+          "positive_days": 10,
+          "negative_days": 7,
+          "daily_win_rate": 58.8235
+        },
+        {
+          "month": "2025-05",
+          "net_profit": -36.46,
+          "trades": 45,
+          "wins": 22,
+          "losses": 23,
+          "active_days": 21,
+          "positive_days": 9,
+          "negative_days": 12,
+          "daily_win_rate": 42.8571
+        },
+        {
+          "month": "2025-06",
+          "net_profit": -58.44,
+          "trades": 58,
+          "wins": 25,
+          "losses": 33,
+          "active_days": 21,
+          "positive_days": 8,
+          "negative_days": 13,
+          "daily_win_rate": 38.0952
+        },
+        {
+          "month": "2025-07",
+          "net_profit": 11.15,
+          "trades": 65,
+          "wins": 34,
+          "losses": 31,
+          "active_days": 23,
+          "positive_days": 10,
+          "negative_days": 13,
+          "daily_win_rate": 43.4783
+        },
+        {
+          "month": "2025-08",
+          "net_profit": -134.6,
+          "trades": 52,
+          "wins": 19,
+          "losses": 33,
+          "active_days": 21,
+          "positive_days": 6,
+          "negative_days": 15,
+          "daily_win_rate": 28.5714
+        },
+        {
+          "month": "2025-09",
+          "net_profit": 38.2,
+          "trades": 56,
+          "wins": 30,
+          "losses": 26,
+          "active_days": 22,
+          "positive_days": 12,
+          "negative_days": 10,
+          "daily_win_rate": 54.5455
+        },
+        {
+          "month": "2025-10",
+          "net_profit": -40.55,
+          "trades": 28,
+          "wins": 12,
+          "losses": 16,
+          "active_days": 15,
+          "positive_days": 6,
+          "negative_days": 9,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2025-11",
+          "net_profit": 24.11,
+          "trades": 29,
+          "wins": 16,
+          "losses": 13,
+          "active_days": 15,
+          "positive_days": 8,
+          "negative_days": 7,
+          "daily_win_rate": 53.3333
+        },
+        {
+          "month": "2025-12",
+          "net_profit": -92.4,
+          "trades": 40,
+          "wins": 15,
+          "losses": 25,
+          "active_days": 21,
+          "positive_days": 6,
+          "negative_days": 15,
+          "daily_win_rate": 28.5714
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "56bafe737f6be7715f92422496b87837b1d45bdf9ad5f67aa53077681c5f6eb7",
+          "deals_sha256": "772eef6387fa3bcca131a0a70f5afb459c2c2facc1dd4549e86d57ef4e29a2d9",
+          "journal_sha256": "d6d42e650b74a010fdd7ce9af5119ac52d2c4944dd35ca02b503d1d462b1ac54",
+          "events_sha256": "237d79456eef682011db8b5e1ce05ec1fe70606674b0dd66ac300a9f9a4a62f0",
+          "reconciliation_sha256": "cadc3febfd5fc942c5c4c222e59f5f1da67df0bf4dd2df77545d4393c38f4bd6",
+          "set_sha256": "397275ede8b5276157aa166c4504bf00d538f9db599e1a0cae8936b6d83f920a",
+          "config_sha256": "6b8b657a123391b3a7142db1739db4e14697abf16a4c8707a5657bac23a1aafc",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "9b1e1c58eed0594f9e7a78c3c5592c9614c64a2d2f70d7405dabc16df97d9691"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "be5f41dad84f6a98df249ba7af01f4e24fc39275a4ec2979fc1af732f06a67f9",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_20_ANNUAL_2026_20261223T010747Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_ANNUAL_3Y_2026_2025_2024_20261223",
+      "candidate_id": "M5H5Y_20",
+      "candidate_label": "M5H5Y_20",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2026-01-01",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_20",
+        "risk_pct": 0.1,
+        "config_sha256": "1fd7916cf32e92977eead252ecc709205070a2466d9005189bcea48a2a1600c1"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "5e8da7607a562624d4f31d60ece66e7206788978202d73db5b82d7dde573d744"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 101650085,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": 41.57,
+        "gross_profit_usd": 1110.15,
+        "gross_loss_usd": -1068.58,
+        "profit_factor": 1.0389,
+        "closed_operations": 270,
+        "winning_operations": 136,
+        "losing_operations": 134,
+        "operation_win_rate_pct": 50.3704,
+        "daily_win_rate_pct": 47.9769,
+        "traded_days": 173,
+        "positive_days": 83,
+        "negative_days": 90,
+        "max_balance_drawdown_pct": 1.27,
+        "max_equity_drawdown_pct": 1.3,
+        "max_balance_drawdown_usd": 127.16,
+        "max_equity_drawdown_usd": 130.42,
+        "recovery_factor": 0.32
+      },
+      "drawdown_marks": [],
+      "annual_results": [
+        {
+          "year": "2026",
+          "net_profit": 41.57
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2026-01",
+          "net_profit": -9.71,
+          "trades": 21,
+          "wins": 10,
+          "losses": 11,
+          "active_days": 16,
+          "positive_days": 7,
+          "negative_days": 9,
+          "daily_win_rate": 43.75
+        },
+        {
+          "month": "2026-02",
+          "net_profit": -35.81,
+          "trades": 17,
+          "wins": 7,
+          "losses": 10,
+          "active_days": 12,
+          "positive_days": 5,
+          "negative_days": 7,
+          "daily_win_rate": 41.6667
+        },
+        {
+          "month": "2026-03",
+          "net_profit": -0.97,
+          "trades": 8,
+          "wins": 4,
+          "losses": 4,
+          "active_days": 6,
+          "positive_days": 3,
+          "negative_days": 3,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2026-04",
+          "net_profit": 6.19,
+          "trades": 32,
+          "wins": 17,
+          "losses": 15,
+          "active_days": 17,
+          "positive_days": 7,
+          "negative_days": 10,
+          "daily_win_rate": 41.1765
+        },
+        {
+          "month": "2026-05",
+          "net_profit": -77.67,
+          "trades": 24,
+          "wins": 7,
+          "losses": 17,
+          "active_days": 15,
+          "positive_days": 3,
+          "negative_days": 12,
+          "daily_win_rate": 20.0
+        },
+        {
+          "month": "2026-06",
+          "net_profit": 86.28,
+          "trades": 33,
+          "wins": 21,
+          "losses": 12,
+          "active_days": 18,
+          "positive_days": 12,
+          "negative_days": 6,
+          "daily_win_rate": 66.6667
+        },
+        {
+          "month": "2026-07",
+          "net_profit": 9.6,
+          "trades": 32,
+          "wins": 16,
+          "losses": 16,
+          "active_days": 19,
+          "positive_days": 11,
+          "negative_days": 8,
+          "daily_win_rate": 57.8947
+        },
+        {
+          "month": "2026-08",
+          "net_profit": 13.48,
+          "trades": 22,
+          "wins": 11,
+          "losses": 11,
+          "active_days": 16,
+          "positive_days": 9,
+          "negative_days": 7,
+          "daily_win_rate": 56.25
+        },
+        {
+          "month": "2026-09",
+          "net_profit": 5.76,
+          "trades": 25,
+          "wins": 13,
+          "losses": 12,
+          "active_days": 16,
+          "positive_days": 7,
+          "negative_days": 9,
+          "daily_win_rate": 43.75
+        },
+        {
+          "month": "2026-10",
+          "net_profit": 12.86,
+          "trades": 27,
+          "wins": 14,
+          "losses": 13,
+          "active_days": 17,
+          "positive_days": 8,
+          "negative_days": 9,
+          "daily_win_rate": 47.0588
+        },
+        {
+          "month": "2026-11",
+          "net_profit": 15.84,
+          "trades": 17,
+          "wins": 9,
+          "losses": 8,
+          "active_days": 13,
+          "positive_days": 6,
+          "negative_days": 7,
+          "daily_win_rate": 46.1538
+        },
+        {
+          "month": "2026-12",
+          "net_profit": 15.72,
+          "trades": 12,
+          "wins": 7,
+          "losses": 5,
+          "active_days": 8,
+          "positive_days": 5,
+          "negative_days": 3,
+          "daily_win_rate": 62.5
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "4fc33e9c48def00dfa8a589f5c45c56e01b7cfe88710069d2a9d68087641ce5b",
+          "deals_sha256": "96654de60556a7b1b80737ddb983ea17c451373c57e2bb9ba575318c30ca76a5",
+          "journal_sha256": "f10f1fe9aff7b548d72be2ef947bb0b1105d6d5ca0aed7dbd861c7ef6373b4d4",
+          "events_sha256": "f4487550e5d83ff6eac0965eab7dffc0327aab38f782f9249bb926f2dfe5c4f4",
+          "reconciliation_sha256": "401745c94b2033782f0c6d92e50a726719334011e608666dd665aa438a4377eb",
+          "set_sha256": "397275ede8b5276157aa166c4504bf00d538f9db599e1a0cae8936b6d83f920a",
+          "config_sha256": "1fd7916cf32e92977eead252ecc709205070a2466d9005189bcea48a2a1600c1",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "5e8da7607a562624d4f31d60ece66e7206788978202d73db5b82d7dde573d744"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "eaf5d8c2515dc7451a4ea9cfeb4d02c26ff5f5732b2faa5f91ce98f3ac0d327f",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_01_RUN_20261222T200524Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_01",
+      "candidate_label": "M5H5Y_01",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_01",
+        "risk_pct": 0.1,
+        "config_sha256": "d0dad0c96c43f96bb6661940135087fe3656e8051cffc05895076a7c3662578d"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "6adf7de1abe79ca976c72fd37ec92bf320c67e1afa3057025982f3afb470bea1"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -451.42,
+        "gross_profit_usd": 957.07,
+        "gross_loss_usd": -1408.49,
+        "profit_factor": 0.6795,
+        "closed_operations": 267,
+        "winning_operations": 108,
+        "losing_operations": 159,
+        "operation_win_rate_pct": 40.4494,
+        "daily_win_rate_pct": 44.1176,
+        "traded_days": 102,
+        "positive_days": 45,
+        "negative_days": 57,
+        "max_balance_drawdown_pct": 5.06,
+        "max_equity_drawdown_pct": 5.06,
+        "max_balance_drawdown_usd": 509.01,
+        "max_equity_drawdown_usd": 509.01,
+        "recovery_factor": -0.89
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-06-20T06:26:06",
+          "peak_drawdown_pct": 5.063,
+          "operations_after_threshold": 35,
+          "result_after_threshold_usd": -110.31
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-07-07T05:37:29",
+          "peak_drawdown_pct": 5.063,
+          "operations_after_threshold": 7,
+          "result_after_threshold_usd": -8.88
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -451.42
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": -36.96,
+          "trades": 27,
+          "wins": 11,
+          "losses": 16,
+          "active_days": 8,
+          "positive_days": 3,
+          "negative_days": 5,
+          "daily_win_rate": 37.5
+        },
+        {
+          "month": "2022-03",
+          "net_profit": 18.98,
+          "trades": 63,
+          "wins": 33,
+          "losses": 30,
+          "active_days": 23,
+          "positive_days": 15,
+          "negative_days": 8,
+          "daily_win_rate": 65.2174
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -96.87,
+          "trades": 52,
+          "wins": 20,
+          "losses": 32,
+          "active_days": 20,
+          "positive_days": 9,
+          "negative_days": 11,
+          "daily_win_rate": 45.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -95.95,
+          "trades": 58,
+          "wins": 24,
+          "losses": 34,
+          "active_days": 22,
+          "positive_days": 9,
+          "negative_days": 13,
+          "daily_win_rate": 40.9091
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -187.15,
+          "trades": 51,
+          "wins": 15,
+          "losses": 36,
+          "active_days": 22,
+          "positive_days": 6,
+          "negative_days": 16,
+          "daily_win_rate": 27.2727
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -53.47,
+          "trades": 16,
+          "wins": 5,
+          "losses": 11,
+          "active_days": 7,
+          "positive_days": 3,
+          "negative_days": 4,
+          "daily_win_rate": 42.8571
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "319ac1d333c3abf2b1738d34d2149cfa714cb1faa6b8d285b9acc83431818de8",
+          "deals_sha256": "eb068df28e97b1b337f92f29e6830cb2241848030ae4d139d31ffd45d112801c",
+          "journal_sha256": "f9fdac3761fd202d32bd95049ee349bd14cc87cb494f55a4bf9b37e0c215250c",
+          "events_sha256": null,
+          "reconciliation_sha256": "6b679b416df11c69b515de12347867ccb778ac9185db26d2d029b5e73b76162d",
+          "set_sha256": "8cf78057d8cb6dec820629884a768834238d3421700a2edb963d9b176dcb9f4b",
+          "config_sha256": "d0dad0c96c43f96bb6661940135087fe3656e8051cffc05895076a7c3662578d",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "6adf7de1abe79ca976c72fd37ec92bf320c67e1afa3057025982f3afb470bea1"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "f49e554e0161390959550f88b0e019d5e2363d6253b1947a233cb430031d0b60",
+      "technical_eligible": false,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_02_RUN_20261222T211528Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_02",
+      "candidate_label": "M5H5Y_02",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_02",
+        "risk_pct": 0.1,
+        "config_sha256": "435cd1b03a3aa291bd1984630ecea40b7c58c40bc4b55bf09b99c8ef72a0edac"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "ac251202888e1e253846fe3b012659646753f64fa8d5bd0e956bb6b3a32995bb"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -496.14,
+        "gross_profit_usd": 1560.41,
+        "gross_loss_usd": -2056.55,
+        "profit_factor": 0.7588,
+        "closed_operations": 409,
+        "winning_operations": 181,
+        "losing_operations": 228,
+        "operation_win_rate_pct": 44.2543,
+        "daily_win_rate_pct": 24.0,
+        "traded_days": 50,
+        "positive_days": 12,
+        "negative_days": 38,
+        "max_balance_drawdown_pct": 5.05,
+        "max_equity_drawdown_pct": 5.05,
+        "max_balance_drawdown_usd": 505.32,
+        "max_equity_drawdown_usd": 505.32,
+        "recovery_factor": -0.98
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-04-12T08:22:39",
+          "peak_drawdown_pct": 5.049,
+          "operations_after_threshold": 89,
+          "result_after_threshold_usd": -110.93
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-04-28T04:16:53",
+          "peak_drawdown_pct": 5.049,
+          "operations_after_threshold": 3,
+          "result_after_threshold_usd": -8.46
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -496.14
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": -165.29,
+          "trades": 57,
+          "wins": 21,
+          "losses": 36,
+          "active_days": 8,
+          "positive_days": 0,
+          "negative_days": 8,
+          "daily_win_rate": 0.0
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -81.0,
+          "trades": 202,
+          "wins": 99,
+          "losses": 103,
+          "active_days": 23,
+          "positive_days": 7,
+          "negative_days": 16,
+          "daily_win_rate": 30.4348
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -249.85,
+          "trades": 150,
+          "wins": 61,
+          "losses": 89,
+          "active_days": 19,
+          "positive_days": 5,
+          "negative_days": 14,
+          "daily_win_rate": 26.3158
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "229a40465c2efd36f4254f93c31507ed09c13fa428de1988c17051104baaba06",
+          "deals_sha256": "81c489e17c2ad8f832020f8ab78d0281fc3208a2d0f72b7301441e567d423c52",
+          "journal_sha256": "05e4ee1f5e93be0d76e0ee7d0df33e6159551e85f34a43355fa7a3426b5c5c86",
+          "events_sha256": "fa081347dd927a4bc23e0eb3aafe8ed06b283ac4aff1b6ef2ed17b24ff7621cb",
+          "reconciliation_sha256": "f190cb86a992ed26649f9b49d6dddf61a36fc521edb4eb45cd11d67bc385f0c5",
+          "set_sha256": "e72224ffe79226ffb709721e6057b75ec75b260dd878114ee505ad4638221ae5",
+          "config_sha256": "435cd1b03a3aa291bd1984630ecea40b7c58c40bc4b55bf09b99c8ef72a0edac",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "ac251202888e1e253846fe3b012659646753f64fa8d5bd0e956bb6b3a32995bb"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "7ac8e30cea132bc34a46dec89e83351a56487555ee2cf1d33a19c17f6e33ebb0",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_03_RUN_20261222T231311Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_03",
+      "candidate_label": "M5H5Y_03",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_03",
+        "risk_pct": 0.1,
+        "config_sha256": "7730ba0da110fea04334524bc7a626a8083896640eb3ef9f080509407444886c"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "d0568a51e1206ab37c9c11f8562e34f3b70e3334d53c7811dace1a7e4113fcc3"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -467.04,
+        "gross_profit_usd": 1737.78,
+        "gross_loss_usd": -2204.82,
+        "profit_factor": 0.7882,
+        "closed_operations": 449,
+        "winning_operations": 203,
+        "losing_operations": 246,
+        "operation_win_rate_pct": 45.2116,
+        "daily_win_rate_pct": 34.4262,
+        "traded_days": 61,
+        "positive_days": 21,
+        "negative_days": 40,
+        "max_balance_drawdown_pct": 5.01,
+        "max_equity_drawdown_pct": 5.03,
+        "max_balance_drawdown_usd": 502.56,
+        "max_equity_drawdown_usd": 505.38,
+        "recovery_factor": -0.92
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-04-25T03:30:16",
+          "peak_drawdown_pct": 5.049,
+          "operations_after_threshold": 109,
+          "result_after_threshold_usd": -107.65
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-05-13T01:50:00",
+          "peak_drawdown_pct": 5.049,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -4.95
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -467.04
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": -84.15,
+          "trades": 69,
+          "wins": 32,
+          "losses": 37,
+          "active_days": 8,
+          "positive_days": 2,
+          "negative_days": 6,
+          "daily_win_rate": 25.0
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -65.64,
+          "trades": 167,
+          "wins": 82,
+          "losses": 85,
+          "active_days": 23,
+          "positive_days": 10,
+          "negative_days": 13,
+          "daily_win_rate": 43.4783
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -176.34,
+          "trades": 152,
+          "wins": 66,
+          "losses": 86,
+          "active_days": 20,
+          "positive_days": 7,
+          "negative_days": 13,
+          "daily_win_rate": 35.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -140.91,
+          "trades": 61,
+          "wins": 23,
+          "losses": 38,
+          "active_days": 10,
+          "positive_days": 2,
+          "negative_days": 8,
+          "daily_win_rate": 20.0
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "f4c92adec27d43e877f1b3a6ce4563508f1f2e019b66743b9e552bcaa8b316a2",
+          "deals_sha256": "10b1e07a1a8aa4fbbd5c18e11af251c27a3b690157ba908154d385a92a9ac5f7",
+          "journal_sha256": "2c8ef277e1c3b19b3d475f484d1f88497178a3dad0de0e3bb2b800ce794fc314",
+          "events_sha256": "44082fb5008058aee285c4e6738478cef0417d7b2e9e96c4867cafe711a6e436",
+          "reconciliation_sha256": "116d8d3961ce5e713538dc73c51f56b544ce2ae01407e6df37fc2960fb50dd15",
+          "set_sha256": "8ac70e2b5934fc90c49f33f22b9c6790eaa2dbc01840f774f462ad96b62fa69a",
+          "config_sha256": "7730ba0da110fea04334524bc7a626a8083896640eb3ef9f080509407444886c",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "d0568a51e1206ab37c9c11f8562e34f3b70e3334d53c7811dace1a7e4113fcc3"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "ee907a51c4b92f8e51498100adac3dd9a67a0c6165724ed645301e4aab1e407b",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_04_RUN_20261222T232554Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_04",
+      "candidate_label": "M5H5Y_04",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_04",
+        "risk_pct": 0.1,
+        "config_sha256": "442adbf89aa921e6746dcdde455a6f81aa9db7a8f3d257fdcc0ed0e62dec3dbb"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "d6cccfa1d0a95c123880c4c6a9b8351ca8d0d96bb87dc987eb88034a0d53a976"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -419.18,
+        "gross_profit_usd": 1686.06,
+        "gross_loss_usd": -2105.24,
+        "profit_factor": 0.8009,
+        "closed_operations": 442,
+        "winning_operations": 196,
+        "losing_operations": 246,
+        "operation_win_rate_pct": 44.3439,
+        "daily_win_rate_pct": 32.4324,
+        "traded_days": 74,
+        "positive_days": 24,
+        "negative_days": 50,
+        "max_balance_drawdown_pct": 4.99,
+        "max_equity_drawdown_pct": 5.04,
+        "max_balance_drawdown_usd": 503.46,
+        "max_equity_drawdown_usd": 508.3,
+        "recovery_factor": -0.82
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-05-23T16:43:32",
+          "peak_drawdown_pct": 5.04,
+          "operations_after_threshold": 36,
+          "result_after_threshold_usd": -111.37
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-06-01T12:41:00",
+          "peak_drawdown_pct": 5.04,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -9.54
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -419.18
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": -6.49,
+          "trades": 50,
+          "wins": 24,
+          "losses": 26,
+          "active_days": 8,
+          "positive_days": 3,
+          "negative_days": 5,
+          "daily_win_rate": 37.5
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -44.67,
+          "trades": 149,
+          "wins": 72,
+          "losses": 77,
+          "active_days": 23,
+          "positive_days": 10,
+          "negative_days": 13,
+          "daily_win_rate": 43.4783
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -126.34,
+          "trades": 123,
+          "wins": 53,
+          "losses": 70,
+          "active_days": 20,
+          "positive_days": 6,
+          "negative_days": 14,
+          "daily_win_rate": 30.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -205.04,
+          "trades": 114,
+          "wins": 46,
+          "losses": 68,
+          "active_days": 22,
+          "positive_days": 5,
+          "negative_days": 17,
+          "daily_win_rate": 22.7273
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -36.64,
+          "trades": 6,
+          "wins": 1,
+          "losses": 5,
+          "active_days": 1,
+          "positive_days": 0,
+          "negative_days": 1,
+          "daily_win_rate": 0.0
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "d21454974d29dbaa79795fbfc82c997ecdf85e9a9665b5a6bd9e89da8da9515d",
+          "deals_sha256": "58687710eb1012801a067ea55d4327ea7c58dc07f2d98c8b98409c2e4dd020d4",
+          "journal_sha256": "0c233fcc794cc3d7e6023dc24adef29c7195895c3452ee573b6078b153d5162a",
+          "events_sha256": "b336dfe3de1a814a731c3cc65b9cbb59d3ee85967b834b18c98ebabce013dc77",
+          "reconciliation_sha256": "bf2f152177dea9371f5daa4a94a8a0bf013719a11a2a00d84013dea65a196ea8",
+          "set_sha256": "695f424348b97aa5bdfc74b6bfdcbd697e070df2dcd4faa652f58efc622839d4",
+          "config_sha256": "442adbf89aa921e6746dcdde455a6f81aa9db7a8f3d257fdcc0ed0e62dec3dbb",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "d6cccfa1d0a95c123880c4c6a9b8351ca8d0d96bb87dc987eb88034a0d53a976"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "0f9daef629b52f940e7706f676e96e8a8f3f687cec806719975b97d208dc3560",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_05_RUN_20261222T233201Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_05",
+      "candidate_label": "M5H5Y_05",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_05",
+        "risk_pct": 0.1,
+        "config_sha256": "e8115f56e09c5ea523422cd99cd6bc95bfee28a00d63b7c1c040b0c7819ac430"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "b12a406a94de3c84162f7712aa5e6047087b00cf885453f103b424d2845c4c54"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -442.1,
+        "gross_profit_usd": 838.88,
+        "gross_loss_usd": -1280.98,
+        "profit_factor": 0.6549,
+        "closed_operations": 228,
+        "winning_operations": 94,
+        "losing_operations": 134,
+        "operation_win_rate_pct": 41.2281,
+        "daily_win_rate_pct": 42.4419,
+        "traded_days": 172,
+        "positive_days": 73,
+        "negative_days": 99,
+        "max_balance_drawdown_pct": 5.01,
+        "max_equity_drawdown_pct": 5.03,
+        "max_balance_drawdown_usd": 503.78,
+        "max_equity_drawdown_usd": 506.35,
+        "recovery_factor": -0.87
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2023-01-17T23:40:39",
+          "peak_drawdown_pct": 5.034,
+          "operations_after_threshold": 46,
+          "result_after_threshold_usd": -103.38
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2023-04-17T23:28:38",
+          "peak_drawdown_pct": 5.034,
+          "operations_after_threshold": 3,
+          "result_after_threshold_usd": -5.41
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -292.59
+        },
+        {
+          "year": "2023",
+          "net_profit": -149.51
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 51.46,
+          "trades": 6,
+          "wins": 6,
+          "losses": 0,
+          "active_days": 6,
+          "positive_days": 6,
+          "negative_days": 0,
+          "daily_win_rate": 100.0
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -17.87,
+          "trades": 24,
+          "wins": 11,
+          "losses": 13,
+          "active_days": 15,
+          "positive_days": 7,
+          "negative_days": 8,
+          "daily_win_rate": 46.6667
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -94.1,
+          "trades": 14,
+          "wins": 2,
+          "losses": 12,
+          "active_days": 10,
+          "positive_days": 2,
+          "negative_days": 8,
+          "daily_win_rate": 20.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": 35.56,
+          "trades": 19,
+          "wins": 12,
+          "losses": 7,
+          "active_days": 13,
+          "positive_days": 9,
+          "negative_days": 4,
+          "daily_win_rate": 69.2308
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -43.31,
+          "trades": 17,
+          "wins": 7,
+          "losses": 10,
+          "active_days": 13,
+          "positive_days": 5,
+          "negative_days": 8,
+          "daily_win_rate": 38.4615
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -57.41,
+          "trades": 25,
+          "wins": 10,
+          "losses": 15,
+          "active_days": 16,
+          "positive_days": 8,
+          "negative_days": 8,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -90.89,
+          "trades": 20,
+          "wins": 7,
+          "losses": 13,
+          "active_days": 14,
+          "positive_days": 4,
+          "negative_days": 10,
+          "daily_win_rate": 28.5714
+        },
+        {
+          "month": "2022-09",
+          "net_profit": 8.14,
+          "trades": 16,
+          "wins": 8,
+          "losses": 8,
+          "active_days": 15,
+          "positive_days": 8,
+          "negative_days": 7,
+          "daily_win_rate": 53.3333
+        },
+        {
+          "month": "2022-10",
+          "net_profit": -0.72,
+          "trades": 11,
+          "wins": 6,
+          "losses": 5,
+          "active_days": 11,
+          "positive_days": 6,
+          "negative_days": 5,
+          "daily_win_rate": 54.5455
+        },
+        {
+          "month": "2022-11",
+          "net_profit": -6.57,
+          "trades": 13,
+          "wins": 6,
+          "losses": 7,
+          "active_days": 11,
+          "positive_days": 5,
+          "negative_days": 6,
+          "daily_win_rate": 45.4545
+        },
+        {
+          "month": "2022-12",
+          "net_profit": -76.88,
+          "trades": 9,
+          "wins": 2,
+          "losses": 7,
+          "active_days": 8,
+          "positive_days": 2,
+          "negative_days": 6,
+          "daily_win_rate": 25.0
+        },
+        {
+          "month": "2023-01",
+          "net_profit": -80.44,
+          "trades": 16,
+          "wins": 4,
+          "losses": 12,
+          "active_days": 11,
+          "positive_days": 1,
+          "negative_days": 10,
+          "daily_win_rate": 9.0909
+        },
+        {
+          "month": "2023-02",
+          "net_profit": -25.18,
+          "trades": 14,
+          "wins": 5,
+          "losses": 9,
+          "active_days": 10,
+          "positive_days": 3,
+          "negative_days": 7,
+          "daily_win_rate": 30.0
+        },
+        {
+          "month": "2023-03",
+          "net_profit": -6.74,
+          "trades": 16,
+          "wins": 6,
+          "losses": 10,
+          "active_days": 11,
+          "positive_days": 5,
+          "negative_days": 6,
+          "daily_win_rate": 45.4545
+        },
+        {
+          "month": "2023-04",
+          "net_profit": -37.15,
+          "trades": 8,
+          "wins": 2,
+          "losses": 6,
+          "active_days": 8,
+          "positive_days": 2,
+          "negative_days": 6,
+          "daily_win_rate": 25.0
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "ec09aed0f108f0511c471abb4589d1e9ec2d3378d6f4fa40807b37dd195c8247",
+          "deals_sha256": "d1a76093413944c5f8c2d1702391e964f141451b6e87715d9b20349123abec9c",
+          "journal_sha256": "2e252eac03214964c913a1a1dc5dd6a05dcbcb8465ac436a71a7d65d4e1ef10d",
+          "events_sha256": "a3430baba14d0ad0850fb78a8d56ee714d6a61914e6df8b1f93aa66241c45f92",
+          "reconciliation_sha256": "a3a7f94248cc5336884278a2bdbe745d79a69b133c6f9ad499cbaea7640a33c7",
+          "set_sha256": "049f7616eedb9fed4ec0e81bf215fe938ba4310b05e21bd3da6051a46de3bead",
+          "config_sha256": "e8115f56e09c5ea523422cd99cd6bc95bfee28a00d63b7c1c040b0c7819ac430",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "b12a406a94de3c84162f7712aa5e6047087b00cf885453f103b424d2845c4c54"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "e744b64b917a978bd50477df25a111f03f491d82725457f1bee34c02bfa18f37",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_06_RUN_20261222T233745Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_06",
+      "candidate_label": "M5H5Y_06",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_06",
+        "risk_pct": 0.1,
+        "config_sha256": "e7296343746e1b68d8316890277b2a884d3d226ddc9064ec4c99634eeb19ef06"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "8f734d63ee316416ad1d398515de949b6f75d8e5d6038f023ad3a74800f278e2"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -472.39,
+        "gross_profit_usd": 865.85,
+        "gross_loss_usd": -1338.24,
+        "profit_factor": 0.647,
+        "closed_operations": 263,
+        "winning_operations": 104,
+        "losing_operations": 159,
+        "operation_win_rate_pct": 39.5437,
+        "daily_win_rate_pct": 33.5938,
+        "traded_days": 128,
+        "positive_days": 43,
+        "negative_days": 84,
+        "max_balance_drawdown_pct": 4.93,
+        "max_equity_drawdown_pct": 5.0,
+        "max_balance_drawdown_usd": 493.72,
+        "max_equity_drawdown_usd": 501.24,
+        "recovery_factor": -0.94
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-08-05T16:29:14",
+          "peak_drawdown_pct": 5.006,
+          "operations_after_threshold": 31,
+          "result_after_threshold_usd": -104.95
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-08-25T14:10:38",
+          "peak_drawdown_pct": 5.006,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -9.05
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -472.39
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": -12.26,
+          "trades": 10,
+          "wins": 4,
+          "losses": 6,
+          "active_days": 6,
+          "positive_days": 2,
+          "negative_days": 4,
+          "daily_win_rate": 33.3333
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -64.94,
+          "trades": 36,
+          "wins": 14,
+          "losses": 22,
+          "active_days": 20,
+          "positive_days": 6,
+          "negative_days": 14,
+          "daily_win_rate": 30.0
+        },
+        {
+          "month": "2022-04",
+          "net_profit": 3.91,
+          "trades": 45,
+          "wins": 22,
+          "losses": 23,
+          "active_days": 20,
+          "positive_days": 11,
+          "negative_days": 9,
+          "daily_win_rate": 55.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -67.62,
+          "trades": 42,
+          "wins": 18,
+          "losses": 24,
+          "active_days": 22,
+          "positive_days": 8,
+          "negative_days": 14,
+          "daily_win_rate": 36.3636
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -87.45,
+          "trades": 45,
+          "wins": 18,
+          "losses": 27,
+          "active_days": 20,
+          "positive_days": 5,
+          "negative_days": 15,
+          "daily_win_rate": 25.0
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -102.93,
+          "trades": 47,
+          "wins": 17,
+          "losses": 30,
+          "active_days": 21,
+          "positive_days": 9,
+          "negative_days": 12,
+          "daily_win_rate": 42.8571
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -141.1,
+          "trades": 38,
+          "wins": 11,
+          "losses": 27,
+          "active_days": 19,
+          "positive_days": 3,
+          "negative_days": 16,
+          "daily_win_rate": 15.7895
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "4e62f8352f66603c72c6ec7790ef1aef7b2586642babf74938f61ef8937bce6f",
+          "deals_sha256": "40c087faaf65dceddfba88bda775afbc523995d4adfa1a4487b6c043ffa57747",
+          "journal_sha256": "e26d2daa1883f46967dc3bb8bd2350db6cc7089c7f7ecf633932f2f266f8baca",
+          "events_sha256": "d59c13d2c3864f896433a20aa30e0affab4f5d268caefa6139dc564903edd51b",
+          "reconciliation_sha256": "e16663d67512d3d3a52238a7c57c1c7d9246a45c1152301d6c0a7ad8920ce3fc",
+          "set_sha256": "e66f4cbeba7f773cad9796b1ddf92e3c97a99282796e24d1285dc1a48139009a",
+          "config_sha256": "e7296343746e1b68d8316890277b2a884d3d226ddc9064ec4c99634eeb19ef06",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "8f734d63ee316416ad1d398515de949b6f75d8e5d6038f023ad3a74800f278e2"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "165d633016255742867e5a3805d8740f63853f4f688b9a06b481aec583a3e890",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_07_RUN_20261222T234333Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_07",
+      "candidate_label": "M5H5Y_07",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_07",
+        "risk_pct": 0.1,
+        "config_sha256": "a39dde2d97638d24411b785e58acaad484b9411bef326e6d3853eff6edfa6eaa"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "f9b64882ac323df7ca0ead0c71c738326460e20bfb5f879e1746048acd2cd483"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -485.57,
+        "gross_profit_usd": 1960.0,
+        "gross_loss_usd": -2445.57,
+        "profit_factor": 0.8014,
+        "closed_operations": 514,
+        "winning_operations": 229,
+        "losing_operations": 285,
+        "operation_win_rate_pct": 44.5525,
+        "daily_win_rate_pct": 44.2509,
+        "traded_days": 287,
+        "positive_days": 127,
+        "negative_days": 160,
+        "max_balance_drawdown_pct": 4.96,
+        "max_equity_drawdown_pct": 5.02,
+        "max_balance_drawdown_usd": 496.57,
+        "max_equity_drawdown_usd": 502.9,
+        "recovery_factor": -0.97
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-06-27T11:28:17",
+          "peak_drawdown_pct": 5.04,
+          "operations_after_threshold": 350,
+          "result_after_threshold_usd": -111.96
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-08-11T10:15:12",
+          "peak_drawdown_pct": 5.04,
+          "operations_after_threshold": 296,
+          "result_after_threshold_usd": -7.2
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -435.43
+        },
+        {
+          "year": "2023",
+          "net_profit": -50.14
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": -20.05,
+          "trades": 12,
+          "wins": 5,
+          "losses": 7,
+          "active_days": 7,
+          "positive_days": 2,
+          "negative_days": 5,
+          "daily_win_rate": 28.5714
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -35.0,
+          "trades": 38,
+          "wins": 17,
+          "losses": 21,
+          "active_days": 23,
+          "positive_days": 11,
+          "negative_days": 12,
+          "daily_win_rate": 47.8261
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -53.65,
+          "trades": 34,
+          "wins": 14,
+          "losses": 20,
+          "active_days": 19,
+          "positive_days": 6,
+          "negative_days": 13,
+          "daily_win_rate": 31.5789
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -123.26,
+          "trades": 40,
+          "wins": 13,
+          "losses": 27,
+          "active_days": 22,
+          "positive_days": 6,
+          "negative_days": 16,
+          "daily_win_rate": 27.2727
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -198.11,
+          "trades": 48,
+          "wins": 13,
+          "losses": 35,
+          "active_days": 22,
+          "positive_days": 4,
+          "negative_days": 18,
+          "daily_win_rate": 18.1818
+        },
+        {
+          "month": "2022-07",
+          "net_profit": 12.11,
+          "trades": 31,
+          "wins": 16,
+          "losses": 15,
+          "active_days": 19,
+          "positive_days": 11,
+          "negative_days": 8,
+          "daily_win_rate": 57.8947
+        },
+        {
+          "month": "2022-08",
+          "net_profit": 8.07,
+          "trades": 41,
+          "wins": 21,
+          "losses": 20,
+          "active_days": 23,
+          "positive_days": 13,
+          "negative_days": 10,
+          "daily_win_rate": 56.5217
+        },
+        {
+          "month": "2022-09",
+          "net_profit": 92.9,
+          "trades": 40,
+          "wins": 25,
+          "losses": 15,
+          "active_days": 22,
+          "positive_days": 14,
+          "negative_days": 8,
+          "daily_win_rate": 63.6364
+        },
+        {
+          "month": "2022-10",
+          "net_profit": -84.61,
+          "trades": 39,
+          "wins": 15,
+          "losses": 24,
+          "active_days": 21,
+          "positive_days": 10,
+          "negative_days": 11,
+          "daily_win_rate": 47.619
+        },
+        {
+          "month": "2022-11",
+          "net_profit": 14.94,
+          "trades": 36,
+          "wins": 19,
+          "losses": 17,
+          "active_days": 22,
+          "positive_days": 11,
+          "negative_days": 11,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2022-12",
+          "net_profit": -48.77,
+          "trades": 36,
+          "wins": 15,
+          "losses": 21,
+          "active_days": 21,
+          "positive_days": 9,
+          "negative_days": 12,
+          "daily_win_rate": 42.8571
+        },
+        {
+          "month": "2023-01",
+          "net_profit": 70.25,
+          "trades": 40,
+          "wins": 24,
+          "losses": 16,
+          "active_days": 20,
+          "positive_days": 13,
+          "negative_days": 7,
+          "daily_win_rate": 65.0
+        },
+        {
+          "month": "2023-02",
+          "net_profit": -54.97,
+          "trades": 36,
+          "wins": 14,
+          "losses": 22,
+          "active_days": 20,
+          "positive_days": 8,
+          "negative_days": 12,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2023-03",
+          "net_profit": -39.65,
+          "trades": 36,
+          "wins": 16,
+          "losses": 20,
+          "active_days": 22,
+          "positive_days": 9,
+          "negative_days": 13,
+          "daily_win_rate": 40.9091
+        },
+        {
+          "month": "2023-04",
+          "net_profit": -25.77,
+          "trades": 7,
+          "wins": 2,
+          "losses": 5,
+          "active_days": 4,
+          "positive_days": 0,
+          "negative_days": 4,
+          "daily_win_rate": 0.0
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "135bc1d54cf3fc7f3e4c5bfe0fedaa5196099896f7b3e67fc3eeee10fe1e3c64",
+          "deals_sha256": "440be8b9f007e21b08d83fd12f75d3023843171819b0a82a0064c37dbcb6a963",
+          "journal_sha256": "9a5c1238cec2639a822e06cc35c0ec27d28ce8f808c92a8be7ef04fdfe2c67b4",
+          "events_sha256": "4bfe13019b24e882d52f93c87853c16c2257cb2a3f9cb2827b8d43439a1f5de8",
+          "reconciliation_sha256": "1e0a7e1332097efa2103dabf9c204d119ecb8994153f6d896c2a464c74ecf7fd",
+          "set_sha256": "f259e023bb23c33195a1c3a7ff1199c2106971667accd0043880f271332758c7",
+          "config_sha256": "a39dde2d97638d24411b785e58acaad484b9411bef326e6d3853eff6edfa6eaa",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "f9b64882ac323df7ca0ead0c71c738326460e20bfb5f879e1746048acd2cd483"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "9db87a7eae573171707edc5b7c2f5efab7fae4c52404e7dc6823d46e95e10010",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_08_RUN_20261222T234924Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_08",
+      "candidate_label": "M5H5Y_08",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_08",
+        "risk_pct": 0.1,
+        "config_sha256": "f1568590c9a0572db778596d8d69f16b40e079ca7326d3107d5e4b4349966fe5"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "69bf8b59cf10b8f93a02b339d1864f85d380e4b46f8b6a801b3d6637839911b3"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -442.9,
+        "gross_profit_usd": 768.2,
+        "gross_loss_usd": -1211.1,
+        "profit_factor": 0.6343,
+        "closed_operations": 226,
+        "winning_operations": 88,
+        "losing_operations": 138,
+        "operation_win_rate_pct": 38.9381,
+        "daily_win_rate_pct": 32.9787,
+        "traded_days": 94,
+        "positive_days": 31,
+        "negative_days": 63,
+        "max_balance_drawdown_pct": 5.05,
+        "max_equity_drawdown_pct": 5.05,
+        "max_balance_drawdown_usd": 507.98,
+        "max_equity_drawdown_usd": 507.98,
+        "recovery_factor": -0.87
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-06-20T11:00:33",
+          "peak_drawdown_pct": 5.048,
+          "operations_after_threshold": 16,
+          "result_after_threshold_usd": -108.23
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-06-29T08:18:41",
+          "peak_drawdown_pct": 5.048,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -8.88
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -442.9
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": -9.62,
+          "trades": 17,
+          "wins": 8,
+          "losses": 9,
+          "active_days": 8,
+          "positive_days": 3,
+          "negative_days": 5,
+          "daily_win_rate": 37.5
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -11.19,
+          "trades": 55,
+          "wins": 27,
+          "losses": 28,
+          "active_days": 23,
+          "positive_days": 13,
+          "negative_days": 10,
+          "daily_win_rate": 56.5217
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -19.88,
+          "trades": 49,
+          "wins": 23,
+          "losses": 26,
+          "active_days": 20,
+          "positive_days": 8,
+          "negative_days": 12,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -201.6,
+          "trades": 54,
+          "wins": 16,
+          "losses": 38,
+          "active_days": 22,
+          "positive_days": 4,
+          "negative_days": 18,
+          "daily_win_rate": 18.1818
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -200.61,
+          "trades": 51,
+          "wins": 14,
+          "losses": 37,
+          "active_days": 21,
+          "positive_days": 3,
+          "negative_days": 18,
+          "daily_win_rate": 14.2857
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "5e0f9db8941a503c6a81b837d7c75ed89eaba88f9ae87eb988b8c07646497088",
+          "deals_sha256": "fcdb44b043ec80a314497ebd44b5859b97acf0fcc91c6e07694c2ed4a09d3133",
+          "journal_sha256": "aaea380c9fc4a24e5732c07401f3381a2e018bb143eedd0e0978662a09fe582e",
+          "events_sha256": "c31e94ab61f0b86109c171316a57af6132512b570cbae3ec13293563fd63cbc2",
+          "reconciliation_sha256": "dce3cd83f6e5b48cc757f626246dd538af687647ab517a8bd01332686cbea03a",
+          "set_sha256": "33842323c205c4fab73cca5a63bf256f3464eb274b6f2ef76e36d2f83e1479de",
+          "config_sha256": "f1568590c9a0572db778596d8d69f16b40e079ca7326d3107d5e4b4349966fe5",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "69bf8b59cf10b8f93a02b339d1864f85d380e4b46f8b6a801b3d6637839911b3"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "a0aa914e80ef611c06c34f6e50e6de72bc944d43f3a233b4d1909ca447176604",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_09_RUN_20261222T235509Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_09",
+      "candidate_label": "M5H5Y_09",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_09",
+        "risk_pct": 0.1,
+        "config_sha256": "d6c26a8b6b20e8ca446e77a1b0a7f3a60ecd7f0b45785924c9da2562312915ce"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "15e3600cd1534aa61e49a9065f38b516a5527f979cd6e5f5aca62a6937dc6c01"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -483.58,
+        "gross_profit_usd": 733.21,
+        "gross_loss_usd": -1216.79,
+        "profit_factor": 0.6026,
+        "closed_operations": 229,
+        "winning_operations": 86,
+        "losing_operations": 143,
+        "operation_win_rate_pct": 37.5546,
+        "daily_win_rate_pct": 33.3333,
+        "traded_days": 138,
+        "positive_days": 46,
+        "negative_days": 92,
+        "max_balance_drawdown_pct": 5.04,
+        "max_equity_drawdown_pct": 5.04,
+        "max_balance_drawdown_usd": 504.91,
+        "max_equity_drawdown_usd": 504.91,
+        "recovery_factor": -0.96
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-08-18T15:13:30",
+          "peak_drawdown_pct": 5.038,
+          "operations_after_threshold": 30,
+          "result_after_threshold_usd": -109.74
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-09-14T14:41:11",
+          "peak_drawdown_pct": 5.038,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -9.52
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -483.58
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 8.12,
+          "trades": 8,
+          "wins": 4,
+          "losses": 4,
+          "active_days": 6,
+          "positive_days": 3,
+          "negative_days": 3,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -78.38,
+          "trades": 26,
+          "wins": 8,
+          "losses": 18,
+          "active_days": 18,
+          "positive_days": 5,
+          "negative_days": 13,
+          "daily_win_rate": 27.7778
+        },
+        {
+          "month": "2022-04",
+          "net_profit": 26.36,
+          "trades": 35,
+          "wins": 18,
+          "losses": 17,
+          "active_days": 19,
+          "positive_days": 9,
+          "negative_days": 10,
+          "daily_win_rate": 47.3684
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -84.62,
+          "trades": 34,
+          "wins": 13,
+          "losses": 21,
+          "active_days": 22,
+          "positive_days": 8,
+          "negative_days": 14,
+          "daily_win_rate": 36.3636
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -82.11,
+          "trades": 40,
+          "wins": 16,
+          "losses": 24,
+          "active_days": 20,
+          "positive_days": 5,
+          "negative_days": 15,
+          "daily_win_rate": 25.0
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -99.18,
+          "trades": 35,
+          "wins": 11,
+          "losses": 24,
+          "active_days": 21,
+          "positive_days": 7,
+          "negative_days": 14,
+          "daily_win_rate": 33.3333
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -136.55,
+          "trades": 39,
+          "wins": 12,
+          "losses": 27,
+          "active_days": 23,
+          "positive_days": 5,
+          "negative_days": 18,
+          "daily_win_rate": 21.7391
+        },
+        {
+          "month": "2022-09",
+          "net_profit": -37.22,
+          "trades": 12,
+          "wins": 4,
+          "losses": 8,
+          "active_days": 9,
+          "positive_days": 4,
+          "negative_days": 5,
+          "daily_win_rate": 44.4444
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "067a6242471e74fcb3d1ce62af6a0acc668c7aadd37732f78133ee1c688face3",
+          "deals_sha256": "6bfbca8fb8f1af4db50bba7e64738185718b163560649b549941e05c5acae7c6",
+          "journal_sha256": "b0213f42904c50dcc738d6278159d27b61ec10552957dda2a32cd97693f5522b",
+          "events_sha256": "db5f8228c063127fd08fa450c14ef87123473a229ae6bc465429d2842acaf3ea",
+          "reconciliation_sha256": "3e1c7c97b9aa6a4d95c543226811e01cfddcf9dcde9d4d80d8be8fc6f07488dd",
+          "set_sha256": "d6d355bb7490378996c1a48909d2dbb8d5d4c3bbed275e0c1c39e36be0ff7f9e",
+          "config_sha256": "d6c26a8b6b20e8ca446e77a1b0a7f3a60ecd7f0b45785924c9da2562312915ce",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "15e3600cd1534aa61e49a9065f38b516a5527f979cd6e5f5aca62a6937dc6c01"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "2ad75e93a206396fbfa9976d594cb67687af6dd34c2451a11e4c4452372755ae",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_10_RUN_20261223T000054Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_10",
+      "candidate_label": "M5H5Y_10",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_10",
+        "risk_pct": 0.1,
+        "config_sha256": "5c37434b9155df860e6384d6f9481b1eee4131b724ca5f77f6e4ada6fc0bf15e"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "700e960af95478d07bdff51635541414b709b3893157e475464fe1c6305cc9cb"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -461.43,
+        "gross_profit_usd": 1094.37,
+        "gross_loss_usd": -1555.8,
+        "profit_factor": 0.7034,
+        "closed_operations": 248,
+        "winning_operations": 63,
+        "losing_operations": 185,
+        "operation_win_rate_pct": 25.4032,
+        "daily_win_rate_pct": 36.1702,
+        "traded_days": 94,
+        "positive_days": 34,
+        "negative_days": 60,
+        "max_balance_drawdown_pct": 5.05,
+        "max_equity_drawdown_pct": 5.05,
+        "max_balance_drawdown_usd": 507.18,
+        "max_equity_drawdown_usd": 507.5,
+        "recovery_factor": -0.91
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-05-18T13:11:57",
+          "peak_drawdown_pct": 5.058,
+          "operations_after_threshold": 85,
+          "result_after_threshold_usd": -111.03
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-06-24T14:00:07",
+          "peak_drawdown_pct": 5.058,
+          "operations_after_threshold": 19,
+          "result_after_threshold_usd": -7.71
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -461.43
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": -13.19,
+          "trades": 19,
+          "wins": 6,
+          "losses": 13,
+          "active_days": 7,
+          "positive_days": 3,
+          "negative_days": 4,
+          "daily_win_rate": 42.8571
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -194.52,
+          "trades": 60,
+          "wins": 11,
+          "losses": 49,
+          "active_days": 23,
+          "positive_days": 6,
+          "negative_days": 17,
+          "daily_win_rate": 26.087
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -102.66,
+          "trades": 58,
+          "wins": 15,
+          "losses": 43,
+          "active_days": 20,
+          "positive_days": 9,
+          "negative_days": 11,
+          "daily_win_rate": 45.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -68.16,
+          "trades": 51,
+          "wins": 14,
+          "losses": 37,
+          "active_days": 22,
+          "positive_days": 9,
+          "negative_days": 13,
+          "daily_win_rate": 40.9091
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -57.48,
+          "trades": 54,
+          "wins": 16,
+          "losses": 38,
+          "active_days": 20,
+          "positive_days": 7,
+          "negative_days": 13,
+          "daily_win_rate": 35.0
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -25.42,
+          "trades": 6,
+          "wins": 1,
+          "losses": 5,
+          "active_days": 2,
+          "positive_days": 0,
+          "negative_days": 2,
+          "daily_win_rate": 0.0
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "9927d3bd04ca7d548880a3e672827c08634b7f59ffe22fcd93ee84a75e53d286",
+          "deals_sha256": "ccbfe744b241960f8c801433f8ccd3330676d5d8d99667f01aaa3ef5d2c98404",
+          "journal_sha256": "cbd698acd17f17f2ff2185dd08d17acfd255092719ff9272195d91fb32948dc2",
+          "events_sha256": "2f2b92b183dea8271370fe1c0fa238a9262fe11e4ea66b45a24c0b04abe7802f",
+          "reconciliation_sha256": "6aa3b3ccceb1eecc1e2960fe144723effe8936e8fc5c926d95cc5154be561a41",
+          "set_sha256": "c43a7d9fed33f7ce15402912913a561c5d117f0c4ea07020fc3f99557a2cf111",
+          "config_sha256": "5c37434b9155df860e6384d6f9481b1eee4131b724ca5f77f6e4ada6fc0bf15e",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "700e960af95478d07bdff51635541414b709b3893157e475464fe1c6305cc9cb"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "361445512550c13817c26ec42ae2d50dead169ad2d20fbb8c4a32351c7b79db8",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_11_RUN_20261223T000641Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_11",
+      "candidate_label": "M5H5Y_11",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_11",
+        "risk_pct": 0.1,
+        "config_sha256": "cbeab1fb21548bf1406365557bdb1d8d580790fc7d362d0aed5803d9a0334971"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "6d50102c3aae6b51fa5ba8a5a895c96c6ad17d6b38f51b5eb054fafa01a2529b"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -465.67,
+        "gross_profit_usd": 1397.92,
+        "gross_loss_usd": -1863.59,
+        "profit_factor": 0.7501,
+        "closed_operations": 337,
+        "winning_operations": 121,
+        "losing_operations": 216,
+        "operation_win_rate_pct": 35.905,
+        "daily_win_rate_pct": 40.0,
+        "traded_days": 115,
+        "positive_days": 46,
+        "negative_days": 69,
+        "max_balance_drawdown_pct": 4.97,
+        "max_equity_drawdown_pct": 5.04,
+        "max_balance_drawdown_usd": 498.56,
+        "max_equity_drawdown_usd": 505.42,
+        "recovery_factor": -0.92
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-07-21T14:20:03",
+          "peak_drawdown_pct": 5.05,
+          "operations_after_threshold": 24,
+          "result_after_threshold_usd": -102.36
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-08-01T17:45:50",
+          "peak_drawdown_pct": 5.05,
+          "operations_after_threshold": 3,
+          "result_after_threshold_usd": -2.93
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -465.67
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": -7.04,
+          "trades": 20,
+          "wins": 8,
+          "losses": 12,
+          "active_days": 7,
+          "positive_days": 2,
+          "negative_days": 5,
+          "daily_win_rate": 28.5714
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -158.46,
+          "trades": 61,
+          "wins": 18,
+          "losses": 43,
+          "active_days": 23,
+          "positive_days": 6,
+          "negative_days": 17,
+          "daily_win_rate": 26.087
+        },
+        {
+          "month": "2022-04",
+          "net_profit": 65.55,
+          "trades": 68,
+          "wins": 31,
+          "losses": 37,
+          "active_days": 20,
+          "positive_days": 11,
+          "negative_days": 9,
+          "daily_win_rate": 55.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -45.08,
+          "trades": 59,
+          "wins": 24,
+          "losses": 35,
+          "active_days": 22,
+          "positive_days": 11,
+          "negative_days": 11,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -57.04,
+          "trades": 61,
+          "wins": 24,
+          "losses": 37,
+          "active_days": 20,
+          "positive_days": 9,
+          "negative_days": 11,
+          "daily_win_rate": 45.0
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -254.86,
+          "trades": 64,
+          "wins": 15,
+          "losses": 49,
+          "active_days": 21,
+          "positive_days": 6,
+          "negative_days": 15,
+          "daily_win_rate": 28.5714
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -8.74,
+          "trades": 4,
+          "wins": 1,
+          "losses": 3,
+          "active_days": 2,
+          "positive_days": 1,
+          "negative_days": 1,
+          "daily_win_rate": 50.0
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "43c4ef22337e229663cfabf85f5eaa1eb26f5ab292757d1d9e33d9bbb6b4ac6f",
+          "deals_sha256": "15d9354d27f69d76b30c8caa2b565e262e017ddb7338bba205d288ab6546ca13",
+          "journal_sha256": "32c491b9e32c12b574056bfc2bec95a420bcec557675a90a2d7997b33f4ced0d",
+          "events_sha256": "680b20285a506147cdbd5ebf90df7f1aead372ab8abb0d0264de88a42e47c5df",
+          "reconciliation_sha256": "db5ad6f92b6e2951475d4edc8e342c32c32719ba08aca0f12c995f6d2e524575",
+          "set_sha256": "318b4b4338b5df9be3a66714bd9450f5ed691501bc25722559fc3f61a21c2b8c",
+          "config_sha256": "cbeab1fb21548bf1406365557bdb1d8d580790fc7d362d0aed5803d9a0334971",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "6d50102c3aae6b51fa5ba8a5a895c96c6ad17d6b38f51b5eb054fafa01a2529b"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "0b55100082b5e8e4408ee433c7c773f3b8decd11e702e0b1ab52c1059118f0ed",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_12_RUN_20261223T001237Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_12",
+      "candidate_label": "M5H5Y_12",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_12",
+        "risk_pct": 0.1,
+        "config_sha256": "4fc976bbfb955ee90f5aac3c01bb60c4dd01c9a74d2a6157324d020920c9355c"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "8392819cee9c5dfc5e78b414964e84d41b86fc875921a04775019087510d567d"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -432.33,
+        "gross_profit_usd": 1874.7,
+        "gross_loss_usd": -2307.03,
+        "profit_factor": 0.8126,
+        "closed_operations": 348,
+        "winning_operations": 83,
+        "losing_operations": 265,
+        "operation_win_rate_pct": 23.8506,
+        "daily_win_rate_pct": 40.0,
+        "traded_days": 135,
+        "positive_days": 54,
+        "negative_days": 81,
+        "max_balance_drawdown_pct": 4.99,
+        "max_equity_drawdown_pct": 5.01,
+        "max_balance_drawdown_usd": 502.98,
+        "max_equity_drawdown_usd": 504.91,
+        "recovery_factor": -0.86
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-08-05T15:30:01",
+          "peak_drawdown_pct": 5.018,
+          "operations_after_threshold": 50,
+          "result_after_threshold_usd": -97.64
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-08-31T15:57:58",
+          "peak_drawdown_pct": 5.018,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -8.12
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -432.33
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": -5.31,
+          "trades": 18,
+          "wins": 5,
+          "losses": 13,
+          "active_days": 7,
+          "positive_days": 3,
+          "negative_days": 4,
+          "daily_win_rate": 42.8571
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -151.6,
+          "trades": 58,
+          "wins": 10,
+          "losses": 48,
+          "active_days": 23,
+          "positive_days": 8,
+          "negative_days": 15,
+          "daily_win_rate": 34.7826
+        },
+        {
+          "month": "2022-04",
+          "net_profit": 42.36,
+          "trades": 53,
+          "wins": 16,
+          "losses": 37,
+          "active_days": 20,
+          "positive_days": 10,
+          "negative_days": 10,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -5.74,
+          "trades": 51,
+          "wins": 14,
+          "losses": 37,
+          "active_days": 22,
+          "positive_days": 11,
+          "negative_days": 11,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -90.87,
+          "trades": 48,
+          "wins": 11,
+          "losses": 37,
+          "active_days": 20,
+          "positive_days": 6,
+          "negative_days": 14,
+          "daily_win_rate": 30.0
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -60.65,
+          "trades": 57,
+          "wins": 14,
+          "losses": 43,
+          "active_days": 20,
+          "positive_days": 8,
+          "negative_days": 12,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -160.52,
+          "trades": 63,
+          "wins": 13,
+          "losses": 50,
+          "active_days": 23,
+          "positive_days": 8,
+          "negative_days": 15,
+          "daily_win_rate": 34.7826
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "438c2494ee59881404eaa26e0d6af36884bc8505545735436010dfe73a0fd4c2",
+          "deals_sha256": "5200cb772716c260c170c4d09e1e8fec32b182e70b91fa3bab50100b0818ef52",
+          "journal_sha256": "a4005ddb9e4111be00515ef0c025f2f391adcaa474a6fd4364bb217bda6fe43b",
+          "events_sha256": "a5e10e99fc6989b8952177574602e83cb14aa97aaf0683cc6d0e479e20141d77",
+          "reconciliation_sha256": "d10a8a171aa460127ffc7e6b9b317323356549b310719381db7a6515402c00d9",
+          "set_sha256": "42b82ceb378fa1a720a0cb367c90c82c8ed320399b52949e50becd17887a027e",
+          "config_sha256": "4fc976bbfb955ee90f5aac3c01bb60c4dd01c9a74d2a6157324d020920c9355c",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "8392819cee9c5dfc5e78b414964e84d41b86fc875921a04775019087510d567d"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "3febe8114414042d9d1e0c433774b494fbdeebd0a221bee803ba1fb18f09b38a",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_13_RUN_20261223T001831Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_13",
+      "candidate_label": "M5H5Y_13",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_13",
+        "risk_pct": 0.1,
+        "config_sha256": "eedad73407e6be540319cf1d52dd9d80ec405071702e8916b8fd858de7439a2f"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "75c15397be0709c0029f7a0c8249e3fff50dd6655b152cfec04addf3706f4a3e"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -469.71,
+        "gross_profit_usd": 1149.77,
+        "gross_loss_usd": -1619.48,
+        "profit_factor": 0.71,
+        "closed_operations": 318,
+        "winning_operations": 121,
+        "losing_operations": 197,
+        "operation_win_rate_pct": 38.0503,
+        "daily_win_rate_pct": 37.1212,
+        "traded_days": 132,
+        "positive_days": 49,
+        "negative_days": 83,
+        "max_balance_drawdown_pct": 4.99,
+        "max_equity_drawdown_pct": 5.0,
+        "max_balance_drawdown_usd": 500.24,
+        "max_equity_drawdown_usd": 501.91,
+        "recovery_factor": -0.94
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-08-01T15:41:24",
+          "peak_drawdown_pct": 5.02,
+          "operations_after_threshold": 50,
+          "result_after_threshold_usd": -109.56
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-08-25T16:00:31",
+          "peak_drawdown_pct": 5.02,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -6.42
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -469.71
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 20.92,
+          "trades": 18,
+          "wins": 9,
+          "losses": 9,
+          "active_days": 7,
+          "positive_days": 5,
+          "negative_days": 2,
+          "daily_win_rate": 71.4286
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -147.8,
+          "trades": 53,
+          "wins": 16,
+          "losses": 37,
+          "active_days": 23,
+          "positive_days": 4,
+          "negative_days": 19,
+          "daily_win_rate": 17.3913
+        },
+        {
+          "month": "2022-04",
+          "net_profit": 25.48,
+          "trades": 50,
+          "wins": 25,
+          "losses": 25,
+          "active_days": 20,
+          "positive_days": 11,
+          "negative_days": 9,
+          "daily_win_rate": 55.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -70.37,
+          "trades": 50,
+          "wins": 19,
+          "losses": 31,
+          "active_days": 22,
+          "positive_days": 7,
+          "negative_days": 15,
+          "daily_win_rate": 31.8182
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -76.9,
+          "trades": 49,
+          "wins": 19,
+          "losses": 30,
+          "active_days": 20,
+          "positive_days": 7,
+          "negative_days": 13,
+          "daily_win_rate": 35.0
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -111.48,
+          "trades": 48,
+          "wins": 16,
+          "losses": 32,
+          "active_days": 21,
+          "positive_days": 7,
+          "negative_days": 14,
+          "daily_win_rate": 33.3333
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -109.56,
+          "trades": 50,
+          "wins": 17,
+          "losses": 33,
+          "active_days": 19,
+          "positive_days": 8,
+          "negative_days": 11,
+          "daily_win_rate": 42.1053
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "32228181bd7e02e2b933fdffb1d05cc5bfe181870fdc63182a52540a01f829a6",
+          "deals_sha256": "419e1d65b2af41c0a3a89219d1b9df9aa8931a7c3add51ee607432311a2172bd",
+          "journal_sha256": "3a4915b2dfde713af5dd34f4e30ecd2f7192b430fe67fcbd6cae44a8f1a741ec",
+          "events_sha256": "9a1da193c8de5d18940bbff9b6f302356b696e490cf889cdeacdd40bdad91e14",
+          "reconciliation_sha256": "61cf87866b1e7c797ae918c36431a200da68a78cf57c6ce795f78721671ca83c",
+          "set_sha256": "3f097f8d10f23e6841a14c760cc2e035b56d1c5f5918d124c39a4ea92adb8d40",
+          "config_sha256": "eedad73407e6be540319cf1d52dd9d80ec405071702e8916b8fd858de7439a2f",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "75c15397be0709c0029f7a0c8249e3fff50dd6655b152cfec04addf3706f4a3e"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "09a5d0cf3988f05013fcba15c410509413b7142fba2cb6c0f6992721383d3908",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_14_RUN_20261223T002810Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_14",
+      "candidate_label": "M5H5Y_14",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_14",
+        "risk_pct": 0.1,
+        "config_sha256": "7426e31c174a2560cae7d98d3ee5ae9a8a18483f399162bb779327b663a086e6"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "dc6827211aa8021d3d223d0a12d221fce05f2d1bc7dff353763078ecc69cae15"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -465.88,
+        "gross_profit_usd": 1174.12,
+        "gross_loss_usd": -1640.0,
+        "profit_factor": 0.7159,
+        "closed_operations": 324,
+        "winning_operations": 126,
+        "losing_operations": 198,
+        "operation_win_rate_pct": 38.8889,
+        "daily_win_rate_pct": 41.5789,
+        "traded_days": 190,
+        "positive_days": 79,
+        "negative_days": 110,
+        "max_balance_drawdown_pct": 4.97,
+        "max_equity_drawdown_pct": 5.0,
+        "max_balance_drawdown_usd": 498.27,
+        "max_equity_drawdown_usd": 502.23,
+        "recovery_factor": -0.93
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-10-05T15:20:27",
+          "peak_drawdown_pct": 5.009,
+          "operations_after_threshold": 88,
+          "result_after_threshold_usd": -103.49
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2023-01-17T19:28:45",
+          "peak_drawdown_pct": 5.009,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -7.43
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -412.24
+        },
+        {
+          "year": "2023",
+          "net_profit": -53.64
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 28.07,
+          "trades": 10,
+          "wins": 6,
+          "losses": 4,
+          "active_days": 6,
+          "positive_days": 4,
+          "negative_days": 2,
+          "daily_win_rate": 66.6667
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -60.29,
+          "trades": 33,
+          "wins": 12,
+          "losses": 21,
+          "active_days": 17,
+          "positive_days": 8,
+          "negative_days": 9,
+          "daily_win_rate": 47.0588
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -42.57,
+          "trades": 31,
+          "wins": 11,
+          "losses": 20,
+          "active_days": 18,
+          "positive_days": 7,
+          "negative_days": 11,
+          "daily_win_rate": 38.8889
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -9.1,
+          "trades": 27,
+          "wins": 12,
+          "losses": 15,
+          "active_days": 17,
+          "positive_days": 9,
+          "negative_days": 8,
+          "daily_win_rate": 52.9412
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -71.27,
+          "trades": 27,
+          "wins": 9,
+          "losses": 18,
+          "active_days": 16,
+          "positive_days": 7,
+          "negative_days": 9,
+          "daily_win_rate": 43.75
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -36.66,
+          "trades": 30,
+          "wins": 11,
+          "losses": 19,
+          "active_days": 19,
+          "positive_days": 7,
+          "negative_days": 11,
+          "daily_win_rate": 36.8421
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -108.54,
+          "trades": 40,
+          "wins": 12,
+          "losses": 28,
+          "active_days": 21,
+          "positive_days": 8,
+          "negative_days": 13,
+          "daily_win_rate": 38.0952
+        },
+        {
+          "month": "2022-09",
+          "net_profit": -53.84,
+          "trades": 35,
+          "wins": 14,
+          "losses": 21,
+          "active_days": 19,
+          "positive_days": 7,
+          "negative_days": 12,
+          "daily_win_rate": 36.8421
+        },
+        {
+          "month": "2022-10",
+          "net_profit": -60.31,
+          "trades": 26,
+          "wins": 9,
+          "losses": 17,
+          "active_days": 17,
+          "positive_days": 4,
+          "negative_days": 13,
+          "daily_win_rate": 23.5294
+        },
+        {
+          "month": "2022-11",
+          "net_profit": 58.12,
+          "trades": 27,
+          "wins": 16,
+          "losses": 11,
+          "active_days": 16,
+          "positive_days": 9,
+          "negative_days": 7,
+          "daily_win_rate": 56.25
+        },
+        {
+          "month": "2022-12",
+          "net_profit": -55.85,
+          "trades": 26,
+          "wins": 10,
+          "losses": 16,
+          "active_days": 16,
+          "positive_days": 7,
+          "negative_days": 9,
+          "daily_win_rate": 43.75
+        },
+        {
+          "month": "2023-01",
+          "net_profit": -53.64,
+          "trades": 12,
+          "wins": 4,
+          "losses": 8,
+          "active_days": 8,
+          "positive_days": 2,
+          "negative_days": 6,
+          "daily_win_rate": 25.0
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "bfc5d5b8bdac619f436ae8fc8093cbed8bc9b5a9a1516fec01c627f463ee3334",
+          "deals_sha256": "21a86fec3f5f90c65c0f17cccff2e91e96b8a9791d614d687714ebda0bdacc4a",
+          "journal_sha256": "d6890f28a0395dc751f7ee8b87ed3cd3653c248f17b8e77f3aed6e4e18525114",
+          "events_sha256": "1cbe7527e5bfe35408b9f9f5bdbfc1aa8d21bc36f3e47faf1d16f4a7d2b1d1d6",
+          "reconciliation_sha256": "45882316e4e48f13c06176bdb29420a65d8425c046282a0509bb18c027bde844",
+          "set_sha256": "44e97e933dc54fe6400b664e1d4ec553890402c563ae9608fd59df501383ca65",
+          "config_sha256": "7426e31c174a2560cae7d98d3ee5ae9a8a18483f399162bb779327b663a086e6",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "dc6827211aa8021d3d223d0a12d221fce05f2d1bc7dff353763078ecc69cae15"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "f787606a50dc8c273b54d68778ccd5ed8db51987874bc54705fb5209981d3053",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_15_RUN_20261223T003429Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_15",
+      "candidate_label": "M5H5Y_15",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_15",
+        "risk_pct": 0.1,
+        "config_sha256": "58696b7bb7f796bc82aa16efd537a59ee1cc7857093a7ddac43fd48a30cba3ba"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "ebe6531499f385a39f0280a7ac666bdb6eb0a0444b3034a4c1b9d83a7d0d12f8"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -487.72,
+        "gross_profit_usd": 2988.3,
+        "gross_loss_usd": -3476.02,
+        "profit_factor": 0.8597,
+        "closed_operations": 878,
+        "winning_operations": 464,
+        "losing_operations": 414,
+        "operation_win_rate_pct": 52.8474,
+        "daily_win_rate_pct": 46.7422,
+        "traded_days": 353,
+        "positive_days": 165,
+        "negative_days": 188,
+        "max_balance_drawdown_pct": 5.22,
+        "max_equity_drawdown_pct": 5.22,
+        "max_balance_drawdown_usd": 523.62,
+        "max_equity_drawdown_usd": 523.62,
+        "recovery_factor": -0.93
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-11-03T19:39:21",
+          "peak_drawdown_pct": 5.217,
+          "operations_after_threshold": 416,
+          "result_after_threshold_usd": -125.3
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2023-07-12T15:30:01",
+          "peak_drawdown_pct": 5.217,
+          "operations_after_threshold": 0,
+          "result_after_threshold_usd": 0.0
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -203.6
+        },
+        {
+          "year": "2023",
+          "net_profit": -284.12
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 8.82,
+          "trades": 18,
+          "wins": 10,
+          "losses": 8,
+          "active_days": 7,
+          "positive_days": 4,
+          "negative_days": 3,
+          "daily_win_rate": 57.1429
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -81.76,
+          "trades": 54,
+          "wins": 25,
+          "losses": 29,
+          "active_days": 23,
+          "positive_days": 9,
+          "negative_days": 14,
+          "daily_win_rate": 39.1304
+        },
+        {
+          "month": "2022-04",
+          "net_profit": 78.47,
+          "trades": 58,
+          "wins": 37,
+          "losses": 21,
+          "active_days": 20,
+          "positive_days": 12,
+          "negative_days": 8,
+          "daily_win_rate": 60.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -71.45,
+          "trades": 54,
+          "wins": 25,
+          "losses": 29,
+          "active_days": 22,
+          "positive_days": 9,
+          "negative_days": 13,
+          "daily_win_rate": 40.9091
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -59.4,
+          "trades": 55,
+          "wins": 26,
+          "losses": 29,
+          "active_days": 20,
+          "positive_days": 9,
+          "negative_days": 11,
+          "daily_win_rate": 45.0
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -59.46,
+          "trades": 52,
+          "wins": 25,
+          "losses": 27,
+          "active_days": 21,
+          "positive_days": 9,
+          "negative_days": 12,
+          "daily_win_rate": 42.8571
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -90.5,
+          "trades": 63,
+          "wins": 30,
+          "losses": 33,
+          "active_days": 23,
+          "positive_days": 10,
+          "negative_days": 13,
+          "daily_win_rate": 43.4783
+        },
+        {
+          "month": "2022-09",
+          "net_profit": -7.41,
+          "trades": 55,
+          "wins": 32,
+          "losses": 23,
+          "active_days": 21,
+          "positive_days": 12,
+          "negative_days": 9,
+          "daily_win_rate": 57.1429
+        },
+        {
+          "month": "2022-10",
+          "net_profit": -65.72,
+          "trades": 49,
+          "wins": 23,
+          "losses": 26,
+          "active_days": 21,
+          "positive_days": 8,
+          "negative_days": 13,
+          "daily_win_rate": 38.0952
+        },
+        {
+          "month": "2022-11",
+          "net_profit": 112.67,
+          "trades": 49,
+          "wins": 34,
+          "losses": 15,
+          "active_days": 21,
+          "positive_days": 16,
+          "negative_days": 5,
+          "daily_win_rate": 76.1905
+        },
+        {
+          "month": "2022-12",
+          "net_profit": 32.14,
+          "trades": 53,
+          "wins": 33,
+          "losses": 20,
+          "active_days": 21,
+          "positive_days": 11,
+          "negative_days": 10,
+          "daily_win_rate": 52.381
+        },
+        {
+          "month": "2023-01",
+          "net_profit": -48.99,
+          "trades": 52,
+          "wins": 28,
+          "losses": 24,
+          "active_days": 21,
+          "positive_days": 13,
+          "negative_days": 8,
+          "daily_win_rate": 61.9048
+        },
+        {
+          "month": "2023-02",
+          "net_profit": -81.96,
+          "trades": 47,
+          "wins": 20,
+          "losses": 27,
+          "active_days": 20,
+          "positive_days": 8,
+          "negative_days": 12,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2023-03",
+          "net_profit": -79.67,
+          "trades": 52,
+          "wins": 24,
+          "losses": 28,
+          "active_days": 23,
+          "positive_days": 9,
+          "negative_days": 14,
+          "daily_win_rate": 39.1304
+        },
+        {
+          "month": "2023-04",
+          "net_profit": 24.81,
+          "trades": 46,
+          "wins": 30,
+          "losses": 16,
+          "active_days": 18,
+          "positive_days": 8,
+          "negative_days": 10,
+          "daily_win_rate": 44.4444
+        },
+        {
+          "month": "2023-05",
+          "net_profit": 1.39,
+          "trades": 56,
+          "wins": 31,
+          "losses": 25,
+          "active_days": 22,
+          "positive_days": 10,
+          "negative_days": 12,
+          "daily_win_rate": 45.4545
+        },
+        {
+          "month": "2023-06",
+          "net_profit": -42.2,
+          "trades": 48,
+          "wins": 24,
+          "losses": 24,
+          "active_days": 21,
+          "positive_days": 6,
+          "negative_days": 15,
+          "daily_win_rate": 28.5714
+        },
+        {
+          "month": "2023-07",
+          "net_profit": -57.5,
+          "trades": 17,
+          "wins": 7,
+          "losses": 10,
+          "active_days": 8,
+          "positive_days": 2,
+          "negative_days": 6,
+          "daily_win_rate": 25.0
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "495be950a02f05f7945e1fd7b9cb53fc254d0e215f8c877d940970d39ce0a831",
+          "deals_sha256": "055ba7f10adea937385cd54e3776fa4492bd8de2bbabaa321094056d0a43b31d",
+          "journal_sha256": "570da7841f497d1570bd6ed82f7463671fb24d4d60e53d2f820241e831a8470c",
+          "events_sha256": "4ce01321cd1b3f5921f256387ee54dd328d80be3b526232b6c0f61d7ed12754c",
+          "reconciliation_sha256": "e8090bab8ea56707395958f07d17af63b7237f40308b421d89281203684c8598",
+          "set_sha256": "9bb99b8520e68b157efb627188fd93258beaa9e83c78ee0abab992b20d1b2b39",
+          "config_sha256": "58696b7bb7f796bc82aa16efd537a59ee1cc7857093a7ddac43fd48a30cba3ba",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "ebe6531499f385a39f0280a7ac666bdb6eb0a0444b3034a4c1b9d83a7d0d12f8"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "a5090f51f9d7f3bc95540d48a43854d5d56b9a5f74239578177161a7d00046e1",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_16_RUN_20261223T004054Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_16",
+      "candidate_label": "M5H5Y_16",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_16",
+        "risk_pct": 0.1,
+        "config_sha256": "2189f77f4984964a813c135202260bd34489eb04bebb64f4792dd4f208e83f9e"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "417ef384824597e9e2e106afc2c93166453f04d4d3250dd8e4b18c6c938545cc"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -464.24,
+        "gross_profit_usd": 1662.65,
+        "gross_loss_usd": -2126.89,
+        "profit_factor": 0.7817,
+        "closed_operations": 516,
+        "winning_operations": 264,
+        "losing_operations": 252,
+        "operation_win_rate_pct": 51.1628,
+        "daily_win_rate_pct": 43.7086,
+        "traded_days": 302,
+        "positive_days": 132,
+        "negative_days": 170,
+        "max_balance_drawdown_pct": 5.04,
+        "max_equity_drawdown_pct": 5.04,
+        "max_balance_drawdown_usd": 506.4,
+        "max_equity_drawdown_usd": 506.4,
+        "recovery_factor": -0.92
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2023-04-04T16:06:52",
+          "peak_drawdown_pct": 5.043,
+          "operations_after_threshold": 99,
+          "result_after_threshold_usd": -105.92
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2023-07-07T13:50:27",
+          "peak_drawdown_pct": 5.043,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -9.24
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -194.21
+        },
+        {
+          "year": "2023",
+          "net_profit": -270.03
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 13.96,
+          "trades": 10,
+          "wins": 6,
+          "losses": 4,
+          "active_days": 6,
+          "positive_days": 3,
+          "negative_days": 3,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2022-03",
+          "net_profit": 0.78,
+          "trades": 32,
+          "wins": 18,
+          "losses": 14,
+          "active_days": 18,
+          "positive_days": 9,
+          "negative_days": 9,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -20.08,
+          "trades": 32,
+          "wins": 16,
+          "losses": 16,
+          "active_days": 18,
+          "positive_days": 8,
+          "negative_days": 10,
+          "daily_win_rate": 44.4444
+        },
+        {
+          "month": "2022-05",
+          "net_profit": 0.13,
+          "trades": 27,
+          "wins": 15,
+          "losses": 12,
+          "active_days": 18,
+          "positive_days": 10,
+          "negative_days": 8,
+          "daily_win_rate": 55.5556
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -34.02,
+          "trades": 31,
+          "wins": 15,
+          "losses": 16,
+          "active_days": 16,
+          "positive_days": 6,
+          "negative_days": 10,
+          "daily_win_rate": 37.5
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -20.82,
+          "trades": 32,
+          "wins": 16,
+          "losses": 16,
+          "active_days": 20,
+          "positive_days": 9,
+          "negative_days": 11,
+          "daily_win_rate": 45.0
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -104.5,
+          "trades": 42,
+          "wins": 17,
+          "losses": 25,
+          "active_days": 22,
+          "positive_days": 7,
+          "negative_days": 15,
+          "daily_win_rate": 31.8182
+        },
+        {
+          "month": "2022-09",
+          "net_profit": -24.54,
+          "trades": 36,
+          "wins": 20,
+          "losses": 16,
+          "active_days": 17,
+          "positive_days": 7,
+          "negative_days": 10,
+          "daily_win_rate": 41.1765
+        },
+        {
+          "month": "2022-10",
+          "net_profit": -37.13,
+          "trades": 28,
+          "wins": 14,
+          "losses": 14,
+          "active_days": 17,
+          "positive_days": 7,
+          "negative_days": 10,
+          "daily_win_rate": 41.1765
+        },
+        {
+          "month": "2022-11",
+          "net_profit": 48.62,
+          "trades": 27,
+          "wins": 18,
+          "losses": 9,
+          "active_days": 14,
+          "positive_days": 10,
+          "negative_days": 4,
+          "daily_win_rate": 71.4286
+        },
+        {
+          "month": "2022-12",
+          "net_profit": -16.61,
+          "trades": 30,
+          "wins": 17,
+          "losses": 13,
+          "active_days": 17,
+          "positive_days": 8,
+          "negative_days": 9,
+          "daily_win_rate": 47.0588
+        },
+        {
+          "month": "2023-01",
+          "net_profit": -59.96,
+          "trades": 25,
+          "wins": 13,
+          "losses": 12,
+          "active_days": 18,
+          "positive_days": 9,
+          "negative_days": 9,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2023-02",
+          "net_profit": -45.5,
+          "trades": 28,
+          "wins": 13,
+          "losses": 15,
+          "active_days": 17,
+          "positive_days": 5,
+          "negative_days": 12,
+          "daily_win_rate": 29.4118
+        },
+        {
+          "month": "2023-03",
+          "net_profit": -58.19,
+          "trades": 35,
+          "wins": 16,
+          "losses": 19,
+          "active_days": 20,
+          "positive_days": 8,
+          "negative_days": 12,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2023-04",
+          "net_profit": 33.47,
+          "trades": 27,
+          "wins": 18,
+          "losses": 9,
+          "active_days": 18,
+          "positive_days": 9,
+          "negative_days": 9,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2023-05",
+          "net_profit": -56.33,
+          "trades": 32,
+          "wins": 14,
+          "losses": 18,
+          "active_days": 22,
+          "positive_days": 8,
+          "negative_days": 14,
+          "daily_win_rate": 36.3636
+        },
+        {
+          "month": "2023-06",
+          "net_profit": -53.17,
+          "trades": 31,
+          "wins": 14,
+          "losses": 17,
+          "active_days": 19,
+          "positive_days": 7,
+          "negative_days": 12,
+          "daily_win_rate": 36.8421
+        },
+        {
+          "month": "2023-07",
+          "net_profit": -30.35,
+          "trades": 11,
+          "wins": 4,
+          "losses": 7,
+          "active_days": 5,
+          "positive_days": 2,
+          "negative_days": 3,
+          "daily_win_rate": 40.0
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "2b1758dd26dd8fe97fb3a4c8e837efd9bd501a373150587f900b741f4fd87967",
+          "deals_sha256": "92dc05ed67fcfaebabe331c4954c4bc7b65610d90fdbd6e3f04db710b5467fe6",
+          "journal_sha256": "cd4b60d1c594f5c7752114501ea8a736124206f57e8144102f2ec8415fd2b218",
+          "events_sha256": "e5369f7ebdf55881e7d9665c558029138b68068080463481972418f5586f95f0",
+          "reconciliation_sha256": "e0acb87d3b9760dcf3eabd04dcccf7a8888030a639b9dd61c04c583f63f89c59",
+          "set_sha256": "3b7260f5f35ee820e8abb9dbe87dbf90f6fa1c606532678e2ed7d95aeec21ebb",
+          "config_sha256": "2189f77f4984964a813c135202260bd34489eb04bebb64f4792dd4f208e83f9e",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "417ef384824597e9e2e106afc2c93166453f04d4d3250dd8e4b18c6c938545cc"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "9612f2114584fe8bcdf39b179907583914197552d7d1a82296bb8470985aba7a",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_17_RUN_20261223T004700Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_17",
+      "candidate_label": "M5H5Y_17",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_17",
+        "risk_pct": 0.1,
+        "config_sha256": "e79d9b2716d072d2f99f2c03d5e60501a24298fe4e136c4d25a433ba94c2ebe8"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "823288e787938e8cb2ca109bb55cf163f9e8bfff571ef27de4eee16ea8e3546b"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -463.42,
+        "gross_profit_usd": 4202.26,
+        "gross_loss_usd": -4665.68,
+        "profit_factor": 0.9007,
+        "closed_operations": 895,
+        "winning_operations": 334,
+        "losing_operations": 561,
+        "operation_win_rate_pct": 37.3184,
+        "daily_win_rate_pct": 46.1722,
+        "traded_days": 418,
+        "positive_days": 193,
+        "negative_days": 225,
+        "max_balance_drawdown_pct": 4.97,
+        "max_equity_drawdown_pct": 5.0,
+        "max_balance_drawdown_usd": 499.21,
+        "max_equity_drawdown_usd": 501.69,
+        "recovery_factor": -0.92
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-08-18T16:26:58",
+          "peak_drawdown_pct": 5.0,
+          "operations_after_threshold": 613,
+          "result_after_threshold_usd": -105.93
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2023-11-06T20:29:10",
+          "peak_drawdown_pct": 5.0,
+          "operations_after_threshold": 0,
+          "result_after_threshold_usd": 0.0
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -291.56
+        },
+        {
+          "year": "2023",
+          "net_profit": -171.86
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 35.69,
+          "trades": 17,
+          "wins": 8,
+          "losses": 9,
+          "active_days": 7,
+          "positive_days": 5,
+          "negative_days": 2,
+          "daily_win_rate": 71.4286
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -140.59,
+          "trades": 48,
+          "wins": 12,
+          "losses": 36,
+          "active_days": 23,
+          "positive_days": 5,
+          "negative_days": 18,
+          "daily_win_rate": 21.7391
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -5.78,
+          "trades": 47,
+          "wins": 19,
+          "losses": 28,
+          "active_days": 20,
+          "positive_days": 8,
+          "negative_days": 12,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -59.63,
+          "trades": 46,
+          "wins": 15,
+          "losses": 31,
+          "active_days": 22,
+          "positive_days": 8,
+          "negative_days": 14,
+          "daily_win_rate": 36.3636
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -125.77,
+          "trades": 46,
+          "wins": 13,
+          "losses": 33,
+          "active_days": 19,
+          "positive_days": 7,
+          "negative_days": 12,
+          "daily_win_rate": 36.8421
+        },
+        {
+          "month": "2022-07",
+          "net_profit": 9.57,
+          "trades": 46,
+          "wins": 18,
+          "losses": 28,
+          "active_days": 20,
+          "positive_days": 8,
+          "negative_days": 12,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -84.75,
+          "trades": 56,
+          "wins": 18,
+          "losses": 38,
+          "active_days": 23,
+          "positive_days": 10,
+          "negative_days": 13,
+          "daily_win_rate": 43.4783
+        },
+        {
+          "month": "2022-09",
+          "net_profit": -41.14,
+          "trades": 46,
+          "wins": 18,
+          "losses": 28,
+          "active_days": 21,
+          "positive_days": 10,
+          "negative_days": 11,
+          "daily_win_rate": 47.619
+        },
+        {
+          "month": "2022-10",
+          "net_profit": 6.3,
+          "trades": 40,
+          "wins": 16,
+          "losses": 24,
+          "active_days": 21,
+          "positive_days": 11,
+          "negative_days": 10,
+          "daily_win_rate": 52.381
+        },
+        {
+          "month": "2022-11",
+          "net_profit": 121.9,
+          "trades": 46,
+          "wins": 23,
+          "losses": 23,
+          "active_days": 22,
+          "positive_days": 10,
+          "negative_days": 12,
+          "daily_win_rate": 45.4545
+        },
+        {
+          "month": "2022-12",
+          "net_profit": -7.36,
+          "trades": 39,
+          "wins": 16,
+          "losses": 23,
+          "active_days": 19,
+          "positive_days": 8,
+          "negative_days": 11,
+          "daily_win_rate": 42.1053
+        },
+        {
+          "month": "2023-01",
+          "net_profit": -75.98,
+          "trades": 42,
+          "wins": 13,
+          "losses": 29,
+          "active_days": 20,
+          "positive_days": 10,
+          "negative_days": 10,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2023-02",
+          "net_profit": -5.32,
+          "trades": 43,
+          "wins": 16,
+          "losses": 27,
+          "active_days": 19,
+          "positive_days": 10,
+          "negative_days": 9,
+          "daily_win_rate": 52.6316
+        },
+        {
+          "month": "2023-03",
+          "net_profit": -37.22,
+          "trades": 48,
+          "wins": 17,
+          "losses": 31,
+          "active_days": 22,
+          "positive_days": 9,
+          "negative_days": 13,
+          "daily_win_rate": 40.9091
+        },
+        {
+          "month": "2023-04",
+          "net_profit": 74.96,
+          "trades": 41,
+          "wins": 21,
+          "losses": 20,
+          "active_days": 18,
+          "positive_days": 12,
+          "negative_days": 6,
+          "daily_win_rate": 66.6667
+        },
+        {
+          "month": "2023-05",
+          "net_profit": -3.0,
+          "trades": 39,
+          "wins": 15,
+          "losses": 24,
+          "active_days": 21,
+          "positive_days": 10,
+          "negative_days": 11,
+          "daily_win_rate": 47.619
+        },
+        {
+          "month": "2023-06",
+          "net_profit": 40.7,
+          "trades": 37,
+          "wins": 17,
+          "losses": 20,
+          "active_days": 20,
+          "positive_days": 15,
+          "negative_days": 5,
+          "daily_win_rate": 75.0
+        },
+        {
+          "month": "2023-07",
+          "net_profit": -26.6,
+          "trades": 31,
+          "wins": 11,
+          "losses": 20,
+          "active_days": 18,
+          "positive_days": 9,
+          "negative_days": 9,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2023-08",
+          "net_profit": -34.84,
+          "trades": 37,
+          "wins": 13,
+          "losses": 24,
+          "active_days": 20,
+          "positive_days": 9,
+          "negative_days": 11,
+          "daily_win_rate": 45.0
+        },
+        {
+          "month": "2023-09",
+          "net_profit": -34.18,
+          "trades": 47,
+          "wins": 17,
+          "losses": 30,
+          "active_days": 20,
+          "positive_days": 10,
+          "negative_days": 10,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2023-10",
+          "net_profit": -16.3,
+          "trades": 47,
+          "wins": 18,
+          "losses": 29,
+          "active_days": 19,
+          "positive_days": 9,
+          "negative_days": 10,
+          "daily_win_rate": 47.3684
+        },
+        {
+          "month": "2023-11",
+          "net_profit": -54.08,
+          "trades": 6,
+          "wins": 0,
+          "losses": 6,
+          "active_days": 4,
+          "positive_days": 0,
+          "negative_days": 4,
+          "daily_win_rate": 0.0
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "62970a0be206eb02f7ffe72b0856486b0ad788dc674eea2fcb81a27bc635f906",
+          "deals_sha256": "e8b59b67b00fb958237026818cdfba221411fa0b9bcb3b178c7799c5210b7160",
+          "journal_sha256": "8c0dd0b30f8bef1f17314323c164d16f07e4c4c1cc375d2cd36de6d44fad25f5",
+          "events_sha256": "d479a875f058e417c81332bec9f049b0bcc6ee159b5bdc577a7215f49aaac265",
+          "reconciliation_sha256": "12ce1ad167bf28bc3be672fbe85166327355e2aaad52ca80ec5fc3dff59f3ef2",
+          "set_sha256": "ed0e865476e8544ca0e35545115dd4660d45f3d2e78bba81c1b9d27fb7d877d8",
+          "config_sha256": "e79d9b2716d072d2f99f2c03d5e60501a24298fe4e136c4d25a433ba94c2ebe8",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "823288e787938e8cb2ca109bb55cf163f9e8bfff571ef27de4eee16ea8e3546b"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "1c6c196d34ecd5ef40c8469e56a81338507e4bcdde1c915a1ee0587edeebdcbd",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_18_RUN_20261223T005254Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_18",
+      "candidate_label": "M5H5Y_18",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_18",
+        "risk_pct": 0.1,
+        "config_sha256": "5e7fa95efc8df995d429ef262c661e8c70690b95b6ae581e3fe993ac9a6b3fb5"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "c03c67a4d914038cfcf475e9adea7cbdb27ba443a2a60e9d44fc56955f1620e0"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -467.66,
+        "gross_profit_usd": 950.33,
+        "gross_loss_usd": -1417.99,
+        "profit_factor": 0.6702,
+        "closed_operations": 249,
+        "winning_operations": 78,
+        "losing_operations": 171,
+        "operation_win_rate_pct": 31.3253,
+        "daily_win_rate_pct": 34.6535,
+        "traded_days": 101,
+        "positive_days": 35,
+        "negative_days": 66,
+        "max_balance_drawdown_pct": 4.99,
+        "max_equity_drawdown_pct": 5.04,
+        "max_balance_drawdown_usd": 500.86,
+        "max_equity_drawdown_usd": 505.98,
+        "recovery_factor": -0.92
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-05-30T16:05:01",
+          "peak_drawdown_pct": 5.058,
+          "operations_after_threshold": 74,
+          "result_after_threshold_usd": -106.24
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-07-12T15:25:02",
+          "peak_drawdown_pct": 5.058,
+          "operations_after_threshold": 3,
+          "result_after_threshold_usd": -6.05
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -467.66
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 15.09,
+          "trades": 18,
+          "wins": 8,
+          "losses": 10,
+          "active_days": 7,
+          "positive_days": 4,
+          "negative_days": 3,
+          "daily_win_rate": 57.1429
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -174.29,
+          "trades": 56,
+          "wins": 13,
+          "losses": 43,
+          "active_days": 23,
+          "positive_days": 5,
+          "negative_days": 18,
+          "daily_win_rate": 21.7391
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -74.26,
+          "trades": 52,
+          "wins": 18,
+          "losses": 34,
+          "active_days": 20,
+          "positive_days": 8,
+          "negative_days": 12,
+          "daily_win_rate": 40.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -96.08,
+          "trades": 53,
+          "wins": 17,
+          "losses": 36,
+          "active_days": 22,
+          "positive_days": 9,
+          "negative_days": 13,
+          "daily_win_rate": 40.9091
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -57.42,
+          "trades": 51,
+          "wins": 18,
+          "losses": 33,
+          "active_days": 20,
+          "positive_days": 7,
+          "negative_days": 13,
+          "daily_win_rate": 35.0
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -80.7,
+          "trades": 19,
+          "wins": 4,
+          "losses": 15,
+          "active_days": 9,
+          "positive_days": 2,
+          "negative_days": 7,
+          "daily_win_rate": 22.2222
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "738ba13ffae17a6b354772c682e88ae4e6e2a85ecc82c004d08613288c26c317",
+          "deals_sha256": "ada021415db25e11e93f21bbc6aebcd74745491bce7650348a22010088b9bacc",
+          "journal_sha256": "dd730216dc725dd18a1b168cc6e4ecadd47d575b14b48fce9d9b967d15e69d29",
+          "events_sha256": "97f0eafaabaeb31fbf01864dcacb7fcc26f4dcb657f63899a06f6d7ea46d241f",
+          "reconciliation_sha256": "5bf98e03148f0c7a0b0c62d8282ddf97e459f4dfa84bf6816fe5d522f86d1614",
+          "set_sha256": "d80791337f3360ffa28f56ba2f593ed5cae668c25405bdb2c7d9256c24fefff7",
+          "config_sha256": "5e7fa95efc8df995d429ef262c661e8c70690b95b6ae581e3fe993ac9a6b3fb5",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "c03c67a4d914038cfcf475e9adea7cbdb27ba443a2a60e9d44fc56955f1620e0"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "b0bf3c398d41df3aeea87b7160c5341e10f77d0acf4bfe6d98599c486b1782a1",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_19_RUN_20261223T005900Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_19",
+      "candidate_label": "M5H5Y_19",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_19",
+        "risk_pct": 0.1,
+        "config_sha256": "7b01df22e6f63b42c003025c99b10e4df14ab87281e3507eaf6daf45dcd43e0a"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "54e6549ebe29941a79d0848490bf2caac7e10bbb1194d3d3c9ac6795720ca0d1"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -468.27,
+        "gross_profit_usd": 1265.05,
+        "gross_loss_usd": -1733.32,
+        "profit_factor": 0.7298,
+        "closed_operations": 363,
+        "winning_operations": 154,
+        "losing_operations": 209,
+        "operation_win_rate_pct": 42.4242,
+        "daily_win_rate_pct": 44.9612,
+        "traded_days": 129,
+        "positive_days": 58,
+        "negative_days": 71,
+        "max_balance_drawdown_pct": 4.97,
+        "max_equity_drawdown_pct": 5.01,
+        "max_balance_drawdown_usd": 498.83,
+        "max_equity_drawdown_usd": 503.07,
+        "recovery_factor": -0.93
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-07-25T14:44:09",
+          "peak_drawdown_pct": 5.021,
+          "operations_after_threshold": 62,
+          "result_after_threshold_usd": -107.57
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2022-08-22T18:25:41",
+          "peak_drawdown_pct": 5.021,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -8.38
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -468.27
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 23.1,
+          "trades": 18,
+          "wins": 10,
+          "losses": 8,
+          "active_days": 7,
+          "positive_days": 3,
+          "negative_days": 4,
+          "daily_win_rate": 42.8571
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -113.9,
+          "trades": 58,
+          "wins": 22,
+          "losses": 36,
+          "active_days": 23,
+          "positive_days": 9,
+          "negative_days": 14,
+          "daily_win_rate": 39.1304
+        },
+        {
+          "month": "2022-04",
+          "net_profit": 12.89,
+          "trades": 61,
+          "wins": 31,
+          "losses": 30,
+          "active_days": 20,
+          "positive_days": 14,
+          "negative_days": 6,
+          "daily_win_rate": 70.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -98.18,
+          "trades": 58,
+          "wins": 24,
+          "losses": 34,
+          "active_days": 22,
+          "positive_days": 9,
+          "negative_days": 13,
+          "daily_win_rate": 40.9091
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -47.58,
+          "trades": 61,
+          "wins": 28,
+          "losses": 33,
+          "active_days": 20,
+          "positive_days": 9,
+          "negative_days": 11,
+          "daily_win_rate": 45.0
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -148.18,
+          "trades": 58,
+          "wins": 20,
+          "losses": 38,
+          "active_days": 21,
+          "positive_days": 8,
+          "negative_days": 13,
+          "daily_win_rate": 38.0952
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -96.42,
+          "trades": 49,
+          "wins": 19,
+          "losses": 30,
+          "active_days": 16,
+          "positive_days": 6,
+          "negative_days": 10,
+          "daily_win_rate": 37.5
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "25988ae41c60154322d7ead7c41a7d2bd4c0de6db377bc11b3adfb3115eba71e",
+          "deals_sha256": "eb256ebc2e54cd31183d4c67e88f367c6c43fdac0043a873762d5f918d30726e",
+          "journal_sha256": "7e231327e32e795d2d06a4a08e1b4c99fff023a78cd240c0fc8df0f4e6a37a21",
+          "events_sha256": "d474e1aa4f002dc8edcf4fde76d747c6b79e82d32e324081f3485e97b0869d12",
+          "reconciliation_sha256": "cee167609cc10ef549b44450da7c900303c5befea2e3e4957bd564df614dc56b",
+          "set_sha256": "d9fa12f82bcd409c2f37b553756cdef88899638f877d668412f333820d117e8b",
+          "config_sha256": "7b01df22e6f63b42c003025c99b10e4df14ab87281e3507eaf6daf45dcd43e0a",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "54e6549ebe29941a79d0848490bf2caac7e10bbb1194d3d3c9ac6795720ca0d1"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "80d70e84c341e2800c54d2a104b2513f3c61c72479ee2cb3d493ede827a98ba8",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_20_RUN_20261223T012443Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_20",
+      "candidate_label": "M5H5Y_20",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_20",
+        "risk_pct": 0.1,
+        "config_sha256": "eab946f44399ca03792f92f1bd35de70be3c4dbfea3bb0d50fda6e301b70ef85"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "ac8d67613279efa019e6c7a9a36448e6b0e29ef6ab915adde071c707a5c2511d"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -471.84,
+        "gross_profit_usd": 3143.43,
+        "gross_loss_usd": -3615.27,
+        "profit_factor": 0.8695,
+        "closed_operations": 811,
+        "winning_operations": 381,
+        "losing_operations": 430,
+        "operation_win_rate_pct": 46.979,
+        "daily_win_rate_pct": 51.0145,
+        "traded_days": 345,
+        "positive_days": 176,
+        "negative_days": 169,
+        "max_balance_drawdown_pct": 4.98,
+        "max_equity_drawdown_pct": 5.01,
+        "max_balance_drawdown_usd": 499.67,
+        "max_equity_drawdown_usd": 502.91,
+        "recovery_factor": -0.94
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2022-07-25T15:12:51",
+          "peak_drawdown_pct": 5.017,
+          "operations_after_threshold": 558,
+          "result_after_threshold_usd": -104.37
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2023-07-12T15:27:00",
+          "peak_drawdown_pct": 5.017,
+          "operations_after_threshold": 1,
+          "result_after_threshold_usd": -8.05
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -276.7
+        },
+        {
+          "year": "2023",
+          "net_profit": -195.14
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 12.48,
+          "trades": 15,
+          "wins": 8,
+          "losses": 7,
+          "active_days": 8,
+          "positive_days": 5,
+          "negative_days": 3,
+          "daily_win_rate": 62.5
+        },
+        {
+          "month": "2022-03",
+          "net_profit": -86.57,
+          "trades": 53,
+          "wins": 21,
+          "losses": 32,
+          "active_days": 21,
+          "positive_days": 9,
+          "negative_days": 12,
+          "daily_win_rate": 42.8571
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -105.79,
+          "trades": 51,
+          "wins": 19,
+          "losses": 32,
+          "active_days": 20,
+          "positive_days": 9,
+          "negative_days": 11,
+          "daily_win_rate": 45.0
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -30.09,
+          "trades": 51,
+          "wins": 23,
+          "losses": 28,
+          "active_days": 22,
+          "positive_days": 10,
+          "negative_days": 12,
+          "daily_win_rate": 45.4545
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -65.11,
+          "trades": 44,
+          "wins": 18,
+          "losses": 26,
+          "active_days": 19,
+          "positive_days": 10,
+          "negative_days": 9,
+          "daily_win_rate": 52.6316
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -73.36,
+          "trades": 49,
+          "wins": 21,
+          "losses": 28,
+          "active_days": 21,
+          "positive_days": 8,
+          "negative_days": 13,
+          "daily_win_rate": 38.0952
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -39.7,
+          "trades": 64,
+          "wins": 30,
+          "losses": 34,
+          "active_days": 22,
+          "positive_days": 11,
+          "negative_days": 11,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2022-09",
+          "net_profit": 92.95,
+          "trades": 51,
+          "wins": 31,
+          "losses": 20,
+          "active_days": 22,
+          "positive_days": 15,
+          "negative_days": 7,
+          "daily_win_rate": 68.1818
+        },
+        {
+          "month": "2022-10",
+          "net_profit": -49.98,
+          "trades": 45,
+          "wins": 20,
+          "losses": 25,
+          "active_days": 19,
+          "positive_days": 9,
+          "negative_days": 10,
+          "daily_win_rate": 47.3684
+        },
+        {
+          "month": "2022-11",
+          "net_profit": 37.67,
+          "trades": 46,
+          "wins": 25,
+          "losses": 21,
+          "active_days": 20,
+          "positive_days": 11,
+          "negative_days": 9,
+          "daily_win_rate": 55.0
+        },
+        {
+          "month": "2022-12",
+          "net_profit": 30.8,
+          "trades": 48,
+          "wins": 28,
+          "losses": 20,
+          "active_days": 20,
+          "positive_days": 11,
+          "negative_days": 9,
+          "daily_win_rate": 55.0
+        },
+        {
+          "month": "2023-01",
+          "net_profit": 2.22,
+          "trades": 43,
+          "wins": 21,
+          "losses": 22,
+          "active_days": 21,
+          "positive_days": 11,
+          "negative_days": 10,
+          "daily_win_rate": 52.381
+        },
+        {
+          "month": "2023-02",
+          "net_profit": -48.01,
+          "trades": 40,
+          "wins": 18,
+          "losses": 22,
+          "active_days": 19,
+          "positive_days": 8,
+          "negative_days": 11,
+          "daily_win_rate": 42.1053
+        },
+        {
+          "month": "2023-03",
+          "net_profit": -53.18,
+          "trades": 46,
+          "wins": 20,
+          "losses": 26,
+          "active_days": 22,
+          "positive_days": 11,
+          "negative_days": 11,
+          "daily_win_rate": 50.0
+        },
+        {
+          "month": "2023-04",
+          "net_profit": 55.59,
+          "trades": 48,
+          "wins": 28,
+          "losses": 20,
+          "active_days": 18,
+          "positive_days": 11,
+          "negative_days": 7,
+          "daily_win_rate": 61.1111
+        },
+        {
+          "month": "2023-05",
+          "net_profit": -103.77,
+          "trades": 55,
+          "wins": 21,
+          "losses": 34,
+          "active_days": 23,
+          "positive_days": 11,
+          "negative_days": 12,
+          "daily_win_rate": 47.8261
+        },
+        {
+          "month": "2023-06",
+          "net_profit": 2.09,
+          "trades": 46,
+          "wins": 24,
+          "losses": 22,
+          "active_days": 21,
+          "positive_days": 13,
+          "negative_days": 8,
+          "daily_win_rate": 61.9048
+        },
+        {
+          "month": "2023-07",
+          "net_profit": -50.08,
+          "trades": 16,
+          "wins": 5,
+          "losses": 11,
+          "active_days": 7,
+          "positive_days": 3,
+          "negative_days": 4,
+          "daily_win_rate": 42.8571
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "980abdb5149d27b577e624613bd3e96757ce4baa9e61a94034eb6cb9fd44dff5",
+          "deals_sha256": "866963c0922387d7d633d7038e6c43db3240164b4a295213ceebc29b825b4a81",
+          "journal_sha256": "5211157056a7ab69b636ef7001925134d36e9daf3080d839fe20d97eadec69c0",
+          "events_sha256": "7255ae8db15366047f74f571adca2e4e90ae914744c1e0f9b19003e8c7d81e39",
+          "reconciliation_sha256": "775c673fb75a00e838a09daa1b1c28bb1aaa0c6e92c13270d7fc7febde4488da",
+          "set_sha256": "397275ede8b5276157aa166c4504bf00d538f9db599e1a0cae8936b6d83f920a",
+          "config_sha256": "eab946f44399ca03792f92f1bd35de70be3c4dbfea3bb0d50fda6e301b70ef85",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "ac8d67613279efa019e6c7a9a36448e6b0e29ef6ab915adde071c707a5c2511d"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "054145e022720a73f65f81d6c59b85007866bd8f4769470a24f9b48e61c3f14f",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    },
+    {
+      "run_id": "M5H5Y_21_RUN_20261223T013210Z",
+      "campaign_id": "MC_AI_STRATEGY_DISCOVERY_HISTORICAL_75_M5_5Y_20261221",
+      "candidate_id": "M5H5Y_21",
+      "candidate_label": "M5H5Y_21",
+      "execution_status": "VALIDATED",
+      "data_class": "REAL",
+      "is_fixture": false,
+      "asset": "XAUUSD",
+      "timeframe": "M5",
+      "broker": "Hantec Markets Ltd",
+      "server": "HantecMarketsMU-MT5",
+      "mt5_build": 6410,
+      "tester_model": 4,
+      "period_start": "2022-02-15",
+      "period_end_exclusive": "2026-12-19",
+      "ea": {
+        "version": "MC_DISC_1.00",
+        "source_sha256": "9ac44700f79b37b4c1484fe04e1e5bdc762da66aa431516f3ae2f6bb5283588a",
+        "ex5_sha256": "253a734e557cc7af2d47c46c7771fc7b25fe8c2c19ad5d6c85c697aeb88fba7f"
+      },
+      "configuration": {
+        "profile": "M5H5Y_21",
+        "risk_pct": 0.1,
+        "config_sha256": "03d9790046ed5f7cb408aede7741552e255c316239f55653456c9e20f67850b3"
+      },
+      "risk_controls": {
+        "global_dd_mode": "ENABLED",
+        "global_dd_alert_pct": 4.0,
+        "global_dd_block_pct": 5.0,
+        "global_dd_emergency_pct": 6.0,
+        "daily_loss_limit_pct": 2.0,
+        "max_consecutive_stops": 3,
+        "individual_stops_active": true,
+        "global_dd_behavior_proof_sha256": "f96f6a77b5a461a0f8a125dc0931565e114c1ca2616cc5d49cb021ddbf511637"
+      },
+      "ticks": {
+        "real_tick_coverage_pct": 100.0,
+        "count": 295289228,
+        "manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7"
+      },
+      "metrics": {
+        "net_profit_usd": -457.8,
+        "gross_profit_usd": 3131.64,
+        "gross_loss_usd": -3589.44,
+        "profit_factor": 0.8725,
+        "closed_operations": 783,
+        "winning_operations": 369,
+        "losing_operations": 414,
+        "operation_win_rate_pct": 47.1264,
+        "daily_win_rate_pct": 47.5862,
+        "traded_days": 435,
+        "positive_days": 207,
+        "negative_days": 228,
+        "max_balance_drawdown_pct": 5.05,
+        "max_equity_drawdown_pct": 5.05,
+        "max_balance_drawdown_usd": 507.96,
+        "max_equity_drawdown_usd": 507.97,
+        "recovery_factor": -0.9
+      },
+      "drawdown_marks": [
+        {
+          "threshold_pct": 4.0,
+          "first_reached_at": "2023-12-05T13:21:05",
+          "peak_drawdown_pct": 5.062,
+          "operations_after_threshold": 91,
+          "result_after_threshold_usd": -110.36
+        },
+        {
+          "threshold_pct": 5.0,
+          "first_reached_at": "2024-02-22T16:00:54",
+          "peak_drawdown_pct": 5.062,
+          "operations_after_threshold": 7,
+          "result_after_threshold_usd": -8.28
+        }
+      ],
+      "annual_results": [
+        {
+          "year": "2022",
+          "net_profit": -64.87
+        },
+        {
+          "year": "2023",
+          "net_profit": -321.64
+        },
+        {
+          "year": "2024",
+          "net_profit": -71.29
+        }
+      ],
+      "monthly_results": [
+        {
+          "month": "2022-02",
+          "net_profit": 17.75,
+          "trades": 11,
+          "wins": 6,
+          "losses": 5,
+          "active_days": 6,
+          "positive_days": 4,
+          "negative_days": 2,
+          "daily_win_rate": 66.6667
+        },
+        {
+          "month": "2022-03",
+          "net_profit": 10.68,
+          "trades": 38,
+          "wins": 19,
+          "losses": 19,
+          "active_days": 21,
+          "positive_days": 12,
+          "negative_days": 9,
+          "daily_win_rate": 57.1429
+        },
+        {
+          "month": "2022-04",
+          "net_profit": -36.2,
+          "trades": 30,
+          "wins": 13,
+          "losses": 17,
+          "active_days": 18,
+          "positive_days": 8,
+          "negative_days": 10,
+          "daily_win_rate": 44.4444
+        },
+        {
+          "month": "2022-05",
+          "net_profit": -32.09,
+          "trades": 30,
+          "wins": 13,
+          "losses": 17,
+          "active_days": 19,
+          "positive_days": 10,
+          "negative_days": 9,
+          "daily_win_rate": 52.6316
+        },
+        {
+          "month": "2022-06",
+          "net_profit": -62.89,
+          "trades": 35,
+          "wins": 14,
+          "losses": 21,
+          "active_days": 19,
+          "positive_days": 8,
+          "negative_days": 11,
+          "daily_win_rate": 42.1053
+        },
+        {
+          "month": "2022-07",
+          "net_profit": -13.18,
+          "trades": 38,
+          "wins": 18,
+          "losses": 20,
+          "active_days": 19,
+          "positive_days": 7,
+          "negative_days": 12,
+          "daily_win_rate": 36.8421
+        },
+        {
+          "month": "2022-08",
+          "net_profit": -11.22,
+          "trades": 40,
+          "wins": 20,
+          "losses": 20,
+          "active_days": 19,
+          "positive_days": 8,
+          "negative_days": 11,
+          "daily_win_rate": 42.1053
+        },
+        {
+          "month": "2022-09",
+          "net_profit": 62.54,
+          "trades": 44,
+          "wins": 25,
+          "losses": 19,
+          "active_days": 20,
+          "positive_days": 12,
+          "negative_days": 8,
+          "daily_win_rate": 60.0
+        },
+        {
+          "month": "2022-10",
+          "net_profit": -16.94,
+          "trades": 22,
+          "wins": 10,
+          "losses": 12,
+          "active_days": 15,
+          "positive_days": 8,
+          "negative_days": 7,
+          "daily_win_rate": 53.3333
+        },
+        {
+          "month": "2022-11",
+          "net_profit": 24.5,
+          "trades": 29,
+          "wins": 16,
+          "losses": 13,
+          "active_days": 17,
+          "positive_days": 11,
+          "negative_days": 6,
+          "daily_win_rate": 64.7059
+        },
+        {
+          "month": "2022-12",
+          "net_profit": -7.82,
+          "trades": 24,
+          "wins": 12,
+          "losses": 12,
+          "active_days": 16,
+          "positive_days": 7,
+          "negative_days": 9,
+          "daily_win_rate": 43.75
+        },
+        {
+          "month": "2023-01",
+          "net_profit": -18.84,
+          "trades": 31,
+          "wins": 15,
+          "losses": 16,
+          "active_days": 19,
+          "positive_days": 10,
+          "negative_days": 9,
+          "daily_win_rate": 52.6316
+        },
+        {
+          "month": "2023-02",
+          "net_profit": -24.52,
+          "trades": 33,
+          "wins": 15,
+          "losses": 18,
+          "active_days": 17,
+          "positive_days": 8,
+          "negative_days": 9,
+          "daily_win_rate": 47.0588
+        },
+        {
+          "month": "2023-03",
+          "net_profit": -54.91,
+          "trades": 36,
+          "wins": 15,
+          "losses": 21,
+          "active_days": 20,
+          "positive_days": 9,
+          "negative_days": 11,
+          "daily_win_rate": 45.0
+        },
+        {
+          "month": "2023-04",
+          "net_profit": 18.53,
+          "trades": 30,
+          "wins": 17,
+          "losses": 13,
+          "active_days": 15,
+          "positive_days": 9,
+          "negative_days": 6,
+          "daily_win_rate": 60.0
+        },
+        {
+          "month": "2023-05",
+          "net_profit": -9.97,
+          "trades": 37,
+          "wins": 18,
+          "losses": 19,
+          "active_days": 21,
+          "positive_days": 11,
+          "negative_days": 10,
+          "daily_win_rate": 52.381
+        },
+        {
+          "month": "2023-06",
+          "net_profit": -16.23,
+          "trades": 27,
+          "wins": 13,
+          "losses": 14,
+          "active_days": 17,
+          "positive_days": 7,
+          "negative_days": 10,
+          "daily_win_rate": 41.1765
+        },
+        {
+          "month": "2023-07",
+          "net_profit": -43.4,
+          "trades": 21,
+          "wins": 8,
+          "losses": 13,
+          "active_days": 15,
+          "positive_days": 5,
+          "negative_days": 10,
+          "daily_win_rate": 33.3333
+        },
+        {
+          "month": "2023-08",
+          "net_profit": 102.47,
+          "trades": 31,
+          "wins": 22,
+          "losses": 9,
+          "active_days": 19,
+          "positive_days": 15,
+          "negative_days": 4,
+          "daily_win_rate": 78.9474
+        },
+        {
+          "month": "2023-09",
+          "net_profit": -67.93,
+          "trades": 31,
+          "wins": 12,
+          "losses": 19,
+          "active_days": 17,
+          "positive_days": 6,
+          "negative_days": 11,
+          "daily_win_rate": 35.2941
+        },
+        {
+          "month": "2023-10",
+          "net_profit": -54.14,
+          "trades": 37,
+          "wins": 14,
+          "losses": 23,
+          "active_days": 18,
+          "positive_days": 6,
+          "negative_days": 12,
+          "daily_win_rate": 33.3333
+        },
+        {
+          "month": "2023-11",
+          "net_profit": -95.44,
+          "trades": 33,
+          "wins": 13,
+          "losses": 20,
+          "active_days": 19,
+          "positive_days": 7,
+          "negative_days": 12,
+          "daily_win_rate": 36.8421
+        },
+        {
+          "month": "2023-12",
+          "net_profit": -57.26,
+          "trades": 27,
+          "wins": 10,
+          "losses": 17,
+          "active_days": 16,
+          "positive_days": 4,
+          "negative_days": 12,
+          "daily_win_rate": 25.0
+        },
+        {
+          "month": "2024-01",
+          "net_profit": -0.38,
+          "trades": 38,
+          "wins": 20,
+          "losses": 18,
+          "active_days": 19,
+          "positive_days": 11,
+          "negative_days": 8,
+          "daily_win_rate": 57.8947
+        },
+        {
+          "month": "2024-02",
+          "net_profit": -70.91,
+          "trades": 30,
+          "wins": 11,
+          "losses": 19,
+          "active_days": 14,
+          "positive_days": 4,
+          "negative_days": 10,
+          "daily_win_rate": 28.5714
+        }
+      ],
+      "evidence": {
+        "reconciliation_status": "PASS",
+        "hashes": {
+          "tester_report_sha256": "730a0a68bb5bffb235ec954d7160af819aa3d1e49a1dc35a85b7238109854cea",
+          "deals_sha256": "8a36a480cf3fe03443ac28515d37ccfd333e93f7a5b4be3252119da49d75b3d4",
+          "journal_sha256": "c318f9bda98614d6de2c130f159b927d9bf1384c89df61a0e0a845e51855114f",
+          "events_sha256": "6a12dbfc715bd46c01ad183b90a668fb2922fec606e9ebe98dd0a506ef38f220",
+          "reconciliation_sha256": "ac8fffeda3513079266351f0925d7b92dfb603a5b9451c4cd1ab2635ef87bda9",
+          "set_sha256": "b43186089ac1e8a0ad0b0318671974f32bcd57c0f5ca77d2da67ce05b6992e82",
+          "config_sha256": "03d9790046ed5f7cb408aede7741552e255c316239f55653456c9e20f67850b3",
+          "tick_manifest_sha256": "762913629d04e54a8716dbd79c1c6a23a611fd790070affcfe6e4c19193c67d7",
+          "global_dd_behavior_proof_sha256": "f96f6a77b5a461a0f8a125dc0931565e114c1ca2616cc5d49cb021ddbf511637"
+        }
+      },
+      "failure_reason": null,
+      "record_sha256": "f46359d55e4d5950c588dc3ac2fa71bc673161fd3f62e64524f14350697526a3",
+      "technical_eligible": true,
+      "research_eligible": false,
+      "selection_status": "UNREVIEWED"
+    }
+  ],
   "fixtures_excluded": 0
 }
