@@ -36,7 +36,8 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "candidate_id",
+          "campaign_id",
+          "candidate_ref",
           "candidate_label",
           "asset",
           "timeframe",
@@ -51,9 +52,6 @@
           "source_run_ids"
         ],
         "properties": {
-          "candidate_id": {
-            "type": "string"
-          },
           "candidate_label": {
             "type": [
               "string",
@@ -142,6 +140,15 @@
             "items": {
               "type": "string"
             }
+          },
+          "candidate_ref": {
+            "type": "string",
+            "pattern": "^M5[A-Za-z0-9_-]*$",
+            "description": "Alias M5 público; o executor resolve o candidato interno pelos source_run_ids."
+          },
+          "campaign_id": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
